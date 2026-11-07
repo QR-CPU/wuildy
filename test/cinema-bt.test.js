@@ -61,6 +61,28 @@ test('track selection does not mistake Italian or forced subtitles for full Engl
  const tracks=chooseTracks(streams);assert.equal(tracks.audio.index,1);assert.equal(tracks.english.index,3);assert.equal(tracks.chinese.index,5);
  const en=cuesFromSrt('1\n00:00:01,000 --> 00:00:02,000\nHello'),zh=cuesFromSrt('1\n00:00:01,000 --> 00:00:02,000\n你好');assert.equal(mergeCues(en,zh)[0].translation,'你好');assert.throws(()=>cuesFromSrt('bad'));
 });
+
+test('subtitle readiness requires paired dialogue rather than unrelated Chinese and English',()=>{
+ const {assessBilingual}=require('../app/cinema-media');
+ const en=Array.from({length:100},(_,i)=>({start:i*3,end:i*3+2,text:'Example sentence',translation:''}));
+ assert.equal(assessBilingual([...en,{start:400,end:402,text:'',translation:'字幕制作'}]).ready,false);
+ assert.equal(assessBilingual(en.map((c,i)=>({...c,translation:i<94?'例句':''}))).ready,false);
+ assert.equal(assessBilingual(en.map((c,i)=>({...c,translation:i<95?'例句':''}))).ready,true);
+ assert.equal(assessBilingual([]).ready,false);
+ assert.equal(assessBilingual([{start:0,end:1,text:'Hello',translation:'你好'}]).ready,true);
+});
+
+test('forced and commentary tracks cannot satisfy full dialogue selection',()=>{
+ const {chooseTracks}=require('../app/cinema-media');
+ const tracks=chooseTracks([
+  {index:1,codec_type:'audio',tags:{language:'eng',title:'Director Commentary'}},
+  {index:2,codec_type:'audio',tags:{language:'eng'}},
+  {index:3,codec_type:'subtitle',codec_name:'subrip',tags:{language:'eng'},disposition:{forced:1}},
+  {index:4,codec_type:'subtitle',codec_name:'subrip',tags:{language:'chi',title:'Simplified Forced'}},
+  {index:5,codec_type:'subtitle',codec_name:'subrip',tags:{language:'zh-Hans'}},
+ ]);
+ assert.equal(tracks.audio.index,2);assert.equal(tracks.english,undefined);assert.equal(tracks.chinese.index,5);
+});
 test('native routes protect mutations and serve owned video byte ranges',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-http-')),file=path.join(dir,'video.mp4');fs.writeFileSync(file,'abcdefgh');let changes=0;
  const manager={issue:()=>'',list:()=>[],add:async()=>{changes++;return{};},captions:id=>{if(id!=='valid')throw Error('not ready');return{};},videoPath:()=>file};

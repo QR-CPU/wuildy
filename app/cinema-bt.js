@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {createEngine,available}=require('./cinema-engine');
 const {normalizeMagnet,parseTorrent}=require('./cinema-torrent');
-const {prepareMedia,cuesFromSrt}=require('./cinema-media');
+const {prepareMedia,cuesFromSrt,assessBilingual}=require('./cinema-media');
 function createManager({directory,engine=createEngine(path.join(directory,'engine')),prepare=prepareMedia,allowLocalWebSeeds=false,pollMs=1200,metadataDirectory=path.join(__dirname,'cinema-sources')}={}){
  const index=path.join(directory,'jobs.json'),jobs=new Map(),controllers=new Map(),actions=new Set();let timer,checking=false,closed=false,loadError='';
  const root=path.resolve(directory);
@@ -71,7 +71,7 @@ function createManager({directory,engine=createEngine(path.join(directory,'engin
   }}finally{checking=false;}}
  async function erase(id){const job=get(id);if(['resolving','downloading','waiting','processing','queued'].includes(job.state)||controllers.has(id))throw Error('请先暂停并等待处理停止，再删除');await removeGid(job);const dir=folder(id);fs.rmSync(dir,{recursive:true,force:true});jobs.delete(id);save();}
  function captions(id){const job=get(id);if(!['ready','needs-subtitles'].includes(job.state))throw Error('影片尚未准备好');const file=path.join(readyDir(id),'captions.json');return {id,title:job.title,cues:JSON.parse(fs.readFileSync(file,'utf8')),videoUrl:`/api/cinema/bt/jobs/${id}/video?v=${job.updated}`,videoKey:'desktop-bt:'+id,bilingual:job.bilingual};}
- function setSubtitles(id,raw){const job=get(id);if(!['ready','needs-subtitles','error'].includes(job.state)||!fs.existsSync(path.join(readyDir(id),'playback.mp4')))throw Error('请先完成影片下载和音轨整理');if(typeof raw!=='string'||Buffer.byteLength(raw)>2*1024*1024)throw Error('字幕文件过大');const cues=cuesFromSrt(raw);fs.writeFileSync(path.join(readyDir(id),'captions.json'),JSON.stringify(cues));const bilingual=cues.some(c=>c.text)&&cues.some(c=>c.translation);change(job,{state:bilingual?'ready':'needs-subtitles',bilingual,message:bilingual?'双语字幕已添加':'字幕已添加，可以观看；可继续补充双语字幕'});return view(job);}
+ function setSubtitles(id,raw){const job=get(id);if(!['ready','needs-subtitles','error'].includes(job.state)||!fs.existsSync(path.join(readyDir(id),'playback.mp4')))throw Error('请先完成影片下载和音轨整理');if(typeof raw!=='string'||Buffer.byteLength(raw)>2*1024*1024)throw Error('字幕文件过大');const cues=cuesFromSrt(raw);fs.writeFileSync(path.join(readyDir(id),'captions.json'),JSON.stringify(cues));const bilingual=assessBilingual(cues).ready;change(job,{state:bilingual?'ready':'needs-subtitles',bilingual,message:bilingual?'双语字幕已添加':'字幕已添加，可以观看；可继续补充双语字幕'});return view(job);}
  function videoPath(id){get(id);return path.join(readyDir(id),'playback.mp4');}
  function close(){closed=true;clearInterval(timer);for(const c of controllers.values())c.abort();for(const job of jobs.values())if(['resolving','downloading','waiting','processing','queued'].includes(job.state))Object.assign(job,{state:'paused',speed:0,message:'已随软件关闭而暂停'});if(jobs.size)save();engine.close();}
  const guarded=fn=>async(id,...args)=>{while(actions.has(id)){if(closed)throw Error('下载服务已关闭');await new Promise(r=>setTimeout(r,20));}if(closed)throw Error('下载服务已关闭');actions.add(id);try{return await fn(id,...args);}finally{actions.delete(id);}};

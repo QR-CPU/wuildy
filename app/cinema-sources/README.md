@@ -1,5 +1,7 @@
 # Curated metadata (2026-11-07)
 
+**Acceptance correction:** the four current catalogue entries are now pending bilingual verification, with new library downloads disabled until individual video indexes pass English audio, paired Chinese/English text, playback sync and transfer checks. The historical transfer measurements below are not bilingual acceptance. See `docs/CINEMA_BILINGUAL_ACCEPTANCE_2026-11-07.md`. Existing downloads and local imports remain available.
+
 These small .torrent files contain resource metadata, not movie bytes. Download is never started when opening the library. Full download availability and subtitle contents are not guaranteed by metadata verification.
 
 | Hash | Source page | Checked video count |
