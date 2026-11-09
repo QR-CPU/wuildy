@@ -4,6 +4,19 @@ const {createManager,install}=require('../app/cinema-bt'),{chooseTracks,cuesFrom
 function enc(v){if(Buffer.isBuffer(v))return Buffer.concat([Buffer.from(v.length+':'),v]);if(typeof v==='string')return enc(Buffer.from(v));if(typeof v==='number')return Buffer.from('i'+v+'e');if(Array.isArray(v))return Buffer.concat([Buffer.from('l'),...v.map(enc),Buffer.from('e')]);return Buffer.concat([Buffer.from('d'),...Object.keys(v).sort().flatMap(k=>[enc(k),enc(v[k])]),Buffer.from('e')]);}
 const info={name:'season',files:[{length:4,path:['episode.mkv']},{length:1,path:['note.txt']}],'piece length':16384,pieces:Buffer.alloc(20)},torrent=enc({info}),hash=crypto.createHash('sha1').update(enc(info)).digest('hex');
 const fake=()=>{const calls=[];let complete=false;return {calls,start:async()=>{},close:()=>{},done:()=>{complete=true;},rpc:async(method,args)=>{calls.push([method,args]);if(method==='addUri')return 'meta';if(method==='addTorrent')return 'film';if(method==='tellStatus')return {status:complete?'complete':'active',connections:'0',downloadSpeed:'0',files:[{index:'1',completedLength:complete?'4':'0'}]};return 'OK';}};};
+test('completed native torrents can clear per-file counters after verified completion',async()=>{
+ for(const aggregate of ['5','0']){
+  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-completed-')),engine=fake();let prepared=0;
+  const rpc=engine.rpc;engine.rpc=async(method,args)=>method==='tellStatus'?{status:'complete',completedLength:aggregate,files:[{index:'1',selected:'true',length:'4',completedLength:'0'}]}:rpc(method,args);
+  const manager=createManager({directory,engine,pollMs:60000,prepare:async()=>{prepared++;return {bilingual:true,message:'Ready'};}});
+  try{
+   const job=await manager.add(`magnet:?xt=urn:btih:${hash}`);fs.writeFileSync(path.join(manager.folder(job.id),hash+'.torrent'),torrent);await manager.tick();await manager.select(job.id,1);
+   fs.writeFileSync(path.join(manager.folder(job.id),'raw/media-0001.mkv'),'data');await manager.tick();await new Promise(r=>setImmediate(r));
+   assert.equal(prepared,aggregate==='5'?1:0);assert.equal(manager.list()[0].state,aggregate==='5'?'ready':'error');
+   if(aggregate==='5')assert.equal(manager.list()[0].received,4);
+  }finally{manager.close();fs.rmSync(directory,{recursive:true,force:true});}
+ }
+});
 test('download waiting is distinct from preparation queue and resumes without duplicate downloads',async()=>{
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-wait-')),engine=fake();let phase='waiting',prepared=0,speed='0',connections='0';
  const original=engine.rpc;engine.rpc=async(method,args)=>method==='tellStatus'?{status:phase,connections,downloadSpeed:speed,files:[{index:'1',completedLength:'0'}]}:original(method,args);
@@ -70,6 +83,13 @@ test('subtitle readiness requires paired dialogue rather than unrelated Chinese 
  assert.equal(assessBilingual(en.map((c,i)=>({...c,translation:i<95?'例句':''}))).ready,true);
  assert.equal(assessBilingual([]).ready,false);
  assert.equal(assessBilingual([{start:0,end:1,text:'Hello',translation:'你好'}]).ready,true);
+});
+test('SDH sound descriptions do not count as missing dialogue translations',()=>{
+ const {assessBilingual}=require('../app/cinema-media');
+ const sounds=['[school bell rings]','-[jocks laughing] -[locker slams]'].map(text=>({text,translation:''}));
+ assert.deepEqual(assessBilingual([{text:'Hello',translation:'你好'},...sounds]),{english:1,paired:1,coverage:1,ready:true});
+ assert.equal(assessBilingual([{text:'[woman] Hello',translation:''},...sounds]).ready,false);
+ assert.equal(assessBilingual(sounds).ready,false);
 });
 
 test('forced and commentary tracks cannot satisfy full dialogue selection',()=>{

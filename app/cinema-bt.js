@@ -62,7 +62,11 @@ function createManager({directory,engine=createEngine(path.join(directory,'engin
     if(['downloading','waiting'].includes(job.state)){
      const f=current.files?.find(f=>Number(f.index)===job.selected);job.received=Number(f?.completedLength)||0;
      if(current.status==='complete'){
-      const selected=job.files.find(f=>f.index===job.selected);if(job.received!==selected.bytes)throw Error('影片下载尚未完整');const file=inputFile(job);if(fs.statSync(file).size!==selected.bytes)throw Error('影片文件大小不符');await removeGid(job);if(!['downloading','waiting'].includes(job.state))continue;change(job,{state:'queued',speed:0,message:'下载完成，等待整理'});processJob(job);continue;
+      const selected=job.files.find(f=>f.index===job.selected);
+      // aria2 can release per-file piece counters after completion. Its aggregate
+      // still includes verified boundary pieces shared with unselected files.
+      if(job.received===0&&f?.selected==='true'&&Number(f.length)===selected.bytes&&Number(current.completedLength)>=selected.bytes)job.received=selected.bytes;
+      if(job.received!==selected.bytes)throw Error('影片下载尚未完整');const file=inputFile(job);if(fs.statSync(file).size!==selected.bytes)throw Error('影片文件大小不符');await removeGid(job);if(!['downloading','waiting'].includes(job.state))continue;change(job,{state:'queued',speed:0,message:'下载完成，等待整理'});processJob(job);continue;
      }
      job.state=current.status==='waiting'?'waiting':'downloading';
      job.message=job.state==='waiting'?'正在排队，前面的下载结束或暂停后开始':job.received>=job.bytes?'文件已接收，正在校验':job.speed>0?(job.received===0?'正在接收首个分块，校验完成后更新进度':'正在下载所选影片'):job.connections?'已连接资源，等待传输数据':'暂未连接到资源，正在继续寻找';
