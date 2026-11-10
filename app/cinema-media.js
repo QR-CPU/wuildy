@@ -26,7 +26,12 @@ function assessBilingual(cues){
  const coverage=dialogue.length?paired/dialogue.length:0;
  return {english:dialogue.length,paired,coverage,ready:dialogue.length>0&&coverage>=.95};
 }
-async function prepareMedia(source,dir,{signal,onProgress=()=>{}}={}){
+function captionsForPlayback(nativeCues,supplementalSrt){
+ if(assessBilingual(nativeCues).ready||supplementalSrt===undefined)return nativeCues;
+ if(typeof supplementalSrt!=='string'||Buffer.byteLength(supplementalSrt)>2*1024*1024)throw Error('配套字幕文件无效');
+ const cues=cuesFromSrt(supplementalSrt);if(!assessBilingual(cues).ready)throw Error('配套字幕尚未配齐中英对白');return cues;
+}
+async function prepareMedia(source,dir,{signal,onProgress=()=>{},supplementalSrt}={}){
  const metadata=JSON.parse(await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',source],{signal}));
  const {audio,english,chinese}=chooseTracks(metadata.streams||[]);if(!audio)throw Error('没有明确标注的英语音轨。已保留下载文件，请换英语原声版本。');
  const video=metadata.streams.find(s=>s.codec_type==='video');if(!video)throw Error('资源中没有视频轨道');
@@ -37,9 +42,9 @@ async function prepareMedia(source,dir,{signal,onProgress=()=>{}}={}){
  signal?.throwIfAborted();fs.renameSync(temporary,final);
  let en=[],zh=[];
  for(const [track,file,lang] of [[english,'english.srt','en'],[chinese,'chinese.srt','zh']])if(track){const target=path.join(dir,file);await execute('ffmpeg',['-v','error','-nostdin','-y','-i',source,'-map',`0:${track.index}`,'-c:s','srt',target],{signal});if(fs.statSync(target).size>2*1024*1024)throw Error('字幕过大，已保留视频');const cues=cuesFromSrt(fs.readFileSync(target,'utf8'));if(lang==='en')en=cues;else zh=cues;}
- const cues=en.length?mergeCues(en,zh):zh;
+ const cues=captionsForPlayback(en.length?mergeCues(en,zh):zh,supplementalSrt);
  fs.writeFileSync(path.join(dir,'captions.json'),JSON.stringify(cues));
  const assessment=assessBilingual(cues);
  return {duration,cues:!!cues.length,bilingual:assessment.ready,subtitleAssessment:assessment,message:!assessment.english?'没有找到英文文字字幕':!assessment.ready?`中英字幕尚未配齐（${assessment.paired}/${assessment.english} 句），原视频已保留`:'英语音轨与双语字幕已就绪'};
 }
-module.exports={execute,chooseTracks,cuesFromSrt,mergeCues,assessBilingual,prepareMedia};
+module.exports={execute,chooseTracks,cuesFromSrt,mergeCues,assessBilingual,captionsForPlayback,prepareMedia};

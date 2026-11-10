@@ -4,6 +4,22 @@ const {createManager,install}=require('../app/cinema-bt'),{chooseTracks,cuesFrom
 function enc(v){if(Buffer.isBuffer(v))return Buffer.concat([Buffer.from(v.length+':'),v]);if(typeof v==='string')return enc(Buffer.from(v));if(typeof v==='number')return Buffer.from('i'+v+'e');if(Array.isArray(v))return Buffer.concat([Buffer.from('l'),...v.map(enc),Buffer.from('e')]);return Buffer.concat([Buffer.from('d'),...Object.keys(v).sort().flatMap(k=>[enc(k),enc(v[k])]),Buffer.from('e')]);}
 const info={name:'season',files:[{length:4,path:['episode.mkv']},{length:1,path:['note.txt']}],'piece length':16384,pieces:Buffer.alloc(20)},torrent=enc({info}),hash=crypto.createHash('sha1').update(enc(info)).digest('hex');
 const fake=()=>{const calls=[];let complete=false;return {calls,start:async()=>{},close:()=>{},done:()=>{complete=true;},rpc:async(method,args)=>{calls.push([method,args]);if(method==='addUri')return 'meta';if(method==='addTorrent')return 'film';if(method==='tellStatus')return {status:complete?'complete':'active',connections:'0',downloadSpeed:'0',files:[{index:'1',completedLength:complete?'4':'0'}]};return 'OK';}};};
+test('bundled subtitle companions belong to real video indices and contain bilingual dialogue',()=>{
+ const {parseTorrent}=require('../app/cinema-torrent'),{assessBilingual}=require('../app/cinema-media'),root=path.join(__dirname,'../app/cinema-sources');
+ for(const file of fs.readdirSync(root).filter(f=>f.endsWith('.srt'))){
+  const match=file.match(/^([a-f0-9]{40})\.([1-9]\d*)\.srt$/);assert.ok(match,file);
+  const meta=parseTorrent(fs.readFileSync(path.join(root,match[1]+'.torrent')),match[1]);assert.ok(meta.videos.some(f=>f.index===Number(match[2])),file);
+  const text=fs.readFileSync(path.join(root,file),'utf8');assert.ok(Buffer.byteLength(text)<=2*1024*1024);assert.ok(assessBilingual(cuesFromSrt(text)).ready,file);
+ }
+});
+test('curated subtitle companions follow the exact torrent and episode',async()=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-companion-')),metadataDirectory=path.join(directory,'sources');fs.mkdirSync(metadataDirectory);
+ const subtitle='1\n00:00:01,000 --> 00:00:02,000\nHello\n你好\n';
+ fs.writeFileSync(path.join(metadataDirectory,hash+'.torrent'),torrent);fs.writeFileSync(path.join(metadataDirectory,hash+'.1.srt'),subtitle);fs.writeFileSync(path.join(metadataDirectory,hash+'.2.srt'),'wrong episode');
+ const engine=fake();let options;
+ const manager=createManager({directory,metadataDirectory,engine,pollMs:60000,prepare:async(_file,_dir,o)=>{options=o;return {bilingual:true,message:'Ready'};}});
+ try{const job=await manager.add('magnet:?xt=urn:btih:'+hash);await manager.select(job.id,1);fs.writeFileSync(path.join(manager.folder(job.id),'raw/media-0001.mkv'),'data');engine.done();await manager.tick();await new Promise(r=>setImmediate(r));assert.equal(options.supplementalSrt,subtitle);}finally{manager.close();fs.rmSync(directory,{recursive:true,force:true});}
+});
 test('completed native torrents can clear per-file counters after verified completion',async()=>{
  for(const aggregate of ['5','0']){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-completed-')),engine=fake();let prepared=0;
@@ -90,6 +106,16 @@ test('SDH sound descriptions do not count as missing dialogue translations',()=>
  assert.deepEqual(assessBilingual([{text:'Hello',translation:'你好'},...sounds]),{english:1,paired:1,coverage:1,ready:true});
  assert.equal(assessBilingual([{text:'[woman] Hello',translation:''},...sounds]).ready,false);
  assert.equal(assessBilingual(sounds).ready,false);
+});
+test('subtitle companions fill missing bilingual text without replacing complete native captions',()=>{
+ const {captionsForPlayback}=require('../app/cinema-media');const native=[{text:'Hello',translation:'你好',start:1,end:2}];
+ const srt='1\n00:00:01,000 --> 00:00:02,000\nHello\n你好\n';
+ assert.equal(captionsForPlayback(native,'broken'),native);
+ assert.equal(captionsForPlayback([],srt)[0].translation,'你好');
+ assert.deepEqual(captionsForPlayback([],undefined),[]);
+ assert.throws(()=>captionsForPlayback([],'broken'));
+ assert.throws(()=>captionsForPlayback([],srt.replace('你好','')));
+ assert.throws(()=>captionsForPlayback([],'x'.repeat(2*1024*1024+1)));
 });
 
 test('forced and commentary tracks cannot satisfy full dialogue selection',()=>{
