@@ -2,6 +2,9 @@
 
 > 用途：为卡牌系统生成水墨画风插画。
 > 画幅对齐现有 62 张卡牌：**1060 × 1484（竖幅，比例 5:7）**。
+>
+> **取材原则：取笔意，不照搬。**
+> 提示词只描述笔法、墨法、构图与气韵，不指名具体作品，避免生成近似临摹的图。
 
 整理时间：2026-11-30
 
@@ -9,14 +12,12 @@
 
 ## 一、通用风格基座（每条都要带）
 
-所有卡图共用同一段基座，保证一套图放在一起像同一个世界。
-
 ### 中文基座
 
 ```
-中国传统水墨画，纸本，生宣纹理，墨分五色（焦、浓、重、淡、清），
-大量留白，构图疏简，笔意拙朴带金石气，墨色自然洇散，
-柔和自然光，画面四边淡出融入纸色，
+中国传统写意水墨，纸本，生宣肌理，墨分五色，以水驭墨，
+大量留白，构图疏简，笔意拙朴自然，重气韵不重形似，
+墨色自然洇散、边缘柔和，画面四周淡出融入纸色，
 无题字、无落款、无印章、无边框，
 竖幅 5:7，卡片插画，安静克制的东方气韵。
 ```
@@ -26,17 +27,16 @@
 ```
 摄影写实，油画厚涂，CG 渲染，3D，霓虹色，高饱和鲜艳色，
 文字，书法，水印，签名，印章，画框，网格线，
-人物正面特写，构图过满，杂乱背景
+人物，构图过满，杂乱背景，卡通吉祥物，数码描边
 ```
 
 ### 英文基座（Midjourney / SD 用）
 
 ```
-traditional Chinese ink wash painting, xuan rice paper texture,
-five tonal gradations of ink, generous negative space,
-sparse composition, naive brushwork with seal-carving vigor,
-ink bleeding naturally, soft natural light,
-edges fading into warm paper tone,
+traditional Chinese freehand ink painting, xuan rice paper texture,
+five tonal gradations, ink controlled by water, generous negative space,
+sparse composition, rough natural brushwork valuing spirit over likeness,
+soft ink bleeding, edges fading into warm paper tone,
 no calligraphy, no seal, no watermark, no border,
 vertical card illustration --ar 5:7 --style raw
 ```
@@ -45,108 +45,128 @@ vertical card illustration --ar 5:7 --style raw
 
 ## 二、五个题材
 
-### 1. 虾 · 齐白石
+### 1. 鱼
 
-**参考笔意**：大写意，淡墨层层晕染，虾身半透明，细劲中锋写须爪。
+**笔法要点**：没骨晕染定体势，尾鳍湿笔拖出水痕，不画水只画势。
 
 ```
-三两只河虾游于空白纸面，虾身以淡墨层层晕染，呈半透明质感，
-虾头用浓墨点出，虾须与步足以细劲中锋写出、微微弯曲，
-不画水，只凭虾的倾斜姿态暗示水流，
-右下角一枝水草以焦墨扫出，其余全部留白。
+三尾游鱼在空白纸面轻摆，鱼身以淡墨没骨晕染、不加勾勒，
+背脊一笔稍浓定出体势，尾鳍以湿笔拖出、末端渐淡如水痕，
+鱼目不点高光、只一浓墨小点，
+不画水、不画藻，全凭鱼身倾斜与尾鳍摆向暗示水流，
+另以极淡墨在下方扫两道弧线作水纹，其余留白。
 ```
 
-**英文补充**：`two or three river shrimp floating in empty space, translucent pale-ink bodies, dense ink heads, fine wiry whiskers, no water drawn, one stroke of dark grass at lower right`
+**英文补充**：`three fish drifting in blank space, bodies in pale boneless ink wash without outlines, one denser stroke along the spine, wet-brush tails fading to water stains, no water drawn, two faint arcs as ripple`
 
 ---
 
-### 2. 远山 · 李可染 / 石涛
+### 2. 小猫
 
-**参考笔意**：积墨层层叠加，逆光，留白为云，墨色由浓推淡。
+**笔法要点**：极淡墨多层晕出绒毛，不勾轮廓，干笔收尾扫毛尖。
 
 ```
-雨后群峰的远景，山体以积墨层层叠加，墨色由浓到淡向后推远，
-山顶留白为云，山脚淡墨化入雾中，
-一道极简的山径自画面下方蜿蜒而上，
-全画只用两三种墨色，无人物，远山如剪影。
+一只蜷卧的小猫占画面下方三分之一，
+绒毛用极淡墨多层晕染、边缘不勾线，透出蓬松感，
+耳内与鼻头以淡赭点染，眼睛用浓墨细笔一气写成、留一点纸色作高光，
+尾巴绕到身前，末端以干笔扫出毛尖，
+背景全空，只在猫身下压一笔极淡的墨作影子。
 ```
 
-**英文补充**：`distant mountain ridges after rain, layered accumulated ink, tonal depth from dense to pale, white paper left as cloud at the peaks, a single faint path winding up, no figures`
+**英文补充**：`a curled sleeping kitten in the lower third, fur built from many layers of palest ink wash with no outline, soft ochre on nose and inner ears, eyes in one continuous dense ink stroke with a sliver of paper left as highlight, tail curled forward ending in dry-brush fur tips, empty background`
 
 ---
 
-### 3. 雏鸡 · 齐白石
+### 3. 小狗
 
-**参考笔意**：极淡墨晕出绒毛，不勾轮廓，浓墨点眼喙。
+**笔法要点**：中锋淡墨扫轮廓、内部留白，枯笔带毛丝，焦墨点鼻。
 
 ```
-四五只刚孵化的雏鸡在空白纸面上啄食，
-绒毛用极淡的墨晕染出蓬松感、不勾轮廓线，
-眼睛与喙以浓墨点写，爪子以细笔轻勾，
-姿态各异：一只抬头、两只低头、一只张开短翅，
-地面只以三两笔淡墨示意。
+一只侧身站立的小狗，头略上扬、耳朵微垂，
+身体以中锋淡墨扫出轮廓、内部留白，四肢用较浓的短笔写出关节，
+鼻头用焦墨一点，眼睛以细笔轻轻勾出，
+尾巴向上微卷、以枯笔带出毛丝，
+地面只三两笔淡墨示意，背景全空。
 ```
 
-**英文补充**：`four or five newly hatched chicks pecking on blank paper, fluffy down rendered in palest ink wash without outlines, eyes and beaks dotted in dense ink, varied poses, ground suggested by three faint strokes`
+**英文补充**：`a dog standing in profile, head slightly lifted, ears drooping, body outlined with pale centre-brush strokes and left hollow, limbs as short denser strokes, nose a single burnt-ink dot, eyes lightly drawn, tail curled upward with dry-brush fur, ground suggested by three faint strokes`
 
 ---
 
-### 4. 残荷 · 徐渭 / 八大山人
+### 4. 五岳 · 群峰云海
 
-**参考笔意**：泼墨横扫，破笔飞白，焦墨中锋勾叶脉。
+**笔法要点**：积墨分层推远，留白为云，焦墨小松衬山势。
 
 ```
-秋日残荷，两片枯叶以大笔泼墨横扫，边缘破笔见飞白，
-叶脉以焦墨中锋勾勒，叶心枯黄处留白，
-一支莲蓬低垂，柄上细刺以干笔点出，
-不画水面，只在下缘一抹极淡的水痕。
+五座主峰自云海中错落升起，前后以墨色浓淡分层：近山浓、中山灰、远山极淡，
+山体用积墨叠加、轮廓以中锋折笔写出，崖壁留白为高光，
+云海不画线条，直接留白并让山脚墨色自然化入，
+近处山坡以焦墨点几丛松、比例极小以衬山势，
+全画只用黑白灰，气象开阔而克制。
 ```
 
-**英文补充**：`autumn withered lotus, two spent leaves swept in a single broad ink wash with dry-brush feathered edges, veins drawn in dense ink, one drooping seed pod, faint water stain along the bottom edge only`
+**英文补充**：`five principal peaks rising at staggered heights from a sea of cloud, depth built from layered ink — near dark, middle grey, far palest, cliffs in angular centre-brush strokes, cloud left as bare paper with mountain feet dissolving into it, a few tiny burnt-ink pines for scale, black white and grey only`
 
 ---
 
-### 5. 案头清供 · 吴昌硕
+### 5. 五岳 · 独峰
 
-**参考笔意**：金石气，湿笔写轮廓，枯笔写枝，背景全空。
+**笔法要点**：侧锋如斧劈写峰体，受光留白、背光积染，云雾横断山腰。
 
 ```
-案头清供：一把粗陶茶壶、一册线装书、一枝斜插的枯梅，
-茶壶以浓墨湿笔写出轮廓，壶身留白为高光，
-书本用两三道直线淡墨勾出，枯梅以焦墨渴笔写枝，
-背景全空，只余纸色。
+一座峭拔主峰顶天立地，占画面中央偏右，峰体用大斧劈式的侧锋扫出，
+受光面整片留白、背光面以浓墨积染，山脊以焦墨干笔勾出骨线，
+峰腰横挂一带淡墨云雾切断山体，使峰顶如浮于空，
+左下角极小的一株松与一段山径作尺度参照，
+其余全空，气韵沉雄。
 ```
 
-**英文补充**：`scholar's desk still life: a rough clay teapot, one thread-bound book, a slanted branch of withered plum, teapot outlined in wet dense ink with paper left as highlight, book suggested by two faint straight strokes, branch in dry burnt ink, empty background`
+**英文补充**：`one sheer peak filling the right of centre, massive axe-cut side-brush strokes, sunlit face left as bare paper against dense shadowed face, ridge lines in dry burnt ink, a band of pale mist severing the waist so the summit floats, a tiny pine and path at lower left for scale, rest empty`
 
 ---
 
-## 三、使用建议
+## 三、五岳可以拆成系列
+
+卡牌系统支持「系列」关系，五岳天然是一条线索。若要扩成五张，传统定评可直接对应画面气质：
+
+| 岳 | 传统定评 | 画面处理 |
+|---|---|---|
+| 东岳泰山 | 雄 | 体量厚重、盘踞正中，云海在下 |
+| 西岳华山 | 险 | 孤峰壁立、栈道一小线贴崖 |
+| 南岳衡山 | 秀 | 山势连绵、林木葱郁，湿笔多 |
+| 北岳恒山 | 奇 | 崖壁层叠、悬空寺式小构 |
+| 中岳嵩山 | 奥 | 峰谷深藏、云雾层层遮断 |
+
+这样五张放一起，既是系列，又各有性格，正好对应「同世界同画风、但一张卡一个面貌」。
+
+---
+
+## 四、使用建议
 
 ### 画幅与裁切
 
 - 目标尺寸：**1060 × 1484**
-- 生成时按 5:7 出图，避免后期拉伸
-- 主体偏下或偏一侧，**上方留白**，方便卡面标题压字
+- 生成按 5:7，避免后期拉伸
+- 主体偏下或偏一侧，**上方留白**，方便卡面压标题
 
 ### 一套图的一致性
 
 - 基座段落**一字不改**，只换题材段
-- 同一批图用同一个 seed（若模型支持）
-- 墨色只用黑、灰、极淡赭石，不加彩色
+- 同批图固定同一个 seed（若模型支持）
+- 墨色只走黑、灰、极淡赭石，不加彩色
 
 ### 导出
 
-- 存为 **WebP**（现有卡牌格式），质量 80 左右
-- 单张控制在 **200-350 KB**（现有平均 308 KB）
-- 文件名用 `palette` 风格的小写英文，如 `shrimp.webp`、`mistridge.webp`
+- 存 **WebP**，质量 80 左右
+- 单张 **200-350 KB**（现有平均 308 KB）
+- 文件名用小写英文，如 `fish.webp`、`peaks.webp`
 
 ### 与卡牌字段的对应
 
-| 题材 | `category` | 建议 `rarity` |
-|---|---|---|
-| 虾 | 生物 | N |
-| 远山 | 风景 | R |
-| 雏鸡 | 生物 | N |
-| 残荷 | 风景 | R |
-| 案头清供 | 器物 | SR |
+| 题材 | `category` | `narrative_role` | 建议 `rarity` |
+|---|---|---|---|
+| 鱼 | 生物 | 见证 | N |
+| 小猫 | 生物 | 见证 | N |
+| 小狗 | 人物 | 见证 | N |
+| 五岳 · 群峰 | 风景 | 地标 | SR |
+| 五岳 · 独峰 | 风景 | 地标 | SR |
