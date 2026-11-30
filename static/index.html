@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="learning-refinement.css">
 <link rel="stylesheet" href="study-notebook.css"><link rel="stylesheet" href="/adventure/portal.css"><link rel="stylesheet" href="/adventure/arrival-letter.css">
 <link rel="stylesheet" href="/shared/desktop-shell.css">
-<link rel="stylesheet" href="theme-layout.css">
+<link rel="stylesheet" href="theme-layout.css?v=20261126-study">
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
 </head>
 <body>
@@ -197,6 +197,23 @@
         <span id="studyProgressText" aria-live="polite"></span>
       </div>
       <div class="study-mode-tag" id="studyModeTag" aria-live="polite"></div>
+      <div class="study-appearance desktop-only">
+        <label>字号
+          <select id="studyFontScale">
+            <option value="normal">标准</option>
+            <option value="large">大</option>
+            <option value="extra">特大</option>
+          </select>
+        </label>
+        <label>背景
+          <select id="studyPalette">
+            <option value="theme">随主题</option>
+            <option value="paper">米白</option>
+            <option value="sage">护眼绿</option>
+            <option value="night">深色</option>
+          </select>
+        </label>
+      </div>
       <button type="button" id="studyFocusToggle" class="btn btn-ghost study-focus-toggle" aria-pressed="false" title="隐藏导航与装饰，让注意力回到题目">◉ 专注</button>
     </div>
 
@@ -444,6 +461,12 @@
         <span data-rarity="SR">SR <i>史诗</i></span><span data-rarity="UR">UR <i>传说</i></span>
       </div>
     </div>
+    <label class="card-gallery-style desktop-only">展陈风格
+      <select id="cardGalleryStyle">
+        <option value="journal">古风手账</option>
+        <option value="night">夜间展柜</option>
+      </select>
+    </label>
     <section id="journalChapters" class="journal-chapters" aria-label="收藏章节"></section>
     <div id="journalAlbumHeading" class="journal-album-heading"></div>
     <div class="cards-grid" id="cardsGrid"></div>
@@ -486,6 +509,9 @@
   </a>
   <a href="#/books" data-nav="books" aria-label="词库">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 8h6M9 11h6"/></svg><span>词库</span>
+  </a>
+  <a href="/practice/?open=shelf" class="web-training-tab" data-nav="practice" aria-label="英语训练">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8.5 10.5 1.5 1.5 3-3M8.5 15.5h7"/></svg><span>训练</span>
   </a>
   <a href="#/adventure" data-nav="adventure" aria-label="旅行与咒语"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg><span>旅行</span></a>
   <a href="#/cards" data-nav="cards" aria-label="卡册">
@@ -630,12 +656,12 @@ ambitious 有雄心的</pre>
 <script src="/shared/json-request.js"></script>
 <script src="/shared/answer-policy.js"></script>
 <script src="/shared/domain.js"></script>
-<script src="/shared/desktop-checkpoint.js"></script>
+<script src="/shared/desktop-checkpoint.js?v=20261126-study"></script>
 <script src="/shared/reinforcement.js"></script>
 <script src="/shared/journal.js"></script>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="app.js"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="app.js?v=20261126-study"></script>
 </body>
 </html>

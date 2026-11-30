@@ -62,7 +62,7 @@ async function main(){
   const first={words:firstDb.prepare('SELECT COUNT(*) n FROM words').get().n,progress:firstDb.prepare('SELECT COUNT(*) n FROM progress').get().n,schema:firstDb.prepare('SELECT schema_version FROM schema_meta').get().schema_version};firstDb.close();
   const vocabulary=require(path.join(release,'app/vocabulary'));
   const expectedWords=(vocabulary.DESKTOP_CATALOG||vocabulary.CATALOG).reduce((n,spec)=>n+vocabulary.buildBook(spec,path.join(release,'app/seed')).words.length,0);
-  assert(first.words===expectedWords&&first.progress===0&&first.schema===13,'Fresh package contains unexpected content, study data or schema');
+  assert(first.words===expectedWords&&first.progress===0&&first.schema===14,'Fresh package contains unexpected content, study data or schema');
   await stop(fresh);results.push({scenario:'fresh-install-and-double-launch',first,reused:true,concurrent_launch_reused:true,
    default_port_already_serving:defaultPortReachable,selected_port:fresh.port,ready_ms:fresh.ready_ms,repeat_ready_ms:reused.ready_ms,pages});
   const copyDb=path.join(dir,'已有 学习 副本.db');await backup(live,copyDb);

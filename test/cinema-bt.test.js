@@ -4,6 +4,24 @@ const {createManager,install}=require('../app/cinema-bt'),{chooseTracks,cuesFrom
 function enc(v){if(Buffer.isBuffer(v))return Buffer.concat([Buffer.from(v.length+':'),v]);if(typeof v==='string')return enc(Buffer.from(v));if(typeof v==='number')return Buffer.from('i'+v+'e');if(Array.isArray(v))return Buffer.concat([Buffer.from('l'),...v.map(enc),Buffer.from('e')]);return Buffer.concat([Buffer.from('d'),...Object.keys(v).sort().flatMap(k=>[enc(k),enc(v[k])]),Buffer.from('e')]);}
 const info={name:'season',files:[{length:4,path:['episode.mkv']},{length:1,path:['note.txt']}],'piece length':16384,pieces:Buffer.alloc(20)},torrent=enc({info}),hash=crypto.createHash('sha1').update(enc(info)).digest('hex');
 const fake=()=>{const calls=[];let complete=false;return {calls,start:async()=>{},close:()=>{},done:()=>{complete=true;},rpc:async(method,args)=>{calls.push([method,args]);if(method==='addUri')return 'meta';if(method==='addTorrent')return 'film';if(method==='tellStatus')return {status:complete?'complete':'active',connections:'0',downloadSpeed:'0',files:[{index:'1',completedLength:complete?'4':'0'}]};return 'OK';}};};
+
+test('prepared local downloads are validated, copied once and restored without network transfer',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'moci-bt-import-')),source=path.join(root,'source'),directory=path.join(root,'library'),id=crypto.randomUUID(),original=path.join(source,id),engine=fake();
+ fs.mkdirSync(path.join(original,'raw'),{recursive:true});fs.mkdirSync(path.join(original,'ready'));
+ fs.writeFileSync(path.join(source,'jobs.json'),JSON.stringify([{id,hash,magnet:'magnet:?xt=urn:btih:'+hash,selected:1,title:'Test'}]));
+ fs.writeFileSync(path.join(original,hash+'.torrent'),torrent);fs.writeFileSync(path.join(original,'raw/media-0001.mkv'),'data');
+ fs.writeFileSync(path.join(original,'ready/playback.mp4'),'prepared video');
+ const captions=path.join(original,'ready/captions.json');fs.writeFileSync(captions,JSON.stringify([{id:'0',start:1,end:2,text:'Hello',translation:'你好'}]));
+ let manager=createManager({directory,engine,inspectPrepared:async()=>({format:{duration:'3'},streams:[{codec_type:'video'},{codec_type:'audio',tags:{language:'eng'}}]})});
+ try{
+  const job=await manager.importPrepared(source,'已下载 · 第 1 集');assert.equal(job.state,'ready');assert.equal(job.hash,hash);assert.equal(job.received,4);assert.equal(engine.calls.length,0);
+  assert.equal(manager.captions(job.id).cues[0].translation,'你好');assert.equal(fs.readFileSync(manager.videoPath(job.id),'utf8'),'prepared video');
+  assert.equal((await manager.importPrepared(source)).id,job.id);assert.equal(manager.list().length,1);
+  manager.close();manager=createManager({directory,engine:fake()});assert.equal(manager.list()[0].state,'ready');await manager.erase(job.id);assert.equal(fs.readFileSync(path.join(original,'ready/playback.mp4'),'utf8'),'prepared video');
+  fs.writeFileSync(captions,JSON.stringify([{id:'0',start:1,end:2,text:'Hello',translation:''}]));await assert.rejects(()=>manager.importPrepared(source),/双语字幕/);assert.equal(manager.list().length,0);
+  fs.writeFileSync(path.join(original,'raw/media-0001.mkv'),'short');await assert.rejects(()=>manager.importPrepared(source),/尚未完整/);
+ }finally{manager.close();fs.rmSync(root,{recursive:true,force:true});}
+});
 test('bundled subtitle companions belong to real video indices and contain bilingual dialogue',()=>{
  const {parseTorrent}=require('../app/cinema-torrent'),{assessBilingual}=require('../app/cinema-media'),root=path.join(__dirname,'../app/cinema-sources');
  for(const file of fs.readdirSync(root).filter(f=>f.endsWith('.srt'))){
@@ -106,6 +124,15 @@ test('SDH sound descriptions do not count as missing dialogue translations',()=>
  assert.deepEqual(assessBilingual([{text:'Hello',translation:'你好'},...sounds]),{english:1,paired:1,coverage:1,ready:true});
  assert.equal(assessBilingual([{text:'[woman] Hello',translation:''},...sounds]).ready,false);
  assert.equal(assessBilingual(sounds).ready,false);
+});
+
+test('background song captions stay available without being counted as spoken dialogue',()=>{
+ const {assessBilingual}=require('../app/cinema-media');
+ const lyrics={text:'♪ An example sung line ♪',translation:''};
+ assert.deepEqual(assessBilingual([{text:'Hello',translation:'你好'},lyrics]),{english:1,paired:1,coverage:1,ready:true});
+ assert.equal(assessBilingual([lyrics]).ready,false);
+ assert.equal(assessBilingual([{text:'♪ An example sung line ♪ Hello',translation:''}]).ready,false);
+ assert.equal(lyrics.text,'♪ An example sung line ♪');
 });
 test('subtitle companions fill missing bilingual text without replacing complete native captions',()=>{
  const {captionsForPlayback}=require('../app/cinema-media');const native=[{text:'Hello',translation:'你好',start:1,end:2}];

@@ -9,6 +9,7 @@
   if (root) root.WordMasterDesktopCheckpoint = api;
 })(typeof window === 'undefined' ? null : window, function (Domain) {
   const VERSION = 2;
+  const LEARN_GROUP_SIZE = 5;
   const PREFIX = 'wordmaster_desktop_today_v14_';
   const STAGES = new Set(['review', 'review-spelling', 'learn', 'choice', 'spelling']);
 
@@ -26,8 +27,11 @@
     && typeof value.phaseDone === 'boolean'
     && value.flow && words(value.flow.review) && words(value.flow.learn)
     && natural(value.flow.reviewTotal) && natural(value.flow.learnTotal)
-    && (value.flow.learnGroupSize === undefined || value.flow.learnGroupSize === 10)
-    && (value.flow.learnGroupStart === undefined || (natural(value.flow.learnGroupStart) && value.flow.learnGroupStart <= value.flow.learn.length && value.flow.learnGroupStart % 10 === 0))
+    && (value.flow.learnGroupSize === undefined || [LEARN_GROUP_SIZE, 10].includes(value.flow.learnGroupSize))
+    && (value.flow.learnGroupStart === undefined || (natural(value.flow.learnGroupStart) && value.flow.learnGroupStart <= value.flow.learn.length && value.flow.learnGroupStart % (value.flow.learnGroupSize || 10) === 0))
+    && (value.flow.familiarMarks === undefined || (Array.isArray(value.flow.familiarMarks) && value.flow.familiarMarks.length <= 200
+      && value.flow.familiarMarks.every(mark => Number.isSafeInteger(mark?.wordId) && mark.wordId > 0
+        && typeof mark.requestId === 'string' && /^[a-zA-Z0-9:_-]{8,128}$/.test(mark.requestId))))
     && ['reviewMeaningSkipped','reviewSpellingSkipped'].every(k=>value.flow[k]===undefined||natural(value.flow[k]))
     && (value.flow.skippedSpellingIds===undefined||(Array.isArray(value.flow.skippedSpellingIds)&&value.flow.skippedSpellingIds.length<=200&&value.flow.skippedSpellingIds.every(id=>Number.isSafeInteger(id)&&id>0)))
     && typeof value.flow.reviewHasMore === 'boolean'
@@ -114,14 +118,20 @@
   }
 
   function learnGroup(flow) {
-    return flow.learnGroupSize===10 ? flow.learn.slice(flow.learnGroupStart||0,(flow.learnGroupStart||0)+10) : flow.learn.slice();
+    const start = flow.learnGroupStart || 0;
+    return flow.learnGroupSize ? flow.learn.slice(start, start + flow.learnGroupSize) : flow.learn.slice();
+  }
+  function needsConsolidation(flow, word) {
+    return !flow.familiarMarks?.some(mark => mark.wordId === word.id);
   }
   function stageOffset(flow,stage) {
     if(stage==='review')return flow.reviewMeaningSkipped||0;
     if(stage==='review-spelling')return flow.reviewSpellingSkipped||0;
-    if(flow.learnGroupSize!==10||!['learn','choice','spelling'].includes(stage))return 0;
+    if(!flow.learnGroupSize||!['learn','choice','spelling'].includes(stage))return 0;
     const prior=flow.learn.slice(0,flow.learnGroupStart||0);
-    return stage==='spelling'?Domain.spellingWords(prior).filter(w=>!(flow.deferred||[]).some(x=>x.id===w.id)).length:prior.length;
+    if (stage === 'learn') return prior.length;
+    const practice = prior.filter(word => needsConsolidation(flow, word));
+    return stage==='spelling'?Domain.spellingWords(practice).filter(w=>!(flow.deferred||[]).some(x=>x.id===w.id)).length:practice.length;
   }
   function reviewPlan(words) {
     const passed=(word,mode)=>{const cycle=word.memory?.recall_cycle,step=cycle?.[mode];return cycle&&!cycle.complete&&step&&step.streak>=(step.errors?2:1);};
@@ -141,11 +151,11 @@
     const review=payload.review.slice(0,10),plan=reviewPlan(review),spellingOnly=!plan.meaning.length&&plan.spelling.length;
     const queue=spellingOnly?plan.spelling:plan.meaning;
     return {...snapshot,stage:spellingOnly?'review-spelling':'review',phaseDone:false,queue:queue.slice(),roundWords:queue.slice(),total:queue.length,done:0,
-      flow:{...snapshot.flow,review,reviewTotal:review.length,learn:payload.learn.slice(),learnTotal:payload.learn.length,learnGroupSize:10,learnGroupStart:0,
+      flow:{...snapshot.flow,review,reviewTotal:review.length,learn:payload.learn.slice(),learnTotal:payload.learn.length,learnGroupSize:LEARN_GROUP_SIZE,learnGroupStart:0,
         reviewMeaningSkipped:review.length-plan.meaning.length,reviewSpellingSkipped:Domain.spellingWords(review).length-plan.spelling.length,
         skippedSpellingIds:Domain.spellingWords(review).filter(w=>!plan.spelling.some(x=>x.id===w.id)).map(w=>w.id),
         completed:{review:review.length-plan.meaning.length,'review-spelling':0,learn:0,choice:0,spelling:0},deferred:[],reviewHasMore:payload.review_has_more,learnHasMore:payload.learn_has_more},
       reinforcement:{},deferredIds:[],roundXp:0,counters:{correctCount:0,firstCorrectCount:0,retryCorrectCount:0,wrongCount:0,abandonedCount:0,retryCount:0},attemptedWordIds:[],retryWordIds:[],learnAgainIds:[],learnCompletedIds:[]};
   }
-  return Object.freeze({ VERSION, key, read, write, clear, progress, sane, repairLearnManifest, learnGroup, stageOffset,reviewPlan,resumePendingSpelling,rebatchReview });
+  return Object.freeze({ VERSION, LEARN_GROUP_SIZE, key, read, write, clear, progress, sane, repairLearnManifest, learnGroup, needsConsolidation, stageOffset,reviewPlan,resumePendingSpelling,rebatchReview });
 });

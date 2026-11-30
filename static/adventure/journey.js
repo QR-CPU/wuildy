@@ -42,9 +42,27 @@
  const locate=()=>{select(Math.min(14,completed()+1));focusStage(selected);};
  document.getElementById('locateTraveler').addEventListener('click',locate);
  document.getElementById('pauseMap').addEventListener('click',e=>{const value=document.querySelector('.world-map').classList.toggle('wind-paused');e.currentTarget.setAttribute('aria-pressed',String(value));window.MociAtlasUI.actionLabel(e.currentTarget,value?'起风':'停风');document.dispatchEvent(new Event('moci-map-motion-change'));});
- document.getElementById('previewToggle').addEventListener('click',e=>{preview=!preview;previewDone=state.completed;document.getElementById('previewDay').value=String(previewDone);document.getElementById('previewCount').textContent=previewDone;document.getElementById('previewControls').hidden=!preview;e.currentTarget.setAttribute('aria-pressed',String(preview));window.MociAtlasUI.actionLabel(e.currentTarget,preview?'返回真实旅程':'路线预演');renderMap();locate();});
+ document.getElementById('previewToggle').addEventListener('click',e=>{preview=!preview;previewDone=state.completed;document.getElementById('previewDay').value=String(previewDone);document.getElementById('previewCount').textContent=previewDone;document.getElementById('previewControls').hidden=!preview;e.currentTarget.setAttribute('aria-pressed',String(preview));window.MociAtlasUI.actionLabel(e.currentTarget,preview?'返回真实旅程':'路线预演');if(!preview)syncStudyBook();renderMap();locate();});
  let previewFrame=0;document.getElementById('previewDay').addEventListener('input',e=>{previewDone=Number(e.target.value);document.getElementById('previewCount').textContent=previewDone;if(!previewFrame)previewFrame=requestAnimationFrame(()=>{previewFrame=0;selected=Math.min(14,previewDone+1);renderMap();locate();});});
- document.getElementById('journeyBook').addEventListener('change',e=>{bookId=Number(e.target.value);renderDrawer();});
+ const bookSelect = document.getElementById('journeyBook');
+ const selectedBookKey = 'wordmaster_selected_book';
+ function syncStudyBook() {
+  let saved;
+  try { saved = Number(localStorage.getItem(selectedBookKey)); } catch { /* Keep the current choice. */ }
+  if (!state.books.some(book => book.id === saved)) return;
+  bookId = saved;
+  bookSelect.value = String(saved);
+  renderDrawer();
+ }
+ bookSelect.addEventListener('change', event => {
+  bookId = Number(event.target.value);
+  if (!preview) {
+   try { localStorage.setItem(selectedBookKey, String(bookId)); } catch { /* Still use the choice in this tab. */ }
+  }
+  renderDrawer();
+ });
+ addEventListener('storage', event => { if (!preview && (event.key === selectedBookKey || event.key === 'moci-account:' + window.mociAccount?.id + ':' + selectedBookKey)) syncStudyBook(); });
+ addEventListener('pageshow', event => { if (!preview && event.persisted) syncStudyBook(); });
  document.getElementById('claimDay').addEventListener('click',async e=>{e.currentTarget.disabled=true;try{const response=await fetch('/api/adventure/campaign/complete-day',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({book_id:bookId})});const result=await response.json();if(!response.ok)throw new Error(result.reason||result.error||'旅程暂未保存');if(!result.duplicate)window.MociCampaignArrival.queue(result.stage);const arrival=await load();document.getElementById('campaignMessage').textContent=result.duplicate?'今天的旅程已经记下，不会重复推进。':`第 ${result.stage} 关已通过。明天，路会再向前一点。`;if(arrival)playArrival(arrival);}catch(e){document.getElementById('campaignMessage').textContent=e.message;document.getElementById('claimDay').disabled=false;}});
  document.getElementById('stagePins').addEventListener('click',e=>{const pin=e.target.closest('[data-stage]'),clue=e.target.closest('[data-clue]');if(pin)select(pin.dataset.stage,true);if(clue){const found=window.MociCampaignClues.unlocked(completed())[Number(clue.dataset.clue)];if(found){document.getElementById('letterTitle').textContent=found.title;document.getElementById('letterBody').textContent=found.text;document.getElementById('discoveryLetter').showModal();}}});
  document.getElementById('stageList').addEventListener('click',e=>{const button=e.target.closest('[data-list-stage]');if(button){select(button.dataset.listStage);focusStage(selected);}});
@@ -54,7 +72,7 @@
  const art=document.querySelector('.world-art');art.draggable=false;art.addEventListener('error',()=>{document.getElementById('mapError').hidden=false;});
  function playArrival(arrival){window.MociJourneyArrival.play(arrival,{before:()=>renderMap(arrival.from),after:()=>{renderMap();select(arrival.stage);}});}
  document.getElementById('previewArrival').addEventListener('click',()=>{if(preview){const stage=Math.max(1,Math.min(13,previewDone||1));playArrival({stage,from:stage-1,preview:true});}});
- async function load(){const response=await fetch('/api/adventure/campaign',{cache:'no-store'});if(!response.ok)throw new Error('旅程读取失败，请刷新重试');state=await response.json();loaded=true;const clueCount=window.MociCampaignClues.render(document.getElementById('mapClues'),state.completed);document.getElementById('mapClueCount').textContent=clueCount+' / 5 已拾得';bookId=state.books.some(b=>b.id===bookId)?bookId:(state.books.find(b=>b.id===state.days.at(-1)?.book_id)||state.books.find(b=>b.ready)||state.books.find(b=>b.newTarget||b.due)||state.books[0])?.id;document.getElementById('journeyBook').innerHTML=state.books.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')||'<option>还没有词库</option>';document.getElementById('journeyBook').value=String(bookId);renderMap();requestAnimationFrame(()=>document.body.classList.remove('atlas-loading'));return window.MociCampaignArrival.take(state);}
+ async function load(){const response=await fetch('/api/adventure/campaign',{cache:'no-store'});if(!response.ok)throw new Error('旅程读取失败，请刷新重试');state=await response.json();loaded=true;const clueCount=window.MociCampaignClues.render(document.getElementById('mapClues'),state.completed);document.getElementById('mapClueCount').textContent=clueCount+' / 5 已拾得';bookId=state.books.some(b=>b.id===bookId)?bookId:(state.books.find(b=>b.id===state.days.at(-1)?.book_id)||state.books.find(b=>b.ready)||state.books.find(b=>b.newTarget||b.due)||state.books[0])?.id;document.getElementById('journeyBook').innerHTML=state.books.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')||'<option>还没有词库</option>';bookSelect.value=String(bookId);if(!preview)syncStudyBook();renderMap();requestAnimationFrame(()=>document.body.classList.remove('atlas-loading'));return window.MociCampaignArrival.take(state);}
  const params=new URLSearchParams(location.search),alias={post:1,ford:5,camp:8,bridge:14};selected=Number(params.get('stage'))||alias[params.get('place')]||1;selected=Math.max(1,Math.min(14,selected));renderMap();
  try{const arrival=await load();if(!params.has('stage')&&!params.has('place'))selected=state.current;select(selected);if(arrival)playArrival(arrival);}catch(e){document.body.classList.remove('atlas-loading');document.getElementById('journeyStatus').textContent='旅程暂未读取';document.getElementById('campaignMessage').textContent=e.message;}
  document.addEventListener('visibilitychange',()=>{document.querySelector('.world-map').classList.toggle('tab-hidden',document.hidden);});

@@ -4,14 +4,14 @@ function createCampaign(db,planFor,workloadFor=()=>null,previewWorkloadFor=()=>n
  const day=()=>db.prepare("SELECT date('now','localtime') day").get().day;
  function eligibility(book){
   const today=day(),plan=planFor(book),workload=workloadFor(book,plan);
-  const fresh=db.prepare('SELECT w.* FROM words w JOIN progress p ON p.word_id=w.id WHERE w.book_id=? AND date(p.first_studied)=?').all(book.id,today);
+  const fresh=db.prepare('SELECT w.*, p.familiar_mark FROM words w JOIN progress p ON p.word_id=w.id WHERE w.book_id=? AND date(p.first_studied)=?').all(book.id,today);
   const due=db.prepare("SELECT COUNT(*) n FROM progress p JOIN words w ON w.id=p.word_id WHERE w.book_id=? AND p.next_due<=datetime('now','localtime')").get(book.id).n;
   const logs=db.prepare('SELECT l.* FROM review_log l JOIN words w ON w.id=l.word_id WHERE w.book_id=? AND date(l.ts)=? ORDER BY l.id').all(book.id,today);
   const good=l=>l.correct===1&&(l.outcome===null||['first_correct','retry_correct'].includes(l.outcome));
   const successes=logs.filter(good),last=new Map();
   for(const log of logs)if(['spelling','meaning'].includes(log.practice_mode))last.set(log.word_id,log);
   const quota=workload?workload.new_target:Math.min(plan.daily_quota,fresh.length+plan.remaining_new);
-  const pending=fresh.filter(w=>!successes.some(l=>l.word_id===w.id&&l.practice_mode==='meaning')||(Domain.isSpellableWord(w.headword||w.word)&&!successes.some(l=>l.word_id===w.id&&l.practice_mode==='spelling'))).length;
+  const pending=fresh.filter(w=>!w.familiar_mark&&(!successes.some(l=>l.word_id===w.id&&l.practice_mode==='meaning')||(Domain.isSpellableWord(w.headword||w.word)&&!successes.some(l=>l.word_id===w.id&&l.practice_mode==='spelling')))).length;
   const unresolved=[...last.values()].filter(l=>!good(l)).length;
   const recallPending=db.prepare("SELECT COUNT(*) n FROM recall_cycles c JOIN words w ON w.id=c.word_id WHERE w.book_id=? AND json_extract(c.state_json,'$.complete')=0").get(book.id).n;
   const plannedIds=workload?new Set(workload.review_ids):null;

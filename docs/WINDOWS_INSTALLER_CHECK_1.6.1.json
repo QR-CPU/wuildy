@@ -1,0 +1,28 @@
+{
+  "version": "1.6.1",
+  "installer": "D:\\工作区\\wordmaster\\output\\releases\\installers\\WordMaster-1.6.1-Windows-x64-Setup.exe",
+  "directory": "D:\\工作区\\wordmaster\\output\\releases\\installer-qa-7eucna\\墨词 安装验证",
+  "filesVerified": 1049,
+  "fresh": {
+    "noDatabaseInPayload": true,
+    "noInitialProgress": true,
+    "cinemaRuntimeIncluded": true,
+    "personalCinemaJobs": 0
+  },
+  "upgrade": {
+    "runningServiceClosed": true,
+    "oldPid": 13032,
+    "allRowsUnchanged": true,
+    "customFilesRetained": true
+  },
+  "databaseDigest": "8d7569824f1728c56e8465c88505e15b02ac05c3d492988f7bb02a52f6773a6f",
+  "browserPreview": {
+    "url": "http://127.0.0.1:3458",
+    "processId": 28204
+  },
+  "uninstall": {
+    "applicationRemoved": true,
+    "learningDataRetained": true,
+    "customFilesRetained": true
+  }
+}

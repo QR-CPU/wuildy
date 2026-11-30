@@ -19,9 +19,9 @@ function chooseTracks(streams){
 }
 
 // Structural check, not proof of human-checked translation or video sync.
-// Count paired dialogue, excluding Chinese-only signs/credits from the denominator.
+// Count spoken dialogue; retain sound/lyric captions without counting them as speech.
 function assessBilingual(cues){
- const dialogue=cues.filter(c=>typeof c.text==='string'&&/[a-z]/i.test(c.text.replace(/\[[^\]]*\]/g,'')));
+ const dialogue=cues.filter(c=>typeof c.text==='string'&&/[a-z]/i.test(c.text.replace(/\[[^\]]*\]/g,'').replace(/♪[^♪]*♪/g,'')));
  const paired=dialogue.filter(c=>typeof c.translation==='string'&&/[\u3400-\u9fff]/u.test(c.translation)).length;
  const coverage=dialogue.length?paired/dialogue.length:0;
  return {english:dialogue.length,paired,coverage,ready:dialogue.length>0&&coverage>=.95};

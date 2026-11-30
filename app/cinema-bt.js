@@ -2,8 +2,9 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {createEngine,available}=require('./cinema-engine');
 const {normalizeMagnet,parseTorrent}=require('./cinema-torrent');
-const {prepareMedia,cuesFromSrt,assessBilingual}=require('./cinema-media');
-function createManager({directory,engine=createEngine(path.join(directory,'engine')),prepare=prepareMedia,allowLocalWebSeeds=false,pollMs=1200,metadataDirectory=path.join(__dirname,'cinema-sources')}={}){
+const {prepareMedia,cuesFromSrt,assessBilingual,execute}=require('./cinema-media');
+const probePrepared=async file=>JSON.parse(await execute('ffprobe',['-v','error','-show_streams','-show_format','-of','json',file]));
+function createManager({directory,engine=createEngine(path.join(directory,'engine')),prepare=prepareMedia,inspectPrepared=probePrepared,allowLocalWebSeeds=false,pollMs=1200,metadataDirectory=path.join(__dirname,'cinema-sources')}={}){
  const index=path.join(directory,'jobs.json'),jobs=new Map(),controllers=new Map(),actions=new Set();let timer,checking=false,closed=false,loadError='';
  const root=path.resolve(directory);
  function folder(id){if(!/^[0-9a-f-]{36}$/.test(id))throw Error('影片编号无效');const result=path.resolve(root,id);if(path.dirname(result)!==root)throw Error('下载目录无效');return result;}
@@ -11,9 +12,37 @@ function createManager({directory,engine=createEngine(path.join(directory,'engin
  const storageName=file=>`media-${String(file.index).padStart(4,'0')}${path.extname(file.name).toLowerCase().slice(0,16)}`;
  function save(){if(loadError)throw Error(loadError);fs.mkdirSync(root,{recursive:true});fs.writeFileSync(index+'.tmp',JSON.stringify([...jobs.values()]));fs.renameSync(index+'.tmp',index);}
  try{if(fs.existsSync(index)){const rows=JSON.parse(fs.readFileSync(index,'utf8'));if(!Array.isArray(rows)||rows.length>500)throw Error('Invalid records');for(const row of rows){folder(row.id);normalizeMagnet(row.magnet);if(!['resolving','selecting','downloading','waiting','processing','queued','ready','needs-subtitles','paused','error'].includes(row.state))throw Error('Invalid state');if(['resolving','downloading','waiting','processing','queued'].includes(row.state)){row.state='paused';row.message='上次任务已暂停，点击继续';}delete row.gid;jobs.set(row.id,row);}}}catch{jobs.clear();loadError='影片下载记录无法读取，原文件已保留；其他学习功能不受影响。';}
- function view(job){return {id:job.id,title:job.title,state:job.state,message:job.message||'',bytes:job.bytes||0,received:job.received||0,speed:job.speed||0,connections:job.connections||0,progress:job.progress||0,files:job.files||[],selected:job.selected,updated:job.updated,bilingual:!!job.bilingual};}
+ function view(job){return {id:job.id,hash:job.hash,title:job.title,state:job.state,message:job.message||'',bytes:job.bytes||0,received:job.received||0,speed:job.speed||0,connections:job.connections||0,progress:job.progress||0,files:job.files||[],selected:job.selected,updated:job.updated,bilingual:!!job.bilingual};}
  function list(){return [...jobs.values()].map(view).reverse();}
  function get(id){const job=jobs.get(id);if(!job)throw Error('找不到这项下载');return job;}
+ // Internal migration only: no HTTP endpoint accepts filesystem paths.
+ // Copy actual completed media into owned storage; never invent a download result.
+ async function importPrepared(sourceDirectory,title){
+  if(closed||loadError)throw Error(loadError||'下载服务已关闭');
+  const sourceRoot=fs.realpathSync(sourceDirectory),rows=JSON.parse(fs.readFileSync(path.join(sourceRoot,'jobs.json'),'utf8'));
+  if(!Array.isArray(rows)||rows.length!==1)throw Error('请选择只有一项已完成影片的目录');
+  const original=rows[0];if(!/^[0-9a-f-]{36}$/.test(original.id))throw Error('影片编号无效');
+  const magnet=normalizeMagnet(original.magnet);if(magnet.hash!==original.hash)throw Error('片源标识不一致');
+  const base=fs.realpathSync(path.join(sourceRoot,original.id));if(!base.startsWith(sourceRoot+path.sep))throw Error('影片目录无效');
+  const ownedSource=name=>{const file=fs.realpathSync(path.join(base,name));if(!file.startsWith(base+path.sep))throw Error('影片路径超出来源目录');return file;};
+  const torrent=fs.readFileSync(ownedSource(original.hash+'.torrent')),meta=parseTorrent(torrent,original.hash,{allowLocalWebSeeds});
+  const selected=meta.videos.find(f=>f.index===original.selected);if(!selected)throw Error('已完成影片未选择剧集');
+  if(fs.statSync(ownedSource(path.join('raw',storageName(selected)))).size!==selected.bytes)throw Error('原始影片尚未完整');
+  const video=ownedSource('ready/playback.mp4'),captionsFile=ownedSource('ready/captions.json');
+  if(fs.statSync(captionsFile).size>2*1024*1024)throw Error('字幕文件过大');
+  const cues=JSON.parse(fs.readFileSync(captionsFile,'utf8'));
+  if(!Array.isArray(cues)||cues.length>5000||cues.some(c=>!c||!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<0||c.end<=c.start||typeof c.text!=='string'||typeof c.translation!=='string'||c.text.length+c.translation.length>4000)||!assessBilingual(cues).ready)throw Error('现有影片的双语字幕不完整');
+  const probe=await inspectPrepared(video);
+  if(!(Number(probe.format?.duration)>0)||!probe.streams?.some(s=>s.codec_type==='video')||!probe.streams?.some(s=>s.codec_type==='audio'&&/^(eng|en)$/i.test(s.tags?.language||'')))throw Error('现有影片没有可播放的英语音视频');
+  const existing=[...jobs.values()].find(j=>j.hash===original.hash&&j.selected===selected.index&&j.state==='ready'&&fs.existsSync(path.join(readyDir(j.id),'playback.mp4'))&&fs.existsSync(path.join(readyDir(j.id),'captions.json')));
+  if(existing)return view(existing);
+  if(jobs.size>=100)throw Error('下载列表已满，请先清理旧影片');
+  const id=crypto.randomUUID(),job={id,hash:magnet.hash,magnet:magnet.uri,title:typeof title==='string'&&title.trim()?title.trim().slice(0,200):original.title,seriesTitle:original.seriesTitle,files:meta.videos,allFiles:meta.files,selected:selected.index,bytes:selected.bytes,received:selected.bytes,speed:0,connections:0,progress:1,state:'ready',bilingual:true,message:'本机已有影片，双语字幕已就绪',updated:Date.now()};
+  fs.mkdirSync(readyDir(id),{recursive:true});
+  await fs.promises.copyFile(video,path.join(readyDir(id),'playback.mp4'),fs.constants.COPYFILE_EXCL);
+  fs.copyFileSync(captionsFile,path.join(readyDir(id),'captions.json'),fs.constants.COPYFILE_EXCL);fs.writeFileSync(torrentPath(job),torrent,{flag:'wx'});
+  jobs.set(id,job);try{save();}catch(error){jobs.delete(id);throw error;}return view(job);
+ }
  function change(job,values){Object.assign(job,values,{updated:Date.now()});save();}
  function torrentPath(job){return path.join(folder(job.id),job.hash+'.torrent');}
  async function status(job){return engine.rpc('tellStatus',[job.gid,['status','files','downloadSpeed','connections','errorMessage','completedLength']]);}
@@ -81,7 +110,7 @@ function createManager({directory,engine=createEngine(path.join(directory,'engin
  function videoPath(id){get(id);return path.join(readyDir(id),'playback.mp4');}
  function close(){closed=true;clearInterval(timer);for(const c of controllers.values())c.abort();for(const job of jobs.values())if(['resolving','downloading','waiting','processing','queued'].includes(job.state))Object.assign(job,{state:'paused',speed:0,message:'已随软件关闭而暂停'});if(jobs.size)save();engine.close();}
  const guarded=fn=>async(id,...args)=>{while(actions.has(id)){if(closed)throw Error('下载服务已关闭');await new Promise(r=>setTimeout(r,20));}if(closed)throw Error('下载服务已关闭');actions.add(id);try{return await fn(id,...args);}finally{actions.delete(id);}};
- return {list,add,resume:guarded(resume),select:guarded(select),pause:guarded(pause),erase:guarded(erase),tick,captions,setSubtitles,videoPath,close,folder,issue:()=>loadError};
+ return {list,add,importPrepared,resume:guarded(resume),select:guarded(select),pause:guarded(pause),erase:guarded(erase),tick,captions,setSubtitles,videoPath,close,folder,issue:()=>loadError};
 }
 function install(app,{directory=process.env.WORDMASTER_CINEMA_DIR||path.join(path.dirname(path.resolve(process.env.WORDMASTER_DB_PATH||path.join(__dirname,'../data/wordmaster.db'))),'cinema-bt'),manager=createManager({directory})}={}){
  const express=require('express');

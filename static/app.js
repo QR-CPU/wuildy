@@ -12,6 +12,7 @@ const GUIDED_SPELLING_KEY = 'wordmaster_guided_spelling';
 const IS_ANDROID_APP = window.Capacitor?.getPlatform?.() === 'android';
 if (IS_ANDROID_APP) document.documentElement.classList.add('is-android-app');
 else document.documentElement.classList.add('journal-desktop');
+if (window.mociAccount) document.documentElement.classList.add('moci-hosted-web');
 
 // WebView may consume the first synthesized click to dismiss its IME. Handle
 // a real tap at touchend, then ignore the matching click so one tap is one action.
@@ -322,13 +323,13 @@ function route() {
   else if (!IS_ANDROID_APP && hash === '#/practice') {
     prepareTraining();
     show('practice');
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
     if (!$('#topStats').hasChildNodes()) api('/api/stats').then(s => Home.renderStats(s)).catch(() => {});
   }
   else if (!IS_ANDROID_APP && hash === '#/cinema') {
     prepareCinema();
     show('cinema');
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
   else if (hash === '#/stats') Stats.render();
   else if (hash === '#/cards') Cards.render();
@@ -349,7 +350,7 @@ if (!IS_ANDROID_APP) document.querySelector('.topbar-nav').addEventListener('cli
   }
   const target = new URL(link.href, location.href);
   if (target.origin === location.origin && target.pathname === location.pathname) {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 });
 window.addEventListener('androidback', () => {
@@ -743,6 +744,33 @@ $('#desktopTodayBookSelect').addEventListener('change', event => {
   $('#todayBookSelect').value = event.target.value;
   $('#todayBookSelect').dispatchEvent(new Event('change'));
 });
+if (!IS_ANDROID_APP) {
+  for (const [id, key, target, dataKey] of [
+    ['studyFontScale', 'wordmaster_learning_font', 'view-study', 'studyFont'],
+    ['studyPalette', 'wordmaster_learning_appearance', 'view-study', 'studyPalette'],
+    ['cardGalleryStyle', 'wordmaster_card_gallery_style', 'view-cards', 'galleryStyle'],
+  ]) {
+    const select = document.getElementById(id);
+    if (!select) continue;
+    const apply = value => {
+      const fallback = select.options[0].value;
+      select.value = Array.from(select.options).some(option => option.value === value) ? value : fallback;
+      document.getElementById(target).dataset[dataKey] = select.value;
+    };
+    try { apply(localStorage.getItem(key)); } catch { apply(null); }
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try { localStorage.setItem(key, select.value); } catch { /* Keep the choice for this page. */ }
+    });
+    const sync = () => {
+      try { apply(localStorage.getItem(key)); } catch { /* Keep the choice for this page. */ }
+    };
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === `moci-account:${window.mociAccount?.id}:${key}`) sync();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+  }
+}
 $('#hubStart').addEventListener('click', () => {
   if (IS_ANDROID_APP) return;
   const book = Home.books.find(item => item.id === Home.selectedBookId);
@@ -880,10 +908,10 @@ const Home = {
     if (!IS_ANDROID_APP) $('#desktopRoundSize').value = String(desktopRoundSize());
     const usable = books.filter(book => book.word_count > 0);
     const stored = Number(localStorage.getItem('wordmaster_selected_book') || 0);
-    const preferred = usable.find(book => book.id === (this.selectedBookId || stored));
+    const preferred = usable.find(book => book.id === (stored || this.selectedBookId));
     const nextTask = IS_ANDROID_APP
       ? usable.find(book => book.due_review > 0 || (book.plan.daily_quota - book.new_today) > 0)
-      : Domain.chooseTodayBook(books, this.selectedBookId || stored);
+      : Domain.chooseTodayBook(books, stored || this.selectedBookId);
     this.selectedBookId = (preferred || nextTask || usable[0])?.id || 0;
     select.innerHTML = books.length
       ? books.map(book => `<option value="${book.id}">${esc(book.name)}${book.word_count ? '' : ' · 暂无单词'}</option>`).join('')
@@ -1142,6 +1170,17 @@ function normalizePos(pos) {
   return Domain.normalizePartOfSpeech(pos);
 }
 
+function syncTodayBook() {
+  if (IS_ANDROID_APP || Home.section !== 'today' || !Home.stats
+    || (location.hash && location.hash !== '#/')) return;
+  Home.renderToday(Home.books, Home.stats, Home.mistakeCount);
+}
+window.addEventListener('storage', event => {
+  const key = 'wordmaster_selected_book';
+  if (event.key === key || event.key === `moci-account:${window.mociAccount?.id}:${key}`) syncTodayBook();
+});
+window.addEventListener('pageshow', event => { if (event.persisted) syncTodayBook(); });
+
 const Study = {
   bookId: null, mode: null, queue: [], total: 0, done: 0,
   correctCount: 0, firstCorrectCount: 0, retryCorrectCount: 0,
@@ -1186,7 +1225,7 @@ const Study = {
       if (!IS_ANDROID_APP && mode === 'learn' && words.length) {
         this.todayFlow = { bookId, day: Domain.localDayKey(), stage: 'learn',
           review: [], learn: words, reviewTotal: 0, learnTotal: words.length,
-          learnGroupSize: 10, learnGroupStart: 0,
+          learnGroupSize: DesktopCheckpoint.LEARN_GROUP_SIZE, learnGroupStart: 0,
           completed: {review:0,learn:0,choice:0,spelling:0}, deferred: [],
           guided: this.guidedRun,
           reviewHasMore: false, learnHasMore: false };
@@ -1253,7 +1292,7 @@ const Study = {
         reviewSpellingSkipped: Domain.spellingWords(payload.review).length-reviewPlan.spelling.length,
         skippedSpellingIds: Domain.spellingWords(payload.review).filter(w=>!reviewPlan.spelling.some(x=>x.id===w.id)).map(w=>w.id),
         learnTotal: payload.learn.length,
-        learnGroupSize: 10, learnGroupStart: 0,
+        learnGroupSize: DesktopCheckpoint.LEARN_GROUP_SIZE, learnGroupStart: 0,
         resumingUnfinished: Boolean(payload.unfinished_total),
         completed: { review: payload.review.length-reviewPlan.meaning.length, learn: 0, choice: 0, spelling: 0 }, deferred: [],
         reviewHasMore: payload.review_has_more,
@@ -1294,6 +1333,7 @@ const Study = {
         learnTotal: this.todayFlow.learnTotal,
         learnGroupSize: this.todayFlow.learnGroupSize,
         learnGroupStart: this.todayFlow.learnGroupStart,
+        familiarMarks: this.todayFlow.familiarMarks,
         resumingUnfinished: this.todayFlow.resumingUnfinished,
         reviewMeaningSkipped: this.todayFlow.reviewMeaningSkipped,
         reviewSpellingSkipped: this.todayFlow.reviewSpellingSkipped,
@@ -1400,8 +1440,8 @@ const Study = {
       { id: 'review', title: flow.resumingUnfinished?'接续巩固 · 回忆词义':'旧词 · 回忆词义', target: flow.reviewTotal },
       { id: 'review-spelling', title: flow.resumingUnfinished?'接续巩固 · 拼写回忆':'旧词 · 拼写回忆', target: Domain.spellingWords(flow.review).filter(word => !(flow.deferred || []).some(item => item.id === word.id)).length },
       { id: 'learn', title: '学习新词', target: flow.learnTotal },
-      { id: 'choice', title: '选择巩固', target: flow.learnTotal },
-      { id: 'spelling', title: '拼写回忆', target: Domain.spellingWords(flow.learn).filter(word => !(flow.deferred || []).some(item => item.id === word.id)).length },
+      { id: 'choice', title: '选择巩固', target: flow.learn.filter(word => DesktopCheckpoint.needsConsolidation(flow, word)).length },
+      { id: 'spelling', title: '拼写回忆', target: Domain.spellingWords(flow.learn).filter(word => DesktopCheckpoint.needsConsolidation(flow, word) && !(flow.deferred || []).some(item => item.id === word.id)).length },
     ];
     $('#desktopStudySteps').innerHTML = steps.map((step, i) => {
       const done = Math.min(completed[step.id] || 0, step.target);
@@ -1423,7 +1463,8 @@ const Study = {
     const achieved = Math.min(total, Math.min(flow.reviewTotal, reviewed || 0)
       + Math.min(flow.learnTotal, completed.learn));
     const pct = total ? Math.round(achieved * 100 / total) : 100;
-    const groupNote=['review','review-spelling'].includes(flow.stage)?`本组旧词：词义→拼写${flow.reviewHasMore?' · 完成后可休息，再接下一组':''}`:flow.learnGroupSize===10&&flow.learn.length ? `新词第 ${Math.floor((flow.learnGroupStart||0)/10)+1} / ${Math.ceil(flow.learn.length/10)} 组 · 认识→选择→拼写` : '选择与拼写逐轮完成';
+    const groupSize = flow.learnGroupSize;
+    const groupNote=['review','review-spelling'].includes(flow.stage)?`本组旧词：词义→拼写${flow.reviewHasMore?' · 完成后可休息，再接下一组':''}`:groupSize&&flow.learn.length ? `新词第 ${Math.floor((flow.learnGroupStart||0)/groupSize)+1} / ${Math.ceil(flow.learn.length/groupSize)} 组 · 认识→选择→拼写` : '选择与拼写逐轮完成';
     $('#desktopStudyOverallText').textContent = `本批任务 ${achieved} / ${total} 词 · ${groupNote}`;
     $('#desktopStudyOverallFill').style.width = `${pct}%`;
   },
@@ -1431,6 +1472,10 @@ const Study = {
   continueToday(stage) {
     if (!this.todayFlow) return;
     this.todayFlow.stage = stage;
+    const studyGroup = DesktopCheckpoint.learnGroup(this.todayFlow).filter(word => DesktopCheckpoint.needsConsolidation(this.todayFlow, word));
+    $('#studyDone').classList.add('hidden');
+    $('#studyStage').classList.remove('hidden');
+    $('#studyStage').classList.toggle('dictionary-stage', stage === 'learn');
     if (stage === 'review-spelling') {
       this.mode = 'spelling';
       $('#studyModeTag').textContent = this.todayFlow.resumingUnfinished?'接续巩固 · 看中文拼写':'旧词复习 · 看中文拼写';
@@ -1442,15 +1487,12 @@ const Study = {
     } else if (stage === 'choice') {
       this.mode = 'meaning';
       $('#studyModeTag').textContent = '第二轮 · 选择巩固';
-      this.begin(DesktopCheckpoint.learnGroup(this.todayFlow).map(word => ({ ...word, is_new: 0 })));
+      this.begin(studyGroup.map(word => ({ ...word, is_new: 0 })));
     } else if (stage === 'spelling') {
       this.mode = 'spelling';
       $('#studyModeTag').textContent = '第三轮 · 拼写回忆';
-      this.begin(Domain.spellingWords(DesktopCheckpoint.learnGroup(this.todayFlow)).filter(word => !(this.todayFlow.deferred || []).some(item => item.id === word.id)).map(word => ({ ...word, is_new: 0 })));
+      this.begin(Domain.spellingWords(studyGroup).filter(word => !(this.todayFlow.deferred || []).some(item => item.id === word.id)).map(word => ({ ...word, is_new: 0 })));
     }
-    $('#studyDone').classList.add('hidden');
-    $('#studyStage').classList.remove('hidden');
-    $('#studyStage').classList.toggle('dictionary-stage', stage === 'learn');
   },
 
   startGuidedSpelling(bookId) {
@@ -1813,6 +1855,7 @@ const Study = {
   renderLearn(w) {
     const stage = $('#studyStage');
     const context = window.WordMasterLearningContext.context(w);
+    const canMarkFamiliar = !IS_ANDROID_APP && this.todayFlow?.stage === 'learn' && Number(w.is_new) === 1;
     stage.innerHTML = `
     <article class="quiz-card dictionary-entry" id="quizCard">
       <p class="quiz-kicker dictionary-kicker">LEARN · 第一轮 / 认识新词</p>
@@ -1835,6 +1878,7 @@ const Study = {
         <span class="dictionary-swipe-note">左滑还不太熟 · 右滑认识了</span>
         <button class="btn btn-ghost" id="learnAgain">还不太熟 <kbd>←</kbd></button>
         <button class="btn btn-primary" id="learnKnow">认识了 <kbd>Enter</kbd></button>
+        ${canMarkFamiliar ? '<button type="button" class="btn btn-ghost" id="learnFamiliar" title="略过本组练习，七天后复习">已认识，跳过</button>' : ''}
       </div>
     </article>`;
     speak(wordSpeech(w));
@@ -1859,25 +1903,41 @@ const Study = {
     const toggleMeaning = () => { if (!IS_ANDROID_APP) return; setMeaningOpen($('#flipToggle').getAttribute('aria-expanded') !== 'true'); };
     bindTapAction($('#flipToggle'), toggleMeaning);
 
-    const saveLearnChoice = async (needsReview) => {
+    const saveLearnChoice = async (needsReview, familiar = false) => {
       if (this.locked) return;
       this.locked = true;
       $('#learnKnow').disabled = true;
       $('#learnAgain').disabled = true;
+      if (canMarkFamiliar) $('#learnFamiliar').disabled = true;
+      const requestId = `${this.sessionId}:${w.id}`;
+      const run = this.runToken;
       const save = async () => {
         try {
-          await api('/api/learn', { method: 'POST', body: { word_id: w.id } });
+          await api('/api/learn', { method: 'POST', body: { word_id: w.id, ...(familiar ? { familiar: 'mark', request_id: requestId } : {}) } });
         } catch (error) {
+          if (this.runToken !== run) return;
+          if (familiar && /已有复习记录/.test(error.message)) {
+            $('#learnFamiliar').hidden = true;
+            $('#learnKnow').disabled = $('#learnAgain').disabled = false;
+            this.locked = false;
+            toast(error.message);
+            return;
+          }
           this.showSaveFailure(save);
           return;
         }
+        if (this.runToken !== run) return;
         this.clearSaveFailure();
+        if (familiar) {
+          this.todayFlow.familiarMarks ||= [];
+          this.todayFlow.familiarMarks.push({ wordId: w.id, requestId });
+        }
         const choice = Domain.recordLearnChoice(this.learnCompletedIds, w.id, needsReview);
         this.done = choice.completedCount;
         if (choice.requeue) {
           this.learnAgainIds.add(String(w.id));
           this.queue.push(w); // 没记住的本轮再看一次
-        } else {
+        } else if (!familiar) {
           this.correctCount++;
         }
         this.retryCount = this.learnAgainIds.size;
@@ -1890,6 +1950,7 @@ const Study = {
 
     bindTapAction($('#learnKnow'), () => saveLearnChoice(false));
     bindTapAction($('#learnAgain'), () => saveLearnChoice(true));
+    if (canMarkFamiliar) bindTapAction($('#learnFamiliar'), () => saveLearnChoice(false, true));
 
     const card = $('#quizCard');
     let swipeStart = null;
@@ -2345,6 +2406,11 @@ const Study = {
     }
     if (this.todayFlow) {
       const flow = this.todayFlow;
+      const learnGroup = DesktopCheckpoint.learnGroup(flow);
+      const practiceWords = learnGroup.filter(word => DesktopCheckpoint.needsConsolidation(flow, word));
+      const familiarCount = learnGroup.length - practiceWords.length;
+      const nextGroupStart = (flow.learnGroupStart || 0) + (flow.learnGroupSize || flow.learn.length);
+      const nextGroupCount = Math.min(flow.learnGroupSize || 0, Math.max(0, flow.learn.length - nextGroupStart));
       flow.completed[flow.stage] = DesktopCheckpoint.stageOffset(flow,flow.stage)+this.total;
       const needsMore = flow.reviewHasMore || flow.learnHasMore;
       $('#desktopDoneEyebrow').classList.remove('hidden');
@@ -2356,14 +2422,40 @@ const Study = {
       const resultColumns = flow.stage === 'learn'
         ? `<div><strong>${this.total}</strong><small>认识新词</small></div>
           <div><strong>${this.learnAgainIds.size}</strong><small>本轮回看</small></div>
-          <div><strong>${Domain.spellingWords(DesktopCheckpoint.learnGroup(flow)).length}</strong><small>本组可巩固默写</small></div>`
+          <div><strong>${familiarCount}</strong><small>标记熟词</small></div>`
         : `<div><strong>${this.firstCorrectCount}</strong><small>首次答对</small></div>
           <div><strong>${this.retryCorrectCount}</strong><small>回炉答对</small></div>
           <div><strong>${this.wrongCount + this.abandonedCount}</strong><small>错误或跳过次数</small></div>`;
       $('#desktopDoneJourney').innerHTML = `<div class="desktop-done-head"><span>${stepCopy}</span><strong>${flow.stage === 'learn' ? this.total + ' 已认识' : this.correctCount + ' 已通过'} / ${this.total} 词${this.deferredIds?.size ? ` · ${this.deferredIds.size} 待强化` : ''}</strong></div>
         <div class="desktop-done-numbers">${resultColumns}</div>
-        <p>${flow.stage === 'learn' ? '已建立第一印象，接下来隐藏释义，用选择题回忆这批词。'
+        <p>${flow.stage === 'learn' ? '下一轮会练习本组的新词。已标记的熟词安排在七天后复习。'
           : '已完成的答题会真实记录到学习数据，复习日期仍遵循现有规则。'}</p>`;
+      if (flow.stage === 'learn' && familiarCount) {
+        const undoList = document.createElement('div');
+        undoList.className = 'study-familiar-list';
+        undoList.setAttribute('aria-label', '本组标记的熟词');
+        for (const word of learnGroup) {
+          const mark = flow.familiarMarks?.find(item => item.wordId === word.id);
+          if (!mark) continue;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn btn-ghost';
+          button.textContent = `撤销熟词 · ${wordHeadword(word)}`;
+          button.onclick = async () => {
+            const continueButton = $('#doneAgain');
+            button.disabled = continueButton.disabled = true;
+            try {
+              await api('/api/learn', { method: 'POST', body: { word_id: word.id, familiar: 'undo', request_id: mark.requestId } });
+              if (this.todayFlow !== flow) return;
+              flow.familiarMarks = flow.familiarMarks.filter(item => item !== mark);
+              await this.finish();
+            } catch (error) { toast(error.message); }
+            finally { button.disabled = continueButton.disabled = false; }
+          };
+          undoList.append(button);
+        }
+        $('#desktopDoneJourney').append(undoList);
+      }
       $('#desktopDoneJourney').classList.remove('hidden');
       this.renderTodayJourney();
       // A saved milestone is as resumable as a saved individual question.
@@ -2381,22 +2473,21 @@ const Study = {
         $('#doneAgain').textContent = '继续下一组复习 · 最多 10 个 →';
         $('#doneAgain').onclick = continueBatch;
       } else if (['review','review-spelling'].includes(flow.stage) && flow.learn.length) {
-        $('#doneSummary').textContent = `到期复习完成 ${this.total} 词。接下来认识 ${flow.learn.length} 个今日新词。`;
-        $('#doneAgain').textContent = `继续学习新词 · ${flow.learn.length} 个 →`;
+        $('#doneSummary').textContent = `到期复习完成 ${this.total} 词。今日还有 ${flow.learn.length} 个新词，下一组 ${learnGroup.length} 个。`;
+        $('#doneAgain').textContent = `继续学习新词 · ${learnGroup.length} 个 →`;
         $('#doneAgain').onclick = () => this.continueToday('learn');
       } else if (flow.stage === 'learn' && flow.learn.length) {
-        $('#doneSummary').textContent = `认识了 ${this.total} 个新词。第二轮不再提前显示释义，选出正确词义。`;
-        $('#doneAgain').textContent = '继续第二轮 · 选择巩固 →';
+        $('#doneSummary').textContent = `本组 ${this.total} 个词，${practiceWords.length} 个待巩固${familiarCount ? `，${familiarCount} 个已标为熟词` : ''}。`;
+        $('#doneAgain').textContent = practiceWords.length ? '继续第二轮 · 选择巩固 →' : '完成本组 →';
         $('#doneAgain').onclick = () => this.continueToday('choice');
-      } else if (flow.stage === 'choice' && Domain.spellingWords(DesktopCheckpoint.learnGroup(flow)).some(word => !(flow.deferred || []).some(item => item.id === word.id))) {
+      } else if (flow.stage === 'choice' && Domain.spellingWords(practiceWords).some(word => !(flow.deferred || []).some(item => item.id === word.id))) {
         $('#doneSummary').textContent = `选择巩固结束。第三轮看中文，独立拼写同一批新词。`;
         $('#doneAgain').textContent = '继续第三轮 · 拼写回忆 →';
         $('#doneAgain').onclick = () => this.continueToday('spelling');
-      } else if (['choice','spelling'].includes(flow.stage) && flow.learnGroupSize===10 && (flow.learnGroupStart||0)+10<flow.learn.length) {
-        const nextCount=Math.min(10,flow.learn.length-(flow.learnGroupStart||0)-10);
-        $('#doneSummary').textContent += ` 本组已结束，接下来认识下一组 ${nextCount} 个词。`;
-        $('#doneAgain').textContent = `继续下一组 · ${nextCount} 个新词 →`;
-        $('#doneAgain').onclick = () => {flow.learnGroupStart=(flow.learnGroupStart||0)+10;this.continueToday('learn');};
+      } else if (['choice','spelling'].includes(flow.stage) && nextGroupCount) {
+        $('#doneSummary').textContent += ` 本组已结束，接下来认识下一组 ${nextGroupCount} 个词。`;
+        $('#doneAgain').textContent = `继续下一组 · ${nextGroupCount} 个新词 →`;
+        $('#doneAgain').onclick = () => { flow.learnGroupStart = nextGroupStart; this.continueToday('learn'); };
       } else if (needsMore) {
         $('#doneAgain').textContent = '继续剩余今日任务 →';
         $('#doneAgain').onclick = continueBatch;
@@ -2464,9 +2555,11 @@ const Study = {
     // A completed daily route can advance one campaign stage. The server checks
     // saved answers, new-word consolidation, due reviews and the unique local day.
     if (!IS_ANDROID_APP && this.todayFlow && !this.todayFlow.reviewHasMore && !this.todayFlow.learnHasMore
-      && (this.todayFlow.learnGroupSize!==10 || (this.todayFlow.learnGroupStart||0)+10>=this.todayFlow.learn.length)
+      && (!this.todayFlow.learnGroupSize || (this.todayFlow.learnGroupStart||0)+this.todayFlow.learnGroupSize>=this.todayFlow.learn.length)
       && !this.deferredIds?.size && !this.todayFlow.deferred?.length
-      && (this.todayFlow.stage === 'spelling' || (['review','review-spelling'].includes(this.todayFlow.stage) && !this.todayFlow.learn.length && (this.todayFlow.stage === 'review-spelling' || !Domain.spellingWords(this.todayFlow.review).length)))) {
+      && (this.todayFlow.stage === 'spelling'
+        || (this.todayFlow.stage === 'choice' && !Domain.spellingWords(DesktopCheckpoint.learnGroup(this.todayFlow)).some(word => DesktopCheckpoint.needsConsolidation(this.todayFlow, word)))
+        || (['review','review-spelling'].includes(this.todayFlow.stage) && !this.todayFlow.learn.length && (this.todayFlow.stage === 'review-spelling' || !Domain.spellingWords(this.todayFlow.review).length)))) {
       try {
         const travel = await api('/api/adventure/campaign/complete-day', { method:'POST', body:{book_id:this.bookId} });
         if(travel.ok&&!travel.duplicate)window.MociCampaignArrival?.queue(travel.stage);

@@ -25,14 +25,16 @@ function createDailyWorkload(db){
   return [...byId.values()].map(w=>({...w,unfinished:ids.has(w.id)}));
  }
  function complete(word,created){
-  if(!word||!word.last_review||word.last_review<created||!word.next_due||word.next_due<=clock().now)return false;
+  if(!word?.next_due||word.next_due<=clock().now)return false;
+  if(word.familiar_mark)return true;
+  if(!word.last_review||word.last_review<created)return false;
   const row=db.prepare('SELECT state_json FROM recall_cycles WHERE word_id=?').get(word.id);
   if(row)return JSON.parse(row.state_json).complete===true;
   return !Domain.isSpellableWord(word.headword||word.word)&&word.next_due>clock().now;
  }
  function view(record,book,plan){
   const {day,now}=clock(),ids=JSON.parse(record.review_ids_json);
-  const words=ids.length?db.prepare(`SELECT w.*,p.wrong,p.streak,p.review_level,p.last_review,p.next_due,0 is_new
+  const words=ids.length?db.prepare(`SELECT w.*,p.wrong,p.streak,p.review_level,p.last_review,p.next_due,p.familiar_mark,0 is_new
     FROM words w JOIN progress p ON p.word_id=w.id WHERE w.book_id=? AND w.id IN (${ids.map(()=>'?').join(',')})`).all(book.id,...ids):[];
   const byId=new Map(words.map(w=>[w.id,w]));
   const remaining=ids.map(id=>byId.get(id)).filter(w=>w&&!complete(w,record.created_at));

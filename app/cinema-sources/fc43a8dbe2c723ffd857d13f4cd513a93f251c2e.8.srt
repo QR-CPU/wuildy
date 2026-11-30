@@ -1,0 +1,3143 @@
+1
+00:00:21,980 --> 00:00:24,030
+放我出去
+<font face="微软雅黑"><font size="14">Let me out of here!</font></font>
+
+2
+00:00:25,370 --> 00:00:27,970
+来人啊
+<font face="微软雅黑"><font size="14">Somebody, please!</font></font>
+
+3
+00:00:30,600 --> 00:00:32,380
+放我出去
+<font face="微软雅黑"><font size="14">Let me out!</font></font>
+
+4
+00:00:53,200 --> 00:00:54,340
+你的儿子
+<font face="微软雅黑"><font size="14">Your son.</font></font>
+
+5
+00:00:55,610 --> 00:00:58,310
+我们知道你一直在与他联系
+<font face="微软雅黑"><font size="14">We know you've been in contact with him.</font></font>
+
+6
+00:01:00,290 --> 00:01:02,310
+放开我...
+<font face="微软雅黑"><font size="14">You have to let me...</font></font>
+
+7
+00:01:02,310 --> 00:01:06,600
+你什么时候与他联系的  如何联系的
+<font face="微软雅黑"><font size="14">When and how did you make contact with him?</font></font>
+
+8
+00:01:08,140 --> 00:01:09,160
+什么
+<font face="微软雅黑"><font size="14">What?</font></font>
+
+9
+00:01:11,750 --> 00:01:12,830
+六个人
+<font face="微软雅黑"><font size="14">Six.</font></font>
+
+10
+00:01:14,090 --> 00:01:15,090
+什么
+<font face="微软雅黑"><font size="14">What?</font></font>
+
+11
+00:01:16,660 --> 00:01:17,890
+六个人
+<font face="微软雅黑"><font size="14">Six.</font></font>
+
+12
+00:01:19,440 --> 00:01:22,700
+这周有六个人被抓走了
+<font face="微软雅黑"><font size="14">Six people have been taken this week.</font></font>
+
+13
+00:01:23,380 --> 00:01:27,170
+这个抓走你儿子的东西
+<font face="微软雅黑"><font size="14">This... thing that took your son...</font></font>
+
+14
+00:01:28,530 --> 00:01:30,440
+我们还没能完全弄明白
+<font face="微软雅黑"><font size="14">We don't really understand it.</font></font>
+
+15
+00:01:30,850 --> 00:01:33,840
+但是它的行为是可预测的
+<font face="微软雅黑"><font size="14">But its behavior is predictable.</font></font>
+
+16
+00:01:34,420 --> 00:01:37,830
+和所有生物一样
+<font face="微软雅黑"><font size="14">Like all animals...</font></font>
+
+17
+00:01:39,630 --> 00:01:40,810
+它需要进食
+<font face="微软雅黑"><font size="14">it eats.</font></font>
+
+18
+00:01:42,490 --> 00:01:44,450
+它还会抓走更多儿子
+<font face="微软雅黑"><font size="14">It will take more sons.</font></font>
+
+19
+00:01:45,450 --> 00:01:46,800
+更多女儿
+<font face="微软雅黑"><font size="14">More daughters.</font></font>
+
+20
+00:01:47,560 --> 00:01:49,140
+我想要拯救他们
+<font face="微软雅黑"><font size="14">I want to save them.</font></font>
+
+21
+00:01:50,490 --> 00:01:52,360
+我想要拯救你的儿子
+<font face="微软雅黑"><font size="14">I want to save your son.</font></font>
+
+22
+00:01:53,880 --> 00:01:55,540
+但是我现在做不到
+<font face="微软雅黑"><font size="14">But I can't do that.</font></font>
+
+23
+00:01:56,020 --> 00:01:57,460
+我需要你的帮助
+<font face="微软雅黑"><font size="14">Not without your help.</font></font>
+
+24
+00:01:57,460 --> 00:01:58,660
+别说了
+<font face="微软雅黑"><font size="14">Stop.</font></font>
+
+25
+00:02:02,440 --> 00:02:04,570
+我知道你是什么人
+<font face="微软雅黑"><font size="14">I know who you are.</font></font>
+
+26
+00:02:04,830 --> 00:02:06,960
+我知道你做了什么
+<font face="微软雅黑"><font size="14">I know what you've done.</font></font>
+
+27
+00:02:07,990 --> 00:02:10,910
+是你把我儿子带走的
+<font face="微软雅黑"><font size="14">You took my boy away from me!</font></font>
+
+28
+00:02:11,150 --> 00:02:14,920
+你把他留在那种地方自生自灭
+<font face="微软雅黑"><font size="14">You left him in that place to die!</font></font>
+
+29
+00:02:15,170 --> 00:02:17,380
+你伪造了他的死亡
+<font face="微软雅黑"><font size="14">You faked his death!</font></font>
+
+30
+00:02:18,730 --> 00:02:20,290
+我们还举办了葬礼
+<font face="微软雅黑"><font size="14">We had a funeral.</font></font>
+
+31
+00:02:20,290 --> 00:02:22,880
+我们还把他埋葬了
+<font face="微软雅黑"><font size="14">We buried him.</font></font>
+
+32
+00:02:23,800 --> 00:02:26,800
+现在你还来请求我的帮助
+<font face="微软雅黑"><font size="14">And now you're asking for my help?</font></font>
+
+33
+00:02:30,890 --> 00:02:32,440
+去死吧你
+<font face="微软雅黑"><font size="14">Go to hell.</font></font>
+
+34
+00:02:38,440 --> 00:02:41,050
+你知道些什么
+<font face="微软雅黑"><font size="14">Okay, now what do you know?</font></font>
+
+35
+00:02:41,910 --> 00:02:43,000
+不好意思
+<font face="微软雅黑"><font size="14">I'm sorry.</font></font>
+
+36
+00:02:43,940 --> 00:02:45,370
+我有结巴吗
+<font face="微软雅黑"><font size="14">Did I stutter?</font></font>
+
+37
+00:02:46,430 --> 00:02:47,680
+我告诉你们了
+<font face="微软雅黑"><font size="14">I told you.</font></font>
+
+38
+00:02:48,330 --> 00:02:49,600
+我什么都知道
+<font face="微软雅黑"><font size="14">Everything.</font></font>
+
+39
+00:02:53,440 --> 00:02:55,200
+你知道些什么
+<font face="微软雅黑"><font size="14">What do you know?</font></font>
+
+40
+00:02:56,810 --> 00:02:58,010
+我知道你绑架孩子们
+<font face="微软雅黑"><font size="14">I know you do experiments on</font></font>
+
+41
+00:02:58,020 --> 00:02:59,100
+还在他们身上做实验
+<font face="微软雅黑"><font size="14">kidnapped little kids,</font></font>
+
+42
+00:02:59,100 --> 00:03:01,690
+他们的家长现在伤痛欲绝
+<font face="微软雅黑"><font size="14">whose parents' brains you've turned to mush.</font></font>
+
+43
+00:03:02,340 --> 00:03:04,140
+我知道你们这次做的太过了
+<font face="微软雅黑"><font size="14">And I know you went a little too far this time</font></font>
+
+44
+00:03:04,140 --> 00:03:06,440
+现在你们彻底搞砸了
+<font face="微软雅黑"><font size="14">and you messed up in a big way.</font></font>
+
+45
+00:03:07,180 --> 00:03:10,040
+你们真的搞砸了  是不是
+<font face="微软雅黑"><font size="14">I mean, you really messed up, didn't you? Big time.</font></font>
+
+46
+00:03:10,490 --> 00:03:12,750
+这也是你们想要掩盖踪迹的原因
+<font face="微软雅黑"><font size="14">That's why you're trying to cover your tracks.</font></font>
+
+47
+00:03:13,600 --> 00:03:15,310
+你们杀死了本尼·哈蒙德
+<font face="微软雅黑"><font size="14">You killed Benny Hammond,</font></font>
+
+48
+00:03:15,310 --> 00:03:16,090
+伪造了威尔·拜耶斯的死亡
+<font face="微软雅黑"><font size="14">you faked Will Byers' death.</font></font>
+
+49
+00:03:16,090 --> 00:03:18,590
+你们伪造成这个小女孩离家出走的假象
+<font face="微软雅黑"><font size="14">You made it look like that little girl just ran away.</font></font>
+
+50
+00:03:18,970 --> 00:03:20,400
+我告诉你了
+<font face="微软雅黑"><font size="14">See, I told you.</font></font>
+
+51
+00:03:21,620 --> 00:03:24,280
+-我什么都知道  -你和谁一伙儿的
+<font face="微软雅黑"><font size="14">- I know everything. - All right, who are you working with?</font></font>
+
+52
+00:03:24,900 --> 00:03:25,940
+没有谁
+<font face="微软雅黑"><font size="14">Nobody.</font></font>
+
+53
+00:03:26,410 --> 00:03:28,570
+但我把这些都告诉了我在《时代周刊》的朋友
+<font face="微软雅黑"><font size="14">But I did give all this over to my friend at the Times.</font></font>
+
+54
+00:03:28,570 --> 00:03:31,000
+他会把一切都曝光的
+<font face="微软雅黑"><font size="14">He's gonna blow this thing wide open.</font></font>
+
+55
+00:03:39,370 --> 00:03:41,180
+你只是个瘾君子
+<font face="微软雅黑"><font size="14">You're just a junkie.</font></font>
+
+56
+00:03:41,510 --> 00:03:44,740
+一个过了糟糕的一周的小镇警察
+<font face="微软雅黑"><font size="14">A small town cop who had a really bad week.</font></font>
+
+57
+00:03:44,750 --> 00:03:47,470
+这一次药片吃得太多了
+<font face="微软雅黑"><font size="14">Took one too many pills this time.</font></font>
+
+58
+00:03:50,750 --> 00:03:53,500
+你回来这里是个错误的决定
+<font face="微软雅黑"><font size="14">You made a mistake coming back here.</font></font>
+
+59
+00:03:53,610 --> 00:03:54,760
+不  并不是
+<font face="微软雅黑"><font size="14">No, I didn't.</font></font>
+
+60
+00:03:56,530 --> 00:03:58,080
+接下来会发生这些事情
+<font face="微软雅黑"><font size="14">Here's what's gonna happen.</font></font>
+
+61
+00:03:59,690 --> 00:04:02,000
+你会把我和乔伊·拜耶斯放了
+<font face="微软雅黑"><font size="14">You're gonna let me and Joyce Byers go...</font></font>
+
+62
+00:04:02,750 --> 00:04:04,770
+你会为我们提供所需的所有物品
+<font face="微软雅黑"><font size="14">you're gonna give us anything we need,</font></font>
+
+63
+00:04:04,890 --> 00:04:06,990
+然后我们会找到她的儿子
+<font face="微软雅黑"><font size="14">and we're gonna find her son.</font></font>
+
+64
+00:04:08,020 --> 00:04:12,230
+然后我们会忘记发生的所有事
+<font face="微软雅黑"><font size="14">And then we're gonna forget that any of this ever happened.</font></font>
+
+65
+00:04:12,270 --> 00:04:13,400
+是吗
+<font face="微软雅黑"><font size="14">Oh, is that right?</font></font>
+
+66
+00:04:15,360 --> 00:04:16,270
+是的
+<font face="微软雅黑"><font size="14">Yeah.</font></font>
+
+67
+00:04:18,270 --> 00:04:19,390
+就是这样
+<font face="微软雅黑"><font size="14">That's right.</font></font>
+
+68
+00:04:33,140 --> 00:04:35,790
+南茜  乔纳森
+<font face="微软雅黑"><font size="14">Nancy? Jonathan?</font></font>
+
+69
+00:04:42,360 --> 00:04:44,280
+-他们走了  -什么
+<font face="微软雅黑"><font size="14">- They're gone. - What?</font></font>
+
+70
+00:04:44,290 --> 00:04:46,020
+南茜和乔纳森  他的车不见了
+<font face="微软雅黑"><font size="14">Nancy and Jonathan. His car's gone.</font></font>
+
+71
+00:04:46,020 --> 00:04:47,830
+也许他们正在某个地方激吻吧
+<font face="微软雅黑"><font size="14">They're probably just sucking face somewhere.</font></font>
+
+72
+00:04:47,830 --> 00:04:49,700
+-好恶心  -不可能
+<font face="微软雅黑"><font size="14">- Gross. - No. No way!</font></font>
+
+73
+00:04:49,730 --> 00:04:50,850
+他们是和局长一起走的吗
+<font face="微软雅黑"><font size="14">Did they go with the chief?</font></font>
+
+74
+00:04:50,850 --> 00:04:51,900
+我不知道
+<font face="微软雅黑"><font size="14">I don't know.</font></font>
+
+75
+00:04:52,710 --> 00:04:53,740
+没有
+<font face="微软雅黑"><font size="14">No.</font></font>
+
+76
+00:04:54,200 --> 00:04:55,690
+什么  你看见他们了吗
+<font face="微软雅黑"><font size="14">What? Did you see them?</font></font>
+
+77
+00:04:55,700 --> 00:04:57,320
+你知道他们去哪儿了吗
+<font face="微软雅黑"><font size="14">Do you know where they went?</font></font>
+
+78
+00:04:58,110 --> 00:05:00,150
+-是的  -哪里  他们去哪里了
+<font face="微软雅黑"><font size="14">- Yes. - Where? Where did they go?</font></font>
+
+79
+00:05:02,870 --> 00:05:04,090
+魔王
+<font face="微软雅黑"><font size="14">Demogorgon.</font></font>
+
+80
+00:06:52,230 --> 00:06:53,420
+女孩儿在哪里
+<font face="微软雅黑"><font size="14">Where's the girl?</font></font>
+
+81
+00:07:01,480 --> 00:07:03,170
+你必须向我保证
+<font face="微软雅黑"><font size="14">You gotta give me your word.</font></font>
+
+82
+00:07:05,120 --> 00:07:07,280
+这件事绝对不会有其他人知道
+<font face="微软雅黑"><font size="14">Nobody's ever gonna find out about this.</font></font>
+
+83
+00:07:08,720 --> 00:07:09,890
+还有  其他的三个孩子
+<font face="微软雅黑"><font size="14">And those other three kids,</font></font>
+
+84
+00:07:09,890 --> 00:07:12,060
+那些男孩  你们不要再来骚扰他们
+<font face="微软雅黑"><font size="14">those boys, you're gonna leave them alone.</font></font>
+
+85
+00:07:14,570 --> 00:07:15,800
+然后我就会告诉你
+<font face="微软雅黑"><font size="14">Then I'll tell you.</font></font>
+
+86
+00:07:18,790 --> 00:07:21,260
+你们的小小实验品在哪里
+<font face="微软雅黑"><font size="14">Tell you where your little science experiment is.</font></font>
+
+87
+00:07:46,810 --> 00:07:48,250
+我不明白
+<font face="微软雅黑"><font size="14">I don't understand.</font></font>
+
+88
+00:07:48,260 --> 00:07:49,840
+我们达成了协议
+<font face="微软雅黑"><font size="14">We came to an agreement.</font></font>
+
+89
+00:07:49,840 --> 00:07:50,940
+什么
+<font face="微软雅黑"><font size="14">What?</font></font>
+
+90
+00:07:51,920 --> 00:07:53,030
+听着  发生在这里的所有事情
+<font face="微软雅黑"><font size="14">Look, everything that's happened here</font></font>
+
+91
+00:07:53,030 --> 00:07:54,090
+和即将发生的事情
+<font face="微软雅黑"><font size="14">and everything that's gonna happen,</font></font>
+
+92
+00:07:54,090 --> 00:07:55,360
+我们都不能谈论
+<font face="微软雅黑"><font size="14">we don't talk about.</font></font>
+
+93
+00:07:55,660 --> 00:07:57,000
+你想威尔回来吗
+<font face="微软雅黑"><font size="14">You want Will back?</font></font>
+
+94
+00:07:57,990 --> 00:07:59,910
+这个地方就和此事毫无关系
+<font face="微软雅黑"><font size="14">This place had nothing to do with it.</font></font>
+
+95
+00:08:00,620 --> 00:08:03,670
+这就是协议的内容  明白了吗
+<font face="微软雅黑"><font size="14">That's the deal. You got it?</font></font>
+
+96
+00:08:12,580 --> 00:08:13,590
+这是什么
+<font face="微软雅黑"><font size="14">What is this?</font></font>
+
+97
+00:08:14,260 --> 00:08:17,300
+保护措施  那边的空气有毒
+<font face="微软雅黑"><font size="14">Protection. The atmosphere is toxic.</font></font>
+
+98
+00:08:17,300 --> 00:08:19,630
+但是我儿子在那里  他...
+<font face="微软雅黑"><font size="14">But my son's in there. He...</font></font>
+
+99
+00:08:19,740 --> 00:08:20,800
+快穿上
+<font face="微软雅黑"><font size="14">Put it on.</font></font>
+
+100
+00:08:36,200 --> 00:08:38,010
+我告诉你  这是个错误
+<font face="微软雅黑"><font size="14">I'm telling you, this is a mistake.</font></font>
+
+101
+00:08:38,010 --> 00:08:39,680
+这事完了  这不正是你所想要的结果吗
+<font face="微软雅黑"><font size="14">It's gone. Isn't that what you wanted?</font></font>
+
+102
+00:08:39,680 --> 00:08:41,000
+如果他们找到男孩了怎么办
+<font face="微软雅黑"><font size="14">And if they find the boy?</font></font>
+
+103
+00:08:41,610 --> 00:08:42,920
+他们不可能找得到的
+<font face="微软雅黑"><font size="14">That's not gonna happen.</font></font>
+
+104
+00:10:12,050 --> 00:10:24,440
+{\an8}<font color="#120000"><font size="80"><font face="方正粗倩_GBK">怪奇物语
+<font size="60">第一季 [季终]</font></font></font></font>
+
+105
+00:10:12,050 --> 00:10:24,440
+{\an8}<font color="#120000"><font size="80"><font face="方正粗倩_GBK">怪奇物语
+<font size="60">第一季 [季终]</font></font></font></font>
+
+106
+00:10:12,050 --> 00:10:24,440
+{\an8}<font color="#120000"><font size="80"><font face="方正粗倩_GBK">怪奇物语
+<font size="60">第一季 [季终]</font></font></font></font>
+
+107
+00:10:28,850 --> 00:10:34,320
+{\an5}<font size="25"><b><font face="方正粗倩_GBK"><font color="#7a0100"><u>第八章
+</u>逆世界</font></font></b></font>
+
+108
+00:11:02,990 --> 00:11:04,220
+没事吧
+<font face="微软雅黑"><font size="14">Hey, you all right?</font></font>
+
+109
+00:11:04,570 --> 00:11:05,450
+没事
+<font face="微软雅黑"><font size="14">Yeah.</font></font>
+
+110
+00:11:05,460 --> 00:11:07,470
+你要放松  知道吗
+<font face="微软雅黑"><font size="14">I need you to relax, okay?</font></font>
+
+111
+00:11:08,190 --> 00:11:10,860
+呼吸放缓  深呼吸
+<font face="微软雅黑"><font size="14">I want you to slow down your breathing, take deep breaths.</font></font>
+
+112
+00:11:10,860 --> 00:11:13,380
+吸气  呼气
+<font face="微软雅黑"><font size="14">In and out.</font></font>
+
+113
+00:11:14,430 --> 00:11:15,890
+深吸...
+<font face="微软雅黑"><font size="14">Deep breath in...</font></font>
+
+114
+00:11:16,770 --> 00:11:17,890
+呼气
+<font face="微软雅黑"><font size="14">and out.</font></font>
+
+115
+00:11:19,010 --> 00:11:21,940
+吸气  呼气
+<font face="微软雅黑"><font size="14">In and out.</font></font>
+
+116
+00:11:22,750 --> 00:11:25,670
+-吸气  呼气  -这是巨魔最喜欢的食物
+<font face="微软雅黑"><font size="14">- In and out. - It's troll's favorite food!</font></font>
+
+117
+00:11:25,670 --> 00:11:27,780
+-公主  -不要  爸爸
+<font face="微软雅黑"><font size="14">- Princess! - No, Daddy! No, Daddy!</font></font>
+
+118
+00:11:27,800 --> 00:11:30,360
+烤公主拌肉汁辣椒粉
+<font face="微软雅黑"><font size="14">Roasted princess with paprika and gravy!</font></font>
+
+119
+00:11:30,360 --> 00:11:32,020
+不要  爸爸
+<font face="微软雅黑"><font size="14">No! No, Daddy. No, Daddy.</font></font>
+
+120
+00:11:37,520 --> 00:11:38,700
+你还好吗
+<font face="微软雅黑"><font size="14">You all right?</font></font>
+
+121
+00:11:39,330 --> 00:11:40,410
+怎么回事
+<font face="微软雅黑"><font size="14">What's going on?</font></font>
+
+122
+00:11:40,410 --> 00:11:41,870
+-怎么回事  -我不知道
+<font face="微软雅黑"><font size="14">- What happened? What happened? - I don't know. I don't know.</font></font>
+
+123
+00:11:43,520 --> 00:11:44,910
+你没事吧
+<font face="微软雅黑"><font size="14">Hey, you all right?</font></font>
+
+124
+00:11:45,790 --> 00:11:48,010
+放松  亲爱的
+<font face="微软雅黑"><font size="14">Relax, relax. Honey, honey.</font></font>
+
+125
+00:11:48,380 --> 00:11:50,710
+亲爱的  深呼吸
+<font face="微软雅黑"><font size="14">Honey, just breathe. Breathe, breathe, breathe.</font></font>
+
+126
+00:11:50,710 --> 00:11:52,920
+吸气  呼气  慢点
+<font face="微软雅黑"><font size="14">In and out. Slow, slow, slow.</font></font>
+
+127
+00:11:54,930 --> 00:11:56,700
+和我一起吸气  呼气
+<font face="微软雅黑"><font size="14">In and out with me.</font></font>
+
+128
+00:11:57,380 --> 00:11:58,690
+吸...
+<font face="微软雅黑"><font size="14">In...</font></font>
+
+129
+00:11:59,710 --> 00:12:01,620
+-还好吗  -嗯
+<font face="微软雅黑"><font size="14">- You okay? - Yeah.</font></font>
+
+130
+00:12:01,940 --> 00:12:02,880
+没事了
+<font face="微软雅黑"><font size="14">Yeah.</font></font>
+
+131
+00:12:24,170 --> 00:12:24,980
+记住...
+<font face="微软雅黑"><font size="14">Remember...</font></font>
+
+132
+00:12:24,980 --> 00:12:26,780
+直接去威尔房间  还有...
+<font face="微软雅黑"><font size="14">Straight into Will's room. And...</font></font>
+
+133
+00:12:26,790 --> 00:12:27,870
+不要踩到陷阱
+<font face="微软雅黑"><font size="14">Don't step on the trap.</font></font>
+
+134
+00:12:27,870 --> 00:12:29,540
+等待悠悠球动
+<font face="微软雅黑"><font size="14">Wait for the yo-yo to move.</font></font>
+
+135
+00:12:29,540 --> 00:12:30,570
+然后...
+<font face="微软雅黑"><font size="14">Then...</font></font>
+
+136
+00:12:32,680 --> 00:12:33,960
+好
+<font face="微软雅黑"><font size="14">All right.</font></font>
+
+137
+00:12:34,750 --> 00:12:35,790
+准备好了吗
+<font face="微软雅黑"><font size="14">You ready?</font></font>
+
+138
+00:12:37,370 --> 00:12:38,360
+好了
+<font face="微软雅黑"><font size="14">Ready.</font></font>
+
+139
+00:12:40,330 --> 00:12:41,470
+数到三
+<font face="微软雅黑"><font size="14">On three.</font></font>
+
+140
+00:12:42,350 --> 00:12:43,320
+一
+<font face="微软雅黑"><font size="14">One...</font></font>
+
+141
+00:12:44,950 --> 00:12:45,990
+二
+<font face="微软雅黑"><font size="14">two...</font></font>
+
+142
+00:12:47,880 --> 00:12:48,670
+你不必这么做
+<font face="微软雅黑"><font size="14">You don't have to do this--</font></font>
+
+143
+00:12:48,670 --> 00:12:49,700
+乔纳森  别说了
+<font face="微软雅黑"><font size="14">Jonathan, stop talking.</font></font>
+
+144
+00:12:49,700 --> 00:12:51,380
+-我只是觉得你不用  -三
+<font face="微软雅黑"><font size="14">- I'm just saying, you don't have to-- - Three.</font></font>
+
+145
+00:12:51,830 --> 00:12:54,480
+各位  这太疯狂了
+<font face="微软雅黑"><font size="14">Guys, guys! This is crazy.</font></font>
+
+146
+00:12:54,550 --> 00:12:55,870
+我们不能就这么干等着
+<font face="微软雅黑"><font size="14">We can't just wait around.</font></font>
+
+147
+00:12:55,870 --> 00:12:58,370
+迈克  难道你忘了  我们还在逃命
+<font face="微软雅黑"><font size="14">Mike, in case you forgot, we're still fugitives.</font></font>
+
+148
+00:12:58,370 --> 00:13:00,130
+坏人还在找我们
+<font face="微软雅黑"><font size="14">The bad men are still looking for us.</font></font>
+
+149
+00:13:00,130 --> 00:13:01,930
+而且还不知道你姐姐的下落
+<font face="微软雅黑"><font size="14">Yeah, and we don't even know where your sister is.</font></font>
+
+150
+00:13:01,930 --> 00:13:03,020
+一一会找到他们的
+<font face="微软雅黑"><font size="14">El can find them.</font></font>
+
+151
+00:13:03,030 --> 00:13:04,280
+迈克  看看她
+<font face="微软雅黑"><font size="14">Mike, look at her.</font></font>
+
+152
+00:13:04,730 --> 00:13:06,640
+我们还是按照局长的计划来吧
+<font face="微软雅黑"><font size="14">I still think we should stick to the Chief's plan.</font></font>
+
+153
+00:13:06,650 --> 00:13:10,410
+没错  我们留在这藏好一一  保护好她
+<font face="微软雅黑"><font size="14">Exactly. We stay here, keep El out of sight and keep her safe.</font></font>
+
+154
+00:13:10,410 --> 00:13:12,300
+这是首要任务  记得吗
+<font face="微软雅黑"><font size="14">That's the most important thing, remember?</font></font>
+
+155
+00:13:12,300 --> 00:13:14,340
+再说她不会有事的  乔纳森会陪着她
+<font face="微软雅黑"><font size="14">Besides, she's okay. She's with Jonathan.</font></font>
+
+156
+00:13:14,340 --> 00:13:16,210
+没错  她现在还挺厉害的
+<font face="微软雅黑"><font size="14">Yeah, and she's kind of a badass now, so...</font></font>
+
+157
+00:13:17,660 --> 00:13:20,020
+你去哪儿  你刚才说按计划来
+<font face="微软雅黑"><font size="14">Well, where are you going? You just said stick to the plan!</font></font>
+
+158
+00:13:20,020 --> 00:13:22,530
+我知道  我去弄点巧克力布丁而已
+<font face="微软雅黑"><font size="14">I am. I'm just gonna go get some chocolate pudding.</font></font>
+
+159
+00:13:22,570 --> 00:13:24,670
+食堂菲利斯阿姨会存那玩意
+<font face="微软雅黑"><font size="14">I'm telling you, Lunch Lady Phyllis hoards that shit.</font></font>
+
+160
+00:13:24,670 --> 00:13:26,020
+你不是在开玩笑吧
+<font face="微软雅黑"><font size="14">Are you serious?</font></font>
+
+161
+00:13:26,020 --> 00:13:28,080
+一一需要补充能量
+<font face="微软雅黑"><font size="14">El needs to be recharged!</font></font>
+
+162
+00:13:48,700 --> 00:13:49,840
+你听到了吗
+<font face="微软雅黑"><font size="14">Did you hear that?</font></font>
+
+163
+00:13:52,790 --> 00:13:54,020
+只是风声
+<font face="微软雅黑"><font size="14">It's just the wind.</font></font>
+
+164
+00:13:59,980 --> 00:14:01,010
+别担心
+<font face="微软雅黑"><font size="14">Don't worry.</font></font>
+
+165
+00:14:01,420 --> 00:14:04,900
+我妈妈曾说过光未到声先行
+<font face="微软雅黑"><font size="14">My mom, she said the lights speak when it comes.</font></font>
+
+166
+00:14:04,900 --> 00:14:06,010
+声先行
+<font face="微软雅黑"><font size="14">Speak?</font></font>
+
+167
+00:14:06,650 --> 00:14:07,590
+闪烁
+<font face="微软雅黑"><font size="14">Blink.</font></font>
+
+168
+00:14:08,100 --> 00:14:10,490
+一种警示作用
+<font face="微软雅黑"><font size="14">Think of them as alarms.</font></font>
+
+169
+00:14:19,790 --> 00:14:20,910
+会太紧吗
+<font face="微软雅黑"><font size="14">Is that too tight?</font></font>
+
+170
+00:14:21,810 --> 00:14:23,100
+不会
+<font face="微软雅黑"><font size="14">No, it's fine.</font></font>
+
+171
+00:14:23,800 --> 00:14:24,930
+谢谢
+<font face="微软雅黑"><font size="14">Thanks.</font></font>
+
+172
+00:14:35,950 --> 00:14:37,240
+南茜
+<font face="微软雅黑"><font size="14">Nancy?</font></font>
+
+173
+00:14:39,080 --> 00:14:40,100
+怎么了
+<font face="微软雅黑"><font size="14">Yeah?</font></font>
+
+174
+00:14:45,100 --> 00:14:46,290
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan?</font></font>
+
+175
+00:14:46,670 --> 00:14:49,350
+你在吗  哥们  我是史蒂夫
+<font face="微软雅黑"><font size="14">Are you there, man? It's... it's Steve!</font></font>
+
+176
+00:14:49,720 --> 00:14:51,440
+我只想找你聊聊
+<font face="微软雅黑"><font size="14">Listen, I just want to talk!</font></font>
+
+177
+00:14:54,690 --> 00:14:56,380
+-史蒂夫  听我说  -南茜
+<font face="微软雅黑"><font size="14">- Steve, listen to me. - Hey. Nancy.</font></font>
+
+178
+00:14:56,380 --> 00:14:58,720
+-你走吧  -我不是来惹事的
+<font face="微软雅黑"><font size="14">- You need to leave. - I'm not trying to start anything, okay?</font></font>
+
+179
+00:14:58,720 --> 00:14:59,830
+我不管  你走吧
+<font face="微软雅黑"><font size="14">I don't care about that. You need to leave.</font></font>
+
+180
+00:14:59,830 --> 00:15:03,320
+不不不  听着  我弄砸了  好吗
+<font face="微软雅黑"><font size="14">No, no, no. Listen, I messed up, okay?</font></font>
+
+181
+00:15:03,320 --> 00:15:04,790
+我弄砸了
+<font face="微软雅黑"><font size="14">I messed... I messed up.</font></font>
+
+182
+00:15:05,690 --> 00:15:06,350
+好吗
+<font face="微软雅黑"><font size="14">Okay?</font></font>
+
+183
+00:15:06,350 --> 00:15:07,650
+我真的知错了  求你了
+<font face="微软雅黑"><font size="14">Really. Please.</font></font>
+
+184
+00:15:08,140 --> 00:15:09,710
+我只想来道个歉
+<font face="微软雅黑"><font size="14">I just want to make things right.</font></font>
+
+185
+00:15:10,800 --> 00:15:13,870
+好吗  求你了...
+<font face="微软雅黑"><font size="14">Okay? Please. Please...</font></font>
+
+186
+00:15:15,430 --> 00:15:16,840
+你手怎么了
+<font face="微软雅黑"><font size="14">Hey, what happened to your hand?</font></font>
+
+187
+00:15:16,850 --> 00:15:17,990
+这是血吗
+<font face="微软雅黑"><font size="14">Is that blood?</font></font>
+
+188
+00:15:17,990 --> 00:15:19,780
+没事  只是个意外
+<font face="微软雅黑"><font size="14">Nothing. It was an accident.</font></font>
+
+189
+00:15:19,780 --> 00:15:21,720
+-怎么回事  -没事
+<font face="微软雅黑"><font size="14">- Yeah, what's going on? - Nothing.</font></font>
+
+190
+00:15:21,840 --> 00:15:23,580
+-慢着  是他弄的吗  -不
+<font face="微软雅黑"><font size="14">- Wait a sec. Did he do this to you? - No.</font></font>
+
+191
+00:15:23,600 --> 00:15:25,780
+-南茜  让我进去  -不不不  史蒂夫
+<font face="微软雅黑"><font size="14">- Nancy, let me in! - No. No! No, Steve!</font></font>
+
+192
+00:15:27,900 --> 00:15:29,140
+-什么情况  -你赶紧出去
+<font face="微软雅黑"><font size="14">- What is... What the... - You need to get out of here.</font></font>
+
+193
+00:15:29,140 --> 00:15:31,140
+-这些是...  -听我说  这不是请求
+<font face="微软雅黑"><font size="14">- Whoa. What is all-- - Listen to me. I'm not asking you,</font></font>
+
+194
+00:15:31,150 --> 00:15:32,470
+-这是命令  出去  -什么味道
+<font face="微软雅黑"><font size="14">- I'm telling you, get out of here! - What is that smell?</font></font>
+
+195
+00:15:32,480 --> 00:15:34,780
+-汽油吗  -史蒂夫  出去
+<font face="微软雅黑"><font size="14">- Is that... is that gasoline? - Steve, get out!</font></font>
+
+196
+00:15:34,790 --> 00:15:36,980
+慢着  到底怎么回事
+<font face="微软雅黑"><font size="14">Wait. What? What is going on?</font></font>
+
+197
+00:15:36,980 --> 00:15:38,420
+五秒钟内给我出去
+<font face="微软雅黑"><font size="14">You have five seconds to get out of here.</font></font>
+
+198
+00:15:38,420 --> 00:15:39,850
+你们在整我吗  别闹了  把枪放下
+<font face="微软雅黑"><font size="14">Okay, is this a joke? Stop. Put the gun down.</font></font>
+
+199
+00:15:39,850 --> 00:15:41,710
+-我是为你好  -南茜
+<font face="微软雅黑"><font size="14">- I'm doing this for you. - Nancy.</font></font>
+
+200
+00:15:41,710 --> 00:15:42,790
+-慢着  这什么情况  -南茜
+<font face="微软雅黑"><font size="14">- Wait. Is this a... What is this? - Nancy.</font></font>
+
+201
+00:15:42,790 --> 00:15:44,860
+-三  二  -不不不
+<font face="微软雅黑"><font size="14">- Three. Two. - No, no, no! No, no!</font></font>
+
+202
+00:15:44,860 --> 00:15:47,340
+南茜  灯
+<font face="微软雅黑"><font size="14">Nancy! The lights.</font></font>
+
+203
+00:15:47,620 --> 00:15:49,370
+-来了  -慢着  什么来了
+<font face="微软雅黑"><font size="14">- It's here. - Wait, what's here?</font></font>
+
+204
+00:15:49,370 --> 00:15:50,650
+-在哪  -什么在哪儿
+<font face="微软雅黑"><font size="14">- Where is it? - Where is what? Whoa!</font></font>
+
+205
+00:15:50,650 --> 00:15:52,200
+-拿着枪小心点  -在哪儿
+<font face="微软雅黑"><font size="14">- Easy with that! - Where is it?</font></font>
+
+206
+00:15:52,200 --> 00:15:53,530
+不知道  我没看到
+<font face="微软雅黑"><font size="14">I don't know. I don't see it.</font></font>
+
+207
+00:15:53,530 --> 00:15:54,710
+什么在哪儿
+<font face="微软雅黑"><font size="14">Where is what?</font></font>
+
+208
+00:15:54,710 --> 00:15:57,970
+有人能解释一下到底怎么回事吗
+<font face="微软雅黑"><font size="14">Hello? Will someone please explain to me what the hell is going--</font></font>
+
+209
+00:16:02,520 --> 00:16:04,210
+快跑
+<font face="微软雅黑"><font size="14">Go! Go! Run!</font></font>
+
+210
+00:16:04,660 --> 00:16:06,210
+快走  离开这儿
+<font face="微软雅黑"><font size="14">Go! Get out of here!</font></font>
+
+211
+00:16:09,060 --> 00:16:10,690
+-跳  -天呐
+<font face="微软雅黑"><font size="14">- Jump! - Oh, my God! Oh, my God!</font></font>
+
+212
+00:16:13,210 --> 00:16:15,290
+天呐  那是什么玩意
+<font face="微软雅黑"><font size="14">Jesus! Jesus! What the hell was that?</font></font>
+
+213
+00:16:15,290 --> 00:16:16,810
+-那是什么  -闭嘴
+<font face="微软雅黑"><font size="14">- What the hell was that? - Shut up!</font></font>
+
+214
+00:16:24,400 --> 00:16:25,610
+它在干吗
+<font face="微软雅黑"><font size="14">What's it doing?</font></font>
+
+215
+00:16:26,370 --> 00:16:27,490
+我不知道
+<font face="微软雅黑"><font size="14">I don't know.</font></font>
+
+216
+00:16:41,110 --> 00:16:42,310
+你有听到什么吗
+<font face="微软雅黑"><font size="14">Do you hear anything?</font></font>
+
+217
+00:16:43,820 --> 00:16:44,730
+没有
+<font face="微软雅黑"><font size="14">No.</font></font>
+
+218
+00:17:42,410 --> 00:17:43,390
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+219
+00:17:43,390 --> 00:17:44,390
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+220
+00:17:49,620 --> 00:17:51,360
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+221
+00:17:56,890 --> 00:17:58,190
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+222
+00:18:08,460 --> 00:18:10,210
+我问斯潘塞夫人红色是
+<font face="微软雅黑"><font size="14">"I asked Mrs. Spencer what</font></font>
+
+223
+00:18:10,210 --> 00:18:12,700
+怎么来的  她说她不知道
+<font face="微软雅黑"><font size="14">made them red and she said she didn't know</font></font>
+
+224
+00:18:12,700 --> 00:18:14,630
+然后说可怜可怜她别再问她问题了
+<font face="微软雅黑"><font size="14">and for pity's sake not to ask her any more questions.</font></font>
+
+225
+00:18:14,630 --> 00:18:16,550
+她说我已经问了她有一千个问题了
+<font face="微软雅黑"><font size="14">She said I must have asked her a thousand already.</font></font>
+
+226
+00:18:16,550 --> 00:18:17,550
+我想也是
+<font face="微软雅黑"><font size="14">I suppose I had, too,</font></font>
+
+227
+00:18:17,550 --> 00:18:20,570
+但是如果不问问题你又怎么能解决问题呢
+<font face="微软雅黑"><font size="14">but how are you gonna find things out if you don't ask questions?</font></font>
+
+228
+00:18:20,900 --> 00:18:22,690
+那到底是什么让路变红了
+<font face="微软雅黑"><font size="14">And what does make roads red?</font></font>
+
+229
+00:18:22,990 --> 00:18:24,900
+我不知道  马修说
+<font face="微软雅黑"><font size="14">'Well, I don't know,' said Matthew.</font></font>
+
+230
+00:18:24,900 --> 00:18:27,250
+我真庆幸自己还活着
+<font face="微软雅黑"><font size="14">It just makes me feel glad to be alive...</font></font>
+
+231
+00:18:28,450 --> 00:18:30,410
+这个世界真是太有趣了
+<font face="微软雅黑"><font size="14">it's such an interesting world."</font></font>
+
+232
+00:18:46,620 --> 00:18:48,300
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+233
+00:18:52,700 --> 00:18:53,850
+威尔
+<font face="微软雅黑"><font size="14">Will!</font></font>
+
+234
+00:19:27,570 --> 00:19:31,100
+疯了  疯了  疯了 
+<font face="微软雅黑"><font size="14">This is crazy. This is crazy. This is crazy.</font></font>
+
+235
+00:19:31,100 --> 00:19:33,290
+疯了  疯了  疯了 
+<font face="微软雅黑"><font size="14">This is crazy! This is crazy! This is crazy!</font></font>
+
+236
+00:19:36,340 --> 00:19:38,270
+你在做什么  你疯了吗
+<font face="微软雅黑"><font size="14">What are you do-- What are you doing? Are you insane?</font></font>
+
+237
+00:19:38,270 --> 00:19:40,080
+它会回来的
+<font face="微软雅黑"><font size="14">It's going to come back!</font></font>
+
+238
+00:19:40,080 --> 00:19:41,550
+所以你得离开
+<font face="微软雅黑"><font size="14">So you need to leave.</font></font>
+
+239
+00:19:41,550 --> 00:19:43,580
+立刻
+<font face="微软雅黑"><font size="14">Right now.</font></font>
+
+240
+00:20:07,130 --> 00:20:08,150
+它在哪
+<font face="微软雅黑"><font size="14">Where is it?</font></font>
+
+241
+00:20:08,470 --> 00:20:11,090
+出来啊  出来啊  混蛋
+<font face="微软雅黑"><font size="14">Come on. Come on, you son of a bitch.</font></font>
+
+242
+00:20:11,650 --> 00:20:13,810
+-看到它了吗  -没有  哪里...
+<font face="微软雅黑"><font size="14">- You see it? - No. Where--</font></font>
+
+243
+00:20:13,810 --> 00:20:14,860
+出来啊
+<font face="微软雅黑"><font size="14">Come on.</font></font>
+
+244
+00:20:15,630 --> 00:20:17,370
+你在哪  出来啊
+<font face="微软雅黑"><font size="14">Where are you? Come on!</font></font>
+
+245
+00:20:23,560 --> 00:20:24,780
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan!</font></font>
+
+246
+00:20:26,730 --> 00:20:27,900
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan!</font></font>
+
+247
+00:20:28,470 --> 00:20:29,500
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan!</font></font>
+
+248
+00:20:33,600 --> 00:20:35,930
+去死吧  混蛋
+<font face="微软雅黑"><font size="14">Go to hell, you son of a bitch!</font></font>
+
+249
+00:20:50,380 --> 00:20:51,420
+史蒂夫
+<font face="微软雅黑"><font size="14">Steve!</font></font>
+
+250
+00:21:04,110 --> 00:21:05,350
+他踩到陷阱了
+<font face="微软雅黑"><font size="14">He's in the trap!</font></font>
+
+251
+00:21:07,960 --> 00:21:10,130
+-他被困住了  -乔纳森  快
+<font face="微软雅黑"><font size="14">- He's stuck! - Jonathan, now!</font></font>
+
+252
+00:21:18,900 --> 00:21:20,010
+你听到了吗
+<font face="微软雅黑"><font size="14">Did you hear that?</font></font>
+
+253
+00:21:26,700 --> 00:21:27,840
+退后
+<font face="微软雅黑"><font size="14">Get back!</font></font>
+
+254
+00:21:49,080 --> 00:21:50,910
+-它去哪了  -不
+<font face="微软雅黑"><font size="14">- Where did it go? - No.</font></font>
+
+255
+00:21:51,030 --> 00:21:52,590
+它肯定死了
+<font face="微软雅黑"><font size="14">It has to be dead.</font></font>
+
+256
+00:21:53,470 --> 00:21:54,550
+肯定死了
+<font face="微软雅黑"><font size="14">It has to be.</font></font>
+
+257
+00:22:04,010 --> 00:22:05,060
+快走
+<font face="微软雅黑"><font size="14">Come on.</font></font>
+
+258
+00:22:05,580 --> 00:22:07,040
+那是我的房子吗
+<font face="微软雅黑"><font size="14">Is that my house?</font></font>
+
+259
+00:22:39,660 --> 00:22:40,910
+它受伤了
+<font face="微软雅黑"><font size="14">It was hurt.</font></font>
+
+260
+00:23:15,780 --> 00:23:16,930
+妈妈
+<font face="微软雅黑"><font size="14">Mom.</font></font>
+
+261
+00:23:17,330 --> 00:23:18,570
+是你吗
+<font face="微软雅黑"><font size="14">Is that you?</font></font>
+
+262
+00:23:21,180 --> 00:23:22,260
+妈妈
+<font face="微软雅黑"><font size="14">Mom.</font></font>
+
+263
+00:23:23,960 --> 00:23:25,120
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan?</font></font>
+
+264
+00:23:29,340 --> 00:23:30,990
+乔伊  快走
+<font face="微软雅黑"><font size="14">Joyce, come on.</font></font>
+
+265
+00:23:42,810 --> 00:23:44,030
+它去哪了
+<font face="微软雅黑"><font size="14">Where's it going?</font></font>
+
+266
+00:23:45,620 --> 00:23:47,620
+我觉得那不是怪兽造成的
+<font face="微软雅黑"><font size="14">I don't think that's the monster.</font></font>
+
+267
+00:23:52,900 --> 00:23:55,380
+-找到了  -我就知道她藏了很多
+<font face="微软雅黑"><font size="14">- Found it! - I knew she was hoarding it.</font></font>
+
+268
+00:23:55,380 --> 00:23:56,830
+-我就知道  -太好了
+<font face="微软雅黑"><font size="14">- I knew it. - Yeah.</font></font>
+
+269
+00:23:56,850 --> 00:23:58,420
+总是撒谎  说都卖完了
+<font face="微软雅黑"><font size="14">Always lying, saying she's out.</font></font>
+
+270
+00:23:58,420 --> 00:23:59,940
+赤裸裸的骗子
+<font face="微软雅黑"><font size="14">Bald-faced liar.</font></font>
+
+271
+00:24:00,040 --> 00:24:03,250
+迈克  我找到了巧克力布丁
+<font face="微软雅黑"><font size="14">Mike, I found the chocolate pudding!</font></font>
+
+272
+00:24:03,250 --> 00:24:04,460
+好
+<font face="微软雅黑"><font size="14">Okay!</font></font>
+
+273
+00:24:05,560 --> 00:24:06,940
+你感觉好些了吗
+<font face="微软雅黑"><font size="14">Are you feeling any better?</font></font>
+
+274
+00:24:10,370 --> 00:24:12,610
+什么是布丁
+<font face="微软雅黑"><font size="14">What's "Putting"?</font></font>
+
+275
+00:24:13,200 --> 00:24:14,110
+布丁是
+<font face="微软雅黑"><font size="14">Pudding, it's...</font></font>
+
+276
+00:24:14,120 --> 00:24:16,430
+你用勺子吃的巧克力果冻
+<font face="微软雅黑"><font size="14">it's this chocolate goo you eat with a spoon.</font></font>
+
+277
+00:24:16,650 --> 00:24:17,790
+别担心  等一切结束后
+<font face="微软雅黑"><font size="14">Don't worry, when all this is over,</font></font>
+
+278
+00:24:17,790 --> 00:24:19,120
+你就不用再像狗一样
+<font face="微软雅黑"><font size="14">you won't have to keep eating junk food</font></font>
+
+279
+00:24:19,130 --> 00:24:21,220
+吃垃圾食物和剩菜剩饭了
+<font face="微软雅黑"><font size="14">and leftovers like a dog anymore.</font></font>
+
+280
+00:24:21,390 --> 00:24:23,610
+我妈妈是个超棒的厨师
+<font face="微软雅黑"><font size="14">My mom, she's a pretty awesome cook.</font></font>
+
+281
+00:24:23,610 --> 00:24:25,470
+你想吃什么她都能做
+<font face="微软雅黑"><font size="14">She can make you whatever you like.</font></font>
+
+282
+00:24:25,530 --> 00:24:26,630
+冷冻华夫饼呢
+<font face="微软雅黑"><font size="14">Eggos?</font></font>
+
+283
+00:24:26,860 --> 00:24:30,300
+可以  还有其他真正的食物
+<font face="微软雅黑"><font size="14">Well, yeah, Eggos, but real food, too.</font></font>
+
+284
+00:24:32,380 --> 00:24:33,810
+听着  我在想
+<font face="微软雅黑"><font size="14">See, I was thinking,</font></font>
+
+285
+00:24:33,810 --> 00:24:34,830
+等一切都结束后
+<font face="微软雅黑"><font size="14">once all this is over and</font></font>
+
+286
+00:24:34,830 --> 00:24:37,300
+威尔回来了  你也不用再隐藏身份
+<font face="微软雅黑"><font size="14">Will's back and you're not a secret anymore,</font></font>
+
+287
+00:24:37,350 --> 00:24:40,050
+我的父母可以给你买张床放在地下室
+<font face="微软雅黑"><font size="14">my parents can get you an actual bed for the basement.</font></font>
+
+288
+00:24:40,050 --> 00:24:41,410
+或者你也可以住我的房间
+<font face="微软雅黑"><font size="14">Or you can take my room if you want,</font></font>
+
+289
+00:24:41,410 --> 00:24:43,470
+反正我也一直待在地下室
+<font face="微软雅黑"><font size="14">since I'm down there all the time anyways.</font></font>
+
+290
+00:24:44,090 --> 00:24:46,610
+我想说的是  他们会照顾你
+<font face="微软雅黑"><font size="14">My point is, they'll take care of you.</font></font>
+
+291
+00:24:46,700 --> 00:24:48,360
+他们会成为你的新父母
+<font face="微软雅黑"><font size="14">They'll be like your new parents,</font></font>
+
+292
+00:24:48,400 --> 00:24:51,230
+南茜  她会是你的新姐姐
+<font face="微软雅黑"><font size="14">and Nancy, she'll be like your new sister.</font></font>
+
+293
+00:24:52,210 --> 00:24:53,980
+你就会是我的哥哥
+<font face="微软雅黑"><font size="14">Will you be like my brother?</font></font>
+
+294
+00:24:53,980 --> 00:24:56,900
+什么  不  不
+<font face="微软雅黑"><font size="14">What? No, no.</font></font>
+
+295
+00:24:57,330 --> 00:24:58,360
+为什么不
+<font face="微软雅黑"><font size="14">Why "No"?</font></font>
+
+296
+00:24:58,360 --> 00:24:59,360
+因为...
+<font face="微软雅黑"><font size="14">Because...</font></font>
+
+297
+00:25:00,620 --> 00:25:01,900
+因为这不同
+<font face="微软雅黑"><font size="14">'cause it's different.</font></font>
+
+298
+00:25:02,390 --> 00:25:03,250
+为什么
+<font face="微软雅黑"><font size="14">Why?</font></font>
+
+299
+00:25:04,240 --> 00:25:06,850
+我不知道  可能也没什么不同吧
+<font face="微软雅黑"><font size="14">I mean, I don't know, I guess it's not.</font></font>
+
+300
+00:25:07,050 --> 00:25:08,270
+太傻了
+<font face="微软雅黑"><font size="14">It's stupid.</font></font>
+
+301
+00:25:10,380 --> 00:25:11,420
+迈克
+<font face="微软雅黑"><font size="14">Mike?</font></font>
+
+302
+00:25:11,490 --> 00:25:12,460
+怎么了
+<font face="微软雅黑"><font size="14">Yeah?</font></font>
+
+303
+00:25:12,690 --> 00:25:14,440
+真朋友是不会撒谎的
+<font face="微软雅黑"><font size="14">Friends don't lie.</font></font>
+
+304
+00:25:15,800 --> 00:25:16,920
+好吧...
+<font face="微软雅黑"><font size="14">Well...</font></font>
+
+305
+00:25:17,970 --> 00:25:19,420
+我在想...
+<font face="微软雅黑"><font size="14">I was thinking...</font></font>
+
+306
+00:25:19,860 --> 00:25:20,960
+我不知道...
+<font face="微软雅黑"><font size="14">I don't know...</font></font>
+
+307
+00:25:22,540 --> 00:25:25,340
+也许我们可以一起去雪球舞会
+<font face="微软雅黑"><font size="14">maybe we can go to the Snow Ball together.</font></font>
+
+308
+00:25:25,340 --> 00:25:27,450
+-雪球舞会是  -是一种俗气的学校舞会
+<font face="微软雅黑"><font size="14">-"Snow Ball"? - It's this cheesy school dance,</font></font>
+
+309
+00:25:27,450 --> 00:25:30,070
+你可以体育馆去跟着音乐跳舞之类的
+<font face="微软雅黑"><font size="14">where you go in the gym and dance to music and stuff.</font></font>
+
+310
+00:25:30,170 --> 00:25:30,900
+我从来没去过  但我知道
+<font face="微软雅黑"><font size="14">I've never been, but I know</font></font>
+
+311
+00:25:30,900 --> 00:25:32,930
+你不应该和你的妹妹去
+<font face="微软雅黑"><font size="14">you're not supposed to go with your sister.</font></font>
+
+312
+00:25:33,610 --> 00:25:35,220
+-为什么  -我是说
+<font face="微软雅黑"><font size="14">- No? - I mean...</font></font>
+
+313
+00:25:35,740 --> 00:25:38,060
+你可以  但是会有点奇怪
+<font face="微软雅黑"><font size="14">you can, but it'd be really weird.</font></font>
+
+314
+00:25:38,440 --> 00:25:42,010
+你要去学校舞会的话  你应该和
+<font face="微软雅黑"><font size="14">You go to school dances with someone that, you know...</font></font>
+
+315
+00:25:42,190 --> 00:25:44,340
+你喜欢的人去
+<font face="微软雅黑"><font size="14">someone that you like.</font></font>
+
+316
+00:25:44,680 --> 00:25:46,800
+-朋友吗  -不是朋友
+<font face="微软雅黑"><font size="14">- A friend? - Not a friend.</font></font>
+
+317
+00:25:49,700 --> 00:25:51,700
+一个你...
+<font face="微软雅黑"><font size="14">Uh, someone like a...</font></font>
+
+318
+00:26:07,600 --> 00:26:10,350
+南茜  我马上就回来  你待在这里
+<font face="微软雅黑"><font size="14">Nancy. Hold on, I'll be right back. Stay here.</font></font>
+
+319
+00:26:26,020 --> 00:26:26,920
+快
+<font face="微软雅黑"><font size="14">Go!</font></font>
+
+320
+00:26:28,640 --> 00:26:29,930
+你们两个跟我来
+<font face="微软雅黑"><font size="14">You two, on me.</font></font>
+
+321
+00:26:32,310 --> 00:26:34,790
+我跟你说  这让你马上充满电恢复活力
+<font face="微软雅黑"><font size="14">This will charge your battery right up, I'm telling you.</font></font>
+
+322
+00:26:35,190 --> 00:26:37,980
+-各位  各位  -怎么了
+<font face="微软雅黑"><font size="14">- Guys! Guys! - What is it?</font></font>
+
+323
+00:26:39,240 --> 00:26:40,340
+他们发现我们了
+<font face="微软雅黑"><font size="14">They found us.</font></font>
+
+324
+00:26:40,770 --> 00:26:42,000
+我们知道他们在这儿
+<font face="微软雅黑"><font size="14">We know they're here.</font></font>
+
+325
+00:26:44,560 --> 00:26:47,220
+请注意  大楼西侧安全
+<font face="微软雅黑"><font size="14">Be advised, west side of the building is clear.</font></font>
+
+326
+00:26:49,980 --> 00:26:52,190
+长官  我们都搜遍了  他们不在这儿
+<font face="微软雅黑"><font size="14">Sir, we've searched everywhere. There's no sign of them.</font></font>
+
+327
+00:26:56,930 --> 00:26:57,900
+什么都没有
+<font face="微软雅黑"><font size="14">Nothin'.</font></font>
+
+328
+00:27:00,720 --> 00:27:01,890
+封锁大楼
+<font face="微软雅黑"><font size="14">Keep it locked down.</font></font>
+
+329
+00:27:02,250 --> 00:27:03,270
+好的
+<font face="微软雅黑"><font size="14">All right.</font></font>
+
+330
+00:27:04,430 --> 00:27:05,510
+厨房
+<font face="微软雅黑"><font size="14">Kitchen.</font></font>
+
+331
+00:27:11,960 --> 00:27:12,820
+他们怎么找到我们的
+<font face="微软雅黑"><font size="14">How did they find us?</font></font>
+
+332
+00:27:12,820 --> 00:27:14,420
+不知道  但他们知道我们在体育馆里
+<font face="微软雅黑"><font size="14">I don't know, but they knew we were in the gym.</font></font>
+
+333
+00:27:14,420 --> 00:27:15,360
+蓝多
+<font face="微软雅黑"><font size="14">Lando.</font></font>
+
+334
+00:27:17,500 --> 00:27:19,220
+-找到他们了  -快跑  快跑
+<font face="微软雅黑"><font size="14">- Got 'em! - Go, go, go, go, go!</font></font>
+
+335
+00:27:19,220 --> 00:27:20,360
+快点
+<font face="微软雅黑"><font size="14">Come on!</font></font>
+
+336
+00:27:21,640 --> 00:27:23,890
+-他们在这儿  别动  -掉头  回去
+<font face="微软雅黑"><font size="14">- There they are. Freeze. - Back! Go back!</font></font>
+
+337
+00:27:23,890 --> 00:27:25,290
+快快  走左边
+<font face="微软雅黑"><font size="14">Go, go! Go left!</font></font>
+
+338
+00:27:55,050 --> 00:27:56,440
+一一  你没事吧
+<font face="微软雅黑"><font size="14">El, are you okay?</font></font>
+
+339
+00:27:56,900 --> 00:27:57,850
+一一
+<font face="微软雅黑"><font size="14">El!</font></font>
+
+340
+00:27:58,160 --> 00:27:59,360
+-不太对劲  -她只是累坏了
+<font face="微软雅黑"><font size="14">- Something's wrong. - She's just drained.</font></font>
+
+341
+00:27:59,360 --> 00:28:01,800
+不是的  不是的  她醒不过来了  一一
+<font face="微软雅黑"><font size="14">No, no, no, she won't wake up. El!</font></font>
+
+342
+00:28:02,240 --> 00:28:04,150
+一一  一一
+<font face="微软雅黑"><font size="14">El! El!</font></font>
+
+343
+00:28:05,420 --> 00:28:06,820
+这里又有血
+<font face="微软雅黑"><font size="14">There's more blood.</font></font>
+
+344
+00:28:14,330 --> 00:28:15,780
+我的天呐
+<font face="微软雅黑"><font size="14">Oh, my God.</font></font>
+
+345
+00:28:18,740 --> 00:28:19,820
+这边
+<font face="微软雅黑"><font size="14">This way.</font></font>
+
+346
+00:29:16,370 --> 00:29:18,330
+-她没什么呼吸了  -我们得走了
+<font face="微软雅黑"><font size="14">- She's barely breathing. - We gotta go.</font></font>
+
+347
+00:29:18,330 --> 00:29:19,360
+别动她
+<font face="微软雅黑"><font size="14">Leave her.</font></font>
+
+348
+00:29:22,930 --> 00:29:25,260
+-离那个孩子远点  -不
+<font face="微软雅黑"><font size="14">- Step away from the child. - No!</font></font>
+
+349
+00:29:25,260 --> 00:29:26,950
+你想要她  先把我们杀了
+<font face="微软雅黑"><font size="14">You want her, you have to kill us first.</font></font>
+
+350
+00:29:26,950 --> 00:29:28,790
+-就是  -吃屎吧
+<font face="微软雅黑"><font size="14">- That's right! - Eat shit!</font></font>
+
+351
+00:29:28,860 --> 00:29:31,050
+-不  不  -放开我
+<font face="微软雅黑"><font size="14">- Oh, no! No, no! - No! No! Get off me!</font></font>
+
+352
+00:29:31,050 --> 00:29:32,390
+-你个白痴  -不
+<font face="微软雅黑"><font size="14">- You idiot! - No!</font></font>
+
+353
+00:29:32,390 --> 00:29:36,540
+-放开我  -放开
+<font face="微软雅黑"><font size="14">- Get off me! - Ow! Let go!</font></font>
+
+354
+00:29:37,280 --> 00:29:39,820
+十一  十一  你能听到吗
+<font face="微软雅黑"><font size="14">Eleven? Eleven, can you hear me?</font></font>
+
+355
+00:29:39,820 --> 00:29:40,890
+十一
+<font face="微软雅黑"><font size="14">Eleven?</font></font>
+
+356
+00:29:41,900 --> 00:29:43,000
+爸爸
+<font face="微软雅黑"><font size="14">Papa?</font></font>
+
+357
+00:29:43,000 --> 00:29:44,880
+对对  我是你爸爸
+<font face="微软雅黑"><font size="14">Yes, yes, it's your papa.</font></font>
+
+358
+00:29:44,880 --> 00:29:47,230
+-放开我  -我来了
+<font face="微软雅黑"><font size="14">- Get off of me. - I'm here now.</font></font>
+
+359
+00:29:47,480 --> 00:29:50,520
+放开她  放开她  你个混蛋
+<font face="微软雅黑"><font size="14">Let her go! Let her go, you bastard!</font></font>
+
+360
+00:29:52,160 --> 00:29:54,420
+你病了
+<font face="微软雅黑"><font size="14">Shh, shh, you're sick.</font></font>
+
+361
+00:29:54,420 --> 00:29:56,390
+你病了  但我会让你好起来的
+<font face="微软雅黑"><font size="14">You're sick, but I'm going to make you better.</font></font>
+
+362
+00:29:56,390 --> 00:30:00,330
+我要把你带回家  让你再次恢复健康
+<font face="微软雅黑"><font size="14">I'm going to take you back home, where I can make you well again.</font></font>
+
+363
+00:30:00,330 --> 00:30:02,270
+回家  让情况好转起来
+<font face="微软雅黑"><font size="14">Where we can make all of this better,</font></font>
+
+364
+00:30:02,520 --> 00:30:04,320
+不会有谁再受伤了
+<font face="微软雅黑"><font size="14">so no one else gets hurt.</font></font>
+
+365
+00:30:08,780 --> 00:30:10,020
+坏
+<font face="微软雅黑"><font size="14">Bad.</font></font>
+
+366
+00:30:11,800 --> 00:30:12,900
+坏
+<font face="微软雅黑"><font size="14">Bad.</font></font>
+
+367
+00:30:17,600 --> 00:30:19,950
+迈克  迈克
+<font face="微软雅黑"><font size="14">Mike. Mike.</font></font>
+
+368
+00:30:20,870 --> 00:30:22,050
+迈克
+<font face="微软雅黑"><font size="14">Mike.</font></font>
+
+369
+00:30:27,160 --> 00:30:28,160
+血
+<font face="微软雅黑"><font size="14">Blood.</font></font>
+
+370
+00:30:28,270 --> 00:30:29,200
+什么
+<font face="微软雅黑"><font size="14">What?</font></font>
+
+371
+00:30:29,970 --> 00:30:31,030
+血
+<font face="微软雅黑"><font size="14">Blood.</font></font>
+
+372
+00:30:50,360 --> 00:30:51,630
+魔王
+<font face="微软雅黑"><font size="14">Demogorgon.</font></font>
+
+373
+00:30:55,500 --> 00:30:57,470
+快跑  快跑
+<font face="微软雅黑"><font size="14">Go, go, go, go, go!</font></font>
+
+374
+00:31:00,190 --> 00:31:01,910
+快  快  快跑
+<font face="微软雅黑"><font size="14">Come on, come on. Go, go!</font></font>
+
+375
+00:32:08,060 --> 00:32:09,490
+我的天呐
+<font face="微软雅黑"><font size="14">Oh, my God.</font></font>
+
+376
+00:32:34,360 --> 00:32:36,890
+威尔  威尔
+<font face="微软雅黑"><font size="14">Will! Will!</font></font>
+
+377
+00:32:38,780 --> 00:32:40,670
+威尔  天呐
+<font face="微软雅黑"><font size="14">Will! Oh, my God!</font></font>
+
+378
+00:32:40,670 --> 00:32:42,880
+威尔  霍普
+<font face="微软雅黑"><font size="14">Will! Hopper!</font></font>
+
+379
+00:32:42,880 --> 00:32:45,970
+天啊  你得帮我把他弄出来
+<font face="微软雅黑"><font size="14">Oh, my God! You need to help get him out!</font></font>
+
+380
+00:32:46,940 --> 00:32:48,190
+把他弄出来
+<font face="微软雅黑"><font size="14">Get him out!</font></font>
+
+381
+00:33:03,600 --> 00:33:05,090
+老天
+<font face="微软雅黑"><font size="14">Oh, Jesus.</font></font>
+
+382
+00:33:07,700 --> 00:33:09,420
+-快  快  -天啊
+<font face="微软雅黑"><font size="14">- Come on, come on! - Oh, my God!</font></font>
+
+383
+00:33:14,010 --> 00:33:16,820
+抱歉  坚持住  马上就到了  马上就到
+<font face="微软雅黑"><font size="14">Sorry. Hold on, we're almost there. We're almost there.</font></font>
+
+384
+00:33:19,040 --> 00:33:20,990
+快  快
+<font face="微软雅黑"><font size="14">Come on. Come on.</font></font>
+
+385
+00:33:22,620 --> 00:33:23,810
+帮帮忙
+<font face="微软雅黑"><font size="14">Help, help.</font></font>
+
+386
+00:33:24,050 --> 00:33:25,910
+来  把她弄到桌子上
+<font face="微软雅黑"><font size="14">Come on, get her on the table.</font></font>
+
+387
+00:33:29,150 --> 00:33:31,210
+再坚持一会  好吗
+<font face="微软雅黑"><font size="14">Just hold on a little longer, okay?</font></font>
+
+388
+00:33:31,460 --> 00:33:34,340
+他走了  坏人走了
+<font face="微软雅黑"><font size="14">He's gone. The bad man's gone.</font></font>
+
+389
+00:33:34,400 --> 00:33:38,360
+我们很快就回家了  我妈妈
+<font face="微软雅黑"><font size="14">We'll be home soon, and my mom...</font></font>
+
+390
+00:33:38,370 --> 00:33:40,270
+她会给你弄张你自己的床
+<font face="微软雅黑"><font size="14">she'll get you your own bed.</font></font>
+
+391
+00:33:40,270 --> 00:33:43,030
+想吃多少冰冻松饼都行
+<font face="微软雅黑"><font size="14">You can eat as many Eggos as you want.</font></font>
+
+392
+00:33:44,700 --> 00:33:47,230
+我们也可以去雪球舞会了
+<font face="微软雅黑"><font size="14">And we can go to the Snow Ball.</font></font>
+
+393
+00:33:51,040 --> 00:33:52,240
+保证
+<font face="微软雅黑"><font size="14">Promise?</font></font>
+
+394
+00:33:54,440 --> 00:33:55,650
+保证
+<font face="微软雅黑"><font size="14">Promise.</font></font>
+
+395
+00:34:12,430 --> 00:34:14,530
+它  它是死了吗
+<font face="微软雅黑"><font size="14">Is... Is it dead?</font></font>
+
+396
+00:34:18,770 --> 00:34:19,010
+跑  跑  跑
+<font face="微软雅黑"><font size="14">Go, go, go, go!</font></font>
+
+397
+00:34:19,010 --> 00:34:21,670
+快用手腕火箭  快用手腕火箭啊
+<font face="微软雅黑"><font size="14">Get the wrist rocket! Get the wrist rocket now!</font></font>
+
+398
+00:34:21,670 --> 00:34:23,410
+快  快  快
+<font face="微软雅黑"><font size="14">Go, go, go, go, go!</font></font>
+
+399
+00:34:24,060 --> 00:34:25,660
+-快  快  -快拿出来啊
+<font face="微软雅黑"><font size="14">- Go, go, go. - Take it out now!</font></font>
+
+400
+00:34:25,660 --> 00:34:27,060
+拿石头  拿石头  拿石头
+<font face="微软雅黑"><font size="14">Get the rocks, get the rocks, get the rocks!</font></font>
+
+401
+00:34:27,060 --> 00:34:27,760
+正拿着呢
+<font face="微软雅黑"><font size="14">Getting the rocks!</font></font>
+
+402
+00:34:27,760 --> 00:34:28,390
+-给我一个  -快
+<font face="微软雅黑"><font size="14">- Give me one. - Come on!</font></font>
+
+403
+00:34:28,390 --> 00:34:30,930
+-快  杀了它  杀了它  -开火  开火
+<font face="微软雅黑"><font size="14">- Go! Go! Kill it! Kill it! - Fire! Fire!</font></font>
+
+404
+00:34:32,220 --> 00:34:33,810
+-再给我一个  -杀了它  混蛋
+<font face="微软雅黑"><font size="14">- Give me another one. - Kill it! Bastard!</font></font>
+
+405
+00:34:33,820 --> 00:34:36,130
+-杀了它  快  快  -杀了它
+<font face="微软雅黑"><font size="14">- Kill it! Go, go, go, go! - Kill it now!</font></font>
+
+406
+00:34:36,130 --> 00:34:38,940
+给  给  快  杀了那个混蛋
+<font face="微软雅黑"><font size="14">Get, get, get... Come on, kill the bastard!</font></font>
+
+407
+00:34:38,940 --> 00:34:39,370
+不管用啊
+<font face="微软雅黑"><font size="14">It's not working!</font></font>
+
+408
+00:34:39,370 --> 00:34:40,960
+-再打  -杀了它
+<font face="微软雅黑"><font size="14">- Hit him again. - Kill him!</font></font>
+
+409
+00:34:40,960 --> 00:34:43,330
+-继续  快  -给他  快
+<font face="微软雅黑"><font size="14">- Keep going! Come on! -Get, get, get...</font></font>
+
+410
+00:34:43,330 --> 00:34:45,900
+-快  杀了它  -快  快点
+<font face="微软雅黑"><font size="14">- Come on, kill it! - Come on! Go, go, go!</font></font>
+
+411
+00:35:08,810 --> 00:35:09,970
+十一  停下
+<font face="微软雅黑"><font size="14">Eleven, stop!</font></font>
+
+412
+00:35:42,050 --> 00:35:43,610
+再见  迈克
+<font face="微软雅黑"><font size="14">Goodbye, Mike.</font></font>
+
+413
+00:36:03,080 --> 00:36:04,280
+去死吧
+<font face="微软雅黑"><font size="14">No more.</font></font>
+
+414
+00:36:57,540 --> 00:37:00,070
+一一  一一
+<font face="微软雅黑"><font size="14">El? El?</font></font>
+
+415
+00:37:00,570 --> 00:37:01,730
+-一一  -十一
+<font face="微软雅黑"><font size="14">- El! - Eleven!</font></font>
+
+416
+00:37:01,730 --> 00:37:03,180
+-十一  -一一
+<font face="微软雅黑"><font size="14">- Eleven! - El!</font></font>
+
+417
+00:37:04,510 --> 00:37:06,120
+一一  你在哪
+<font face="微软雅黑"><font size="14">El, where are you?</font></font>
+
+418
+00:37:07,360 --> 00:37:08,650
+十一
+<font face="微软雅黑"><font size="14">Eleven!</font></font>
+
+419
+00:37:09,290 --> 00:37:10,380
+一一
+<font face="微软雅黑"><font size="14">El?</font></font>
+
+420
+00:37:14,430 --> 00:37:15,570
+天啊
+<font face="微软雅黑"><font size="14">Oh, God.</font></font>
+
+421
+00:37:18,420 --> 00:37:20,380
+他没有呼吸了  他没有呼吸了
+<font face="微软雅黑"><font size="14">He's not breathing, he's not breathing.</font></font>
+
+422
+00:37:20,380 --> 00:37:21,120
+好了  乔伊  乔伊
+<font face="微软雅黑"><font size="14">All right, Joyce, Joyce,</font></font>
+
+423
+00:37:21,120 --> 00:37:23,050
+听我说  听我说
+<font face="微软雅黑"><font size="14">listen to me, listen to me, listen to me.</font></font>
+
+424
+00:37:23,050 --> 00:37:24,630
+-你得把他的头往后倾  -好
+<font face="微软雅黑"><font size="14">- I need you to tilt his head back... - Okay.</font></font>
+
+425
+00:37:24,630 --> 00:37:26,500
+-把他下巴抬起来  -好
+<font face="微软雅黑"><font size="14">- ...and lift his chin. - Okay.</font></font>
+
+426
+00:37:26,500 --> 00:37:28,270
+一  二  三  四
+<font face="微软雅黑"><font size="14">One, two, three, four.</font></font>
+
+427
+00:37:28,270 --> 00:37:29,560
+等我跟你讲
+<font face="微软雅黑"><font size="14">Now when I tell you,</font></font>
+
+428
+00:37:29,560 --> 00:37:33,170
+你就捏住他鼻子  朝他嘴里吐气
+<font face="微软雅黑"><font size="14">you're gonna pinch his nostrils, and breathe into his mouth...</font></font>
+
+429
+00:37:33,750 --> 00:37:35,150
+-两次  -好
+<font face="微软雅黑"><font size="14">- twice. - Okay.</font></font>
+
+430
+00:37:35,150 --> 00:37:36,320
+持续一秒
+<font face="微软雅黑"><font size="14">One second...</font></font>
+
+431
+00:37:36,560 --> 00:37:37,700
+然后停顿
+<font face="微软雅黑"><font size="14">then pause.</font></font>
+
+432
+00:37:38,190 --> 00:37:39,340
+22  23
+<font face="微软雅黑"><font size="14">22, 23.</font></font>
+
+433
+00:37:39,340 --> 00:37:40,900
+-然后再一秒  -好
+<font face="微软雅黑"><font size="14">- Then one second. - Okay.</font></font>
+
+434
+00:37:40,900 --> 00:37:43,280
+24  25  26  27  28
+<font face="微软雅黑"><font size="14">24, 25, 26, 27, 28...</font></font>
+
+435
+00:37:43,280 --> 00:37:45,460
+29  30  就现在  快做
+<font face="微软雅黑"><font size="14">29, 30. Now! Go!</font></font>
+
+436
+00:37:49,770 --> 00:37:52,050
+-拜托  拜托  -拜托
+<font face="微软雅黑"><font size="14">- Oh, come on, come on. - Come on...</font></font>
+
+437
+00:37:52,050 --> 00:37:53,380
+拜托  孩子
+<font face="微软雅黑"><font size="14">Come on, kid.</font></font>
+
+438
+00:37:53,670 --> 00:37:54,820
+-拜托  孩子  -威尔
+<font face="微软雅黑"><font size="14">- Come on, kid! - Will!</font></font>
+
+439
+00:37:54,820 --> 00:37:55,820
+威尔  听我说
+<font face="微软雅黑"><font size="14">Will, listen to me.</font></font>
+
+440
+00:37:55,820 --> 00:37:58,680
+是我  是你妈妈  我很爱你
+<font face="微软雅黑"><font size="14">It's me, it's your mom and I love you so much.</font></font>
+
+441
+00:37:58,680 --> 00:37:59,840
+我很爱你
+<font face="微软雅黑"><font size="14">I love you so much.</font></font>
+
+442
+00:37:59,840 --> 00:38:02,550
+这世上我最爱的就是你
+<font face="微软雅黑"><font size="14">I love you more than anything in the world.</font></font>
+
+443
+00:38:02,560 --> 00:38:03,650
+拜托
+<font face="微软雅黑"><font size="14">Please...</font></font>
+
+444
+00:38:05,070 --> 00:38:06,670
+血压持续下降
+<font face="微软雅黑"><font size="14">Blood pressure keeps dropping.</font></font>
+
+445
+00:38:09,270 --> 00:38:10,480
+她的脉搏血氧量在下降
+<font face="微软雅黑"><font size="14">Her pulse ox is falling.</font></font>
+
+446
+00:38:10,480 --> 00:38:14,530
+我很爱你  这世上我最爱的就是你
+<font face="微软雅黑"><font size="14">I love you so much. I love you more than anything in the world.</font></font>
+
+447
+00:38:14,920 --> 00:38:17,160
+拜托  拜托回来我身边
+<font face="微软雅黑"><font size="14">Please, please come back to me. Just...</font></font>
+
+448
+00:38:17,160 --> 00:38:19,280
+-快点孩子  -拜托  拜托快醒来
+<font face="微软雅黑"><font size="14">- Come on, kid! - Please, please wake up.</font></font>
+
+449
+00:38:19,280 --> 00:38:20,650
+拜托  拜托
+<font face="微软雅黑"><font size="14">Please, please.</font></font>
+
+450
+00:38:20,810 --> 00:38:22,760
+呼吸  威尔  快点
+<font face="微软雅黑"><font size="14">Breathe, Will, come on!</font></font>
+
+451
+00:38:23,680 --> 00:38:24,790
+平线了
+<font face="微软雅黑"><font size="14">Flatlining!</font></font>
+
+452
+00:38:27,780 --> 00:38:29,780
+回来我身边  快呼吸
+<font face="微软雅黑"><font size="14">Come back to me, breathe.</font></font>
+
+453
+00:38:29,780 --> 00:38:31,330
+我要你现在就醒来
+<font face="微软雅黑"><font size="14">I need you to wake up now.</font></font>
+
+454
+00:38:31,330 --> 00:38:32,920
+我要你呼吸
+<font face="微软雅黑"><font size="14">I need you to breathe.</font></font>
+
+455
+00:38:32,930 --> 00:38:34,810
+拜托快呼吸
+<font face="微软雅黑"><font size="14">Please breathe!</font></font>
+
+456
+00:38:36,020 --> 00:38:37,120
+拜托
+<font face="微软雅黑"><font size="14">Please!</font></font>
+
+457
+00:38:39,380 --> 00:38:40,400
+这就对了
+<font face="微软雅黑"><font size="14">That's it.</font></font>
+
+458
+00:38:40,600 --> 00:38:43,820
+我的天呐  这就对了  这就对了
+<font face="微软雅黑"><font size="14">Oh, my God, that's it, that's it.</font></font>
+
+459
+00:38:45,260 --> 00:38:47,140
+这就对了  亲爱的  呼吸
+<font face="微软雅黑"><font size="14">That's it, baby. Breathe.</font></font>
+
+460
+00:38:47,140 --> 00:38:50,680
+呼吸  好了  快点快点
+<font face="微软雅黑"><font size="14">Breathe. All right. Come on. Come on.</font></font>
+
+461
+00:38:50,900 --> 00:38:52,820
+呼吸  呼吸  快点  快点
+<font face="微软雅黑"><font size="14">Breathe, breathe, come on, come on.</font></font>
+
+462
+00:38:52,820 --> 00:38:55,020
+很好  很好  很好  很好
+<font face="微软雅黑"><font size="14">Good, good, good, good.</font></font>
+
+463
+00:38:55,020 --> 00:38:57,570
+只要呼吸就好  威尔  呼吸
+<font face="微软雅黑"><font size="14">Just breathe, Will, breathe.</font></font>
+
+464
+00:39:29,790 --> 00:39:30,800
+迈克尔
+<font face="微软雅黑"><font size="14">Michael?</font></font>
+
+465
+00:39:32,850 --> 00:39:34,020
+迈克尔
+<font face="微软雅黑"><font size="14">Michael!</font></font>
+
+466
+00:39:37,970 --> 00:39:39,120
+迈克尔
+<font face="微软雅黑"><font size="14">Michael?</font></font>
+
+467
+00:39:43,380 --> 00:39:44,560
+我的天呐
+<font face="微软雅黑"><font size="14">Oh, my God.</font></font>
+
+468
+00:39:45,450 --> 00:39:46,980
+我的天呐
+<font face="微软雅黑"><font size="14">Oh, my God.</font></font>
+
+469
+00:39:48,110 --> 00:39:49,300
+你没事了
+<font face="微软雅黑"><font size="14">You're okay.</font></font>
+
+470
+00:39:50,840 --> 00:39:52,030
+你没事了
+<font face="微软雅黑"><font size="14">You're okay.</font></font>
+
+471
+00:40:30,700 --> 00:40:32,360
+亲爱的
+<font face="微软雅黑"><font size="14">Hi, sweetheart.</font></font>
+
+472
+00:40:35,320 --> 00:40:38,130
+我在哪里
+<font face="微软雅黑"><font size="14">Where... where am I?</font></font>
+
+473
+00:40:40,630 --> 00:40:42,650
+你回来了  你现在回来了
+<font face="微软雅黑"><font size="14">You're home. You're home now.</font></font>
+
+474
+00:40:43,490 --> 00:40:44,610
+你安全了
+<font face="微软雅黑"><font size="14">You're safe.</font></font>
+
+475
+00:40:45,060 --> 00:40:46,240
+乔纳森
+<font face="微软雅黑"><font size="14">Jonathan.</font></font>
+
+476
+00:40:48,120 --> 00:40:49,750
+是我  伙计
+<font face="微软雅黑"><font size="14">Yeah, it's me, buddy.</font></font>
+
+477
+00:40:52,240 --> 00:40:53,620
+我们很想你
+<font face="微软雅黑"><font size="14">We missed you.</font></font>
+
+478
+00:40:54,720 --> 00:40:56,310
+我们真的很想你
+<font face="微软雅黑"><font size="14">We really missed you.</font></font>
+
+479
+00:40:58,380 --> 00:40:59,700
+你没事吧
+<font face="微软雅黑"><font size="14">Are you okay?</font></font>
+
+480
+00:41:00,370 --> 00:41:01,790
+什么  这个吗
+<font face="微软雅黑"><font size="14">What, this?</font></font>
+
+481
+00:41:02,670 --> 00:41:05,130
+只是割伤  没事的
+<font face="微软雅黑"><font size="14">It's just a cut. It's nothing.</font></font>
+
+482
+00:41:07,170 --> 00:41:08,920
+你在担心我的手
+<font face="微软雅黑"><font size="14">You're worried about my hand.</font></font>
+
+483
+00:41:14,830 --> 00:41:15,890
+我们
+<font face="微软雅黑"><font size="14">We, uh...</font></font>
+
+484
+00:41:16,640 --> 00:41:18,350
+我们给你带了点东西
+<font face="微软雅黑"><font size="14">We brought you some stuff...</font></font>
+
+485
+00:41:19,360 --> 00:41:21,340
+这样你在这不会无聊
+<font face="微软雅黑"><font size="14">so you don't get bored in here.</font></font>
+
+486
+00:41:21,740 --> 00:41:22,790
+所以
+<font face="微软雅黑"><font size="14">So...</font></font>
+
+487
+00:41:26,260 --> 00:41:28,090
+我给你做了个新的混合磁带
+<font face="微软雅黑"><font size="14">I made you a new mix tape.</font></font>
+
+488
+00:41:28,700 --> 00:41:31,510
+里面有些东西我觉得你可能会喜欢的
+<font face="微软雅黑"><font size="14">There's some stuff on there I think you really might like.</font></font>
+
+489
+00:42:18,240 --> 00:42:19,900
+各位各位他醒了  威尔醒了
+<font face="微软雅黑"><font size="14">Guys. Guys, he's up. Will is up.</font></font>
+
+490
+00:42:19,900 --> 00:42:21,110
+伙伴们  威尔醒了
+<font face="微软雅黑"><font size="14">Guys, Will's up.</font></font>
+
+491
+00:42:21,800 --> 00:42:22,830
+伙伴们  快点
+<font face="微软雅黑"><font size="14">Guys, come on.</font></font>
+
+492
+00:42:26,300 --> 00:42:27,510
+拜耶斯
+<font face="微软雅黑"><font size="14">Byers!</font></font>
+
+493
+00:42:27,510 --> 00:42:29,480
+小心点  小心点
+<font face="微软雅黑"><font size="14">Be careful. Be careful with him.</font></font>
+
+494
+00:42:29,480 --> 00:42:31,310
+-让开  -伙伴们
+<font face="微软雅黑"><font size="14">- Move. - Guys, guys.</font></font>
+
+495
+00:42:31,310 --> 00:42:32,660
+下手轻点
+<font face="微软雅黑"><font size="14">Go easy on him.</font></font>
+
+496
+00:42:33,700 --> 00:42:35,510
+你不会相信你消失的日子里都发生了什么
+<font face="微软雅黑"><font size="14">You won't believe what happened when you were gone, man.</font></font>
+
+497
+00:42:35,510 --> 00:42:37,170
+-太疯狂了  -你办了个葬礼
+<font face="微软雅黑"><font size="14">- It was mental. - You had a funeral.</font></font>
+
+498
+00:42:37,170 --> 00:42:38,330
+詹妮弗·海耶斯都哭了
+<font face="微软雅黑"><font size="14">Jennifer Hayes was crying.</font></font>
+
+499
+00:42:38,330 --> 00:42:39,380
+特洛伊尿裤子了
+<font face="微软雅黑"><font size="14">And Troy peed himself.</font></font>
+
+500
+00:42:39,380 --> 00:42:41,410
+-什么  -在全校面前
+<font face="微软雅黑"><font size="14">- What? - In front of the whole school!</font></font>
+
+501
+00:42:47,560 --> 00:42:48,640
+你还好吗
+<font face="微软雅黑"><font size="14">You okay?</font></font>
+
+502
+00:42:49,600 --> 00:42:50,750
+它抓到我了
+<font face="微软雅黑"><font size="14">It got me.</font></font>
+
+503
+00:42:51,650 --> 00:42:52,980
+魔王
+<font face="微软雅黑"><font size="14">The Demogorgon.</font></font>
+
+504
+00:42:53,110 --> 00:42:54,090
+我们知道
+<font face="微软雅黑"><font size="14">We know.</font></font>
+
+505
+00:42:54,600 --> 00:42:55,590
+没事了
+<font face="微软雅黑"><font size="14">It's okay.</font></font>
+
+506
+00:42:55,720 --> 00:42:56,710
+它死了
+<font face="微软雅黑"><font size="14">It's dead.</font></font>
+
+507
+00:42:57,040 --> 00:42:58,440
+我们交了个新朋友
+<font face="微软雅黑"><font size="14">We made a new friend.</font></font>
+
+508
+00:42:58,440 --> 00:43:01,750
+她阻止了它  救了我们
+<font face="微软雅黑"><font size="14">She stopped it. She saved us.</font></font>
+
+509
+00:43:02,140 --> 00:43:03,470
+但现在她走了
+<font face="微软雅黑"><font size="14">But she's gone now.</font></font>
+
+510
+00:43:05,020 --> 00:43:06,500
+-她叫十一  -数字十一
+<font face="微软雅黑"><font size="14">- Her name's Eleven. - Like the number?</font></font>
+
+511
+00:43:06,500 --> 00:43:08,230
+我们叫她一一
+<font face="微软雅黑"><font size="14">Well, we call her "El" For short.</font></font>
+
+512
+00:43:08,230 --> 00:43:09,730
+她简直就是个巫师
+<font face="微软雅黑"><font size="14">She's basically a wizard.</font></font>
+
+513
+00:43:09,730 --> 00:43:10,770
+她有超能力
+<font face="微软雅黑"><font size="14">She has superpowers.</font></font>
+
+514
+00:43:10,770 --> 00:43:11,740
+更像个尤达
+<font face="微软雅黑"><font size="14">More like a Yoda.</font></font>
+
+515
+00:43:11,750 --> 00:43:13,410
+她用念力翻了一辆货车
+<font face="微软雅黑"><font size="14">She flipped a van with her mind,</font></font>
+
+516
+00:43:13,410 --> 00:43:14,050
+那些特工试图向我们开枪
+<font face="微软雅黑"><font size="14">and these agents were trying to shoot us--</font></font>
+
+517
+00:43:14,050 --> 00:43:16,270
+-从上面翻过去  -然后她把他们脑子挤爆了
+<font face="微软雅黑"><font size="14">- Yeah, it flipped over us-- - Then she squeezed the brains out...</font></font>
+
+518
+00:43:16,270 --> 00:43:18,520
+血就从他们脸上涌出来
+<font face="微软雅黑"><font size="14">And blood was pouring out of their faces.</font></font>
+
+519
+00:43:18,520 --> 00:43:19,800
+从他们的眼睛里涌出来
+<font face="微软雅黑"><font size="14">It was pouring out of their eyes.</font></font>
+
+520
+00:43:19,800 --> 00:43:21,650
+特工就开始抓我们  然后有东西
+<font face="微软雅黑"><font size="14">Agents just started grabbing us and stuff...</font></font>
+
+521
+00:43:21,650 --> 00:43:23,210
+从墙里射出来
+<font face="微软雅黑"><font size="14"> ...shot out of the wall...</font></font>
+
+522
+00:44:31,670 --> 00:44:35,730
+{\an8}<font size="28"><b><font color="#d5ecd1"><font face="方正粗倩_GBK">一个月后</font></font></b></font>
+
+523
+00:44:49,480 --> 00:44:52,270
+有什么东西来了  它很生气
+<font face="微软雅黑"><font size="14">Something is coming. Something angry.</font></font>
+
+524
+00:44:52,480 --> 00:44:53,830
+渴望你的血
+<font face="微软雅黑"><font size="14">Hungry for your blood.</font></font>
+
+525
+00:44:53,830 --> 00:44:55,600
+它快来了
+<font face="微软雅黑"><font size="14">It is almost here.</font></font>
+
+526
+00:44:55,600 --> 00:44:56,100
+那是什么东西
+<font face="微软雅黑"><font size="14">What is it?</font></font>
+
+527
+00:44:56,110 --> 00:44:57,530
+我跟你讲  是赛索妖蛇
+<font face="微软雅黑"><font size="14">It's the thessalhydra, I'm telling you.</font></font>
+
+528
+00:44:57,530 --> 00:44:58,860
+不是赛索妖蛇
+<font face="微软雅黑"><font size="14">It's not the thessalhydra.</font></font>
+
+529
+00:44:58,860 --> 00:45:00,720
+我跟你讲  就是赛索妖蛇
+<font face="微软雅黑"><font size="14">I'm telling you, it's the thessalhydra.</font></font>
+
+530
+00:45:00,720 --> 00:45:02,190
+赛索妖蛇
+<font face="微软雅黑"><font size="14">The Thessalhydra!</font></font>
+
+531
+00:45:02,250 --> 00:45:03,660
+-该死  -它在愤怒地咆哮
+<font face="微软雅黑"><font size="14">- Damn it. - It roars in anger!</font></font>
+
+532
+00:45:03,660 --> 00:45:05,500
+-威尔  轮到你了  -我该怎么办
+<font face="微软雅黑"><font size="14">- Will, your action! - What should I do? I--</font></font>
+
+533
+00:45:05,500 --> 00:45:06,780
+给他吃火球
+<font face="微软雅黑"><font size="14">Fireball him!</font></font>
+
+534
+00:45:09,910 --> 00:45:11,770
+给这混蛋吃火球
+<font face="微软雅黑"><font size="14">Fireball the son of a bitch.</font></font>
+
+535
+00:45:15,360 --> 00:45:16,770
+十四
+<font face="微软雅黑"><font size="14">Fourteen!</font></font>
+
+536
+00:45:16,770 --> 00:45:19,910
+直接攻击  威尔贤者的火球击中了赛索妖蛇
+<font face="微软雅黑"><font size="14">Direct hit. Will the Wise's fireball hits the Thessalhydra.</font></font>
+
+537
+00:45:19,910 --> 00:45:21,440
+它十分痛苦
+<font face="微软雅黑"><font size="14">It makes a painful...</font></font>
+
+538
+00:45:22,040 --> 00:45:25,090
+然后...蜷缩在地上
+<font face="微软雅黑"><font size="14">and then... it crumbles to the ground.</font></font>
+
+539
+00:45:25,370 --> 00:45:28,560
+它的爪子最后一次伸向了你
+<font face="微软雅黑"><font size="14">Its clawed hand reaches for you one last time</font></font>
+
+540
+00:45:28,560 --> 00:45:31,450
+然后  然后  然后
+<font face="微软雅黑"><font size="14">and, and, and... and...</font></font>
+
+541
+00:45:38,550 --> 00:45:40,220
+卢卡斯切下了它的七个脑袋
+<font face="微软雅黑"><font size="14">Lucas cuts off its seven heads,</font></font>
+
+542
+00:45:40,220 --> 00:45:42,400
+达斯汀将脑袋放入了背包中
+<font face="微软雅黑"><font size="14">and Dustin places them into his bag of holding.</font></font>
+
+543
+00:45:42,400 --> 00:45:44,730
+你把脑袋带出了地下城  胜利了
+<font face="微软雅黑"><font size="14">You carry the heads out of the dungeon, victorious,</font></font>
+
+544
+00:45:44,730 --> 00:45:46,140
+然后献给了特里斯坦国王
+<font face="微软雅黑"><font size="14">and you present them to King Tristan.</font></font>
+
+545
+00:45:46,140 --> 00:45:48,290
+他感谢你的英勇战斗和无私奉献
+<font face="微软雅黑"><font size="14">He thanks you for your bravery and service.</font></font>
+
+546
+00:45:49,720 --> 00:45:51,020
+不止这些吧
+<font face="微软雅黑"><font size="14">That's not it, is it?</font></font>
+
+547
+00:45:51,020 --> 00:45:52,030
+不  还有颁奖仪式
+<font face="微软雅黑"><font size="14">No, there's a medal ceremony--</font></font>
+
+548
+00:45:52,030 --> 00:45:54,580
+颁奖仪式  你在说什么啊
+<font face="微软雅黑"><font size="14">Oh, a medal ceremony? What are you talking about?</font></font>
+
+549
+00:45:54,590 --> 00:45:56,570
+-还有...  -这场仗结束得也太快了
+<font face="微软雅黑"><font size="14">- And-- - The campaign was way too short.</font></font>
+
+550
+00:45:56,570 --> 00:45:58,030
+-是啊  -都花了十个小时了
+<font face="微软雅黑"><font size="14">- Yeah! - It was ten hours!</font></font>
+
+551
+00:45:58,030 --> 00:45:59,210
+但是这一点说服力都没有
+<font face="微软雅黑"><font size="14">But it doesn't make any sense.</font></font>
+
+552
+00:45:59,220 --> 00:46:01,800
+-很有说服力  -没有  失落的骑士呢
+<font face="微软雅黑"><font size="14">- It makes sense. - Uh, no, what about the lost knight?</font></font>
+
+553
+00:46:01,800 --> 00:46:03,100
+还有骄傲的公主
+<font face="微软雅黑"><font size="14">And the proud princess?</font></font>
+
+554
+00:46:03,110 --> 00:46:04,690
+还有洞穴中的那些怪花
+<font face="微软雅黑"><font size="14">And those weird flowers in the cave?</font></font>
+
+555
+00:46:04,690 --> 00:46:06,140
+我不知道哦 这...
+<font face="微软雅黑"><font size="14">I don't know, it's-- -</font></font>
+
+556
+00:46:06,440 --> 00:46:07,880
+天啊  什么味儿
+<font face="微软雅黑"><font size="14">Jeez, what's that smell?</font></font>
+
+557
+00:46:08,100 --> 00:46:10,400
+你们玩了一天游戏还是放了一天屁
+<font face="微软雅黑"><font size="14">Have you guys been playing games all day, or just farting?</font></font>
+
+558
+00:46:10,430 --> 00:46:11,570
+是达斯汀啦
+<font face="微软雅黑"><font size="14">Oh, that's just Dustin.</font></font>
+
+559
+00:46:11,570 --> 00:46:12,570
+是他放的屁
+<font face="微软雅黑"><font size="14">He farted.</font></font>
+
+560
+00:46:12,580 --> 00:46:14,320
+-达斯汀放屁了  -好吧
+<font face="微软雅黑"><font size="14">- Dustin farted. - Okay.</font></font>
+
+561
+00:46:14,320 --> 00:46:16,020
+-达斯汀放屁了   -你可真成熟  卢卡斯
+<font face="微软雅黑"><font size="14">- Dustin farted. - Very mature, Lucas.</font></font>
+
+562
+00:46:18,210 --> 00:46:18,800
+达斯汀放屁了 
+<font face="微软雅黑"><font size="14">Come on. Dustin farted!</font></font>
+
+563
+00:46:19,310 --> 00:46:21,250
+-再见伙计们  -再见  威尔
+<font face="微软雅黑"><font size="14">- Bye, guys. - Bye, Will.</font></font>
+
+564
+00:46:22,140 --> 00:46:23,330
+再见  威尔
+<font face="微软雅黑"><font size="14">See you, Will.</font></font>
+
+565
+00:46:25,090 --> 00:46:26,260
+-住手  -不  你才住手
+<font face="微软雅黑"><font size="14">- Stop. - No, you stop.</font></font>
+
+566
+00:46:26,260 --> 00:46:28,070
+不  你住手
+<font face="微软雅黑"><font size="14">No, you stop.</font></font>
+
+567
+00:46:30,090 --> 00:46:32,750
+尖叫吧  你就像个小姑娘
+<font face="微软雅黑"><font size="14">Yeah, scream! You're like a little girl.</font></font>
+
+568
+00:46:44,230 --> 00:46:45,530
+-玩得开心吗  -恩
+<font face="微软雅黑"><font size="14">- So, you have fun? - Yeah.</font></font>
+
+569
+00:46:45,530 --> 00:46:46,500
+孩子们
+<font face="微软雅黑"><font size="14">Hey, boys.</font></font>
+
+570
+00:46:46,500 --> 00:46:47,530
+维勒太太
+<font face="微软雅黑"><font size="14">Hey, Mrs. Wheeler.</font></font>
+
+571
+00:46:47,400 --> 00:46:49,890
+替我祝你们妈妈圣诞节快乐
+<font face="微软雅黑"><font size="14">Hey, wish your mom a merry Christmas for me, okay?</font></font>
+
+572
+00:46:49,890 --> 00:46:51,800
+-好的  -好  谢谢你  圣诞快乐
+<font face="微软雅黑"><font size="14">- Yeah. - Yeah, thank you. Uh, merry Christmas.</font></font>
+
+573
+00:46:51,800 --> 00:46:53,060
+圣诞快乐
+<font face="微软雅黑"><font size="14">Merry Christmas.</font></font>
+
+574
+00:46:54,480 --> 00:46:55,990
+-你赢了吗  -是啊
+<font face="微软雅黑"><font size="14">- So, uh, you win? - Yeah.</font></font>
+
+575
+00:46:55,990 --> 00:46:59,180
+-太好了  -乔纳森  等等
+<font face="微软雅黑"><font size="14">- Awesome. - Hey, Jonathan, wait up.</font></font>
+
+576
+00:47:03,840 --> 00:47:04,990
+圣诞快乐
+<font face="微软雅黑"><font size="14">Merry Christmas.</font></font>
+
+577
+00:47:05,630 --> 00:47:07,120
+谢谢
+<font face="微软雅黑"><font size="14">Thanks, um...</font></font>
+
+578
+00:47:07,680 --> 00:47:09,450
+我...我没给你准备礼物
+<font face="微软雅黑"><font size="14">I... I didn't get you anything.</font></font>
+
+579
+00:47:09,450 --> 00:47:11,270
+-我感觉...不好意思  -不
+<font face="微软雅黑"><font size="14">- I... I feel bad. - No.</font></font>
+
+580
+00:47:11,270 --> 00:47:15,690
+不  这不算什么严格意义上的礼物
+<font face="微软雅黑"><font size="14">No, it's, uh, it's not really a present.</font></font>
+
+581
+00:47:16,320 --> 00:47:19,900
+这是...你打开就知道了
+<font face="微软雅黑"><font size="14">It's, um... Well, you'll see.</font></font>
+
+582
+00:47:27,440 --> 00:47:28,620
+圣诞快乐
+<font face="微软雅黑"><font size="14">Merry Christmas.</font></font>
+
+583
+00:47:30,070 --> 00:47:32,220
+-准备好了吗  我们走  -好
+<font face="微软雅黑"><font size="14">- You ready? Let's go. - Yeah.</font></font>
+
+584
+00:47:37,160 --> 00:47:38,730
+好  系上安全带
+<font face="微软雅黑"><font size="14">All right. Buckle up.</font></font>
+
+585
+00:47:43,670 --> 00:47:44,740
+我能打开吗
+<font face="微软雅黑"><font size="14">Can I open it?</font></font>
+
+586
+00:47:45,840 --> 00:47:47,150
+当然了
+<font face="微软雅黑"><font size="14">Yeah, sure.</font></font>
+
+587
+00:47:51,450 --> 00:47:52,470
+真不错
+<font face="微软雅黑"><font size="14">Pretty cool.</font></font>
+
+588
+00:47:54,740 --> 00:47:55,690
+是啊
+<font face="微软雅黑"><font size="14">Yeah.</font></font>
+
+589
+00:47:56,730 --> 00:47:58,020
+是啊  真不错
+<font face="微软雅黑"><font size="14">Yeah, pretty cool.</font></font>
+
+590
+00:48:14,100 --> 00:48:15,260
+你给他了吗
+<font face="微软雅黑"><font size="14">Did you give it to him?</font></font>
+
+591
+00:48:16,210 --> 00:48:17,130
+恩
+<font face="微软雅黑"><font size="14">Yeah.</font></font>
+
+592
+00:48:24,620 --> 00:48:28,180
+{\an8}<font size="18"><b>死而复生的男孩</b></font>
+
+593
+00:48:47,570 --> 00:48:49,130
+你现在就走吗  局长
+<font face="微软雅黑"><font size="14">You leaving already, Chief?</font></font>
+
+594
+00:48:49,220 --> 00:48:50,120
+得了吧  你以为我真的
+<font face="微软雅黑"><font size="14">Oh, come on, you think I actually</font></font>
+
+595
+00:48:50,120 --> 00:48:52,170
+想来参加聚会吗  我只是饿了
+<font face="微软雅黑"><font size="14">wanted to come to this thing? I was just hungry.</font></font>
+
+596
+00:48:52,170 --> 00:48:53,780
+好样的  就是这种精神
+<font face="微软雅黑"><font size="14">Oh, yeah, that's the spirit.</font></font>
+
+597
+00:48:53,780 --> 00:48:54,530
+你的老婆没时间
+<font face="微软雅黑"><font size="14">Well, your wife doesn't have</font></font>
+
+598
+00:48:54,540 --> 00:48:56,870
+给我做饭啊  你懂我的意思吗
+<font face="微软雅黑"><font size="14">time to cook for me, you know what I'm saying?</font></font>
+
+599
+00:48:59,610 --> 00:49:01,390
+圣诞快乐  霍普
+<font face="微软雅黑"><font size="14">Merry Christmas, Hop.</font></font>
+
+600
+00:50:11,250 --> 00:50:12,440
+你收到了什么
+<font face="微软雅黑"><font size="14">What you got there?</font></font>
+
+601
+00:50:14,090 --> 00:50:15,070
+那是你的吗
+<font face="微软雅黑"><font size="14">That one of yours?</font></font>
+
+602
+00:50:15,070 --> 00:50:16,730
+-是啊  -看上去很大
+<font face="微软雅黑"><font size="14">- Yeah. - Looks pretty big.</font></font>
+
+603
+00:50:20,070 --> 00:50:21,530
+小心点  别摔坏了
+<font face="微软雅黑"><font size="14">Be careful. You'll break it.</font></font>
+
+604
+00:50:27,300 --> 00:50:29,160
+你...你在干什么
+<font face="微软雅黑"><font size="14">What are you... What are you doing?</font></font>
+
+605
+00:50:29,160 --> 00:50:30,570
+记录下来
+<font face="微软雅黑"><font size="14">Documenting.</font></font>
+
+606
+00:50:30,920 --> 00:50:32,000
+为什么
+<font face="微软雅黑"><font size="14">Why?</font></font>
+
+607
+00:50:32,160 --> 00:50:33,200
+因为...
+<font face="微软雅黑"><font size="14">Because...</font></font>
+
+608
+00:50:33,370 --> 00:50:36,470
+-这看上去很不错  -这煮得太老了
+<font face="微软雅黑"><font size="14">- It looks great. - Oh, this is just so overcooked.</font></font>
+
+609
+00:50:36,470 --> 00:50:39,450
+-你看  这些土豆好稀  -妈妈
+<font face="微软雅黑"><font size="14">- And look, the potatoes are runny. - Mom.</font></font>
+
+610
+00:50:39,450 --> 00:50:42,510
+-太稀了  -妈妈  味道会不错的
+<font face="微软雅黑"><font size="14">- They're so runny. - Mom, it's gonna be great.</font></font>
+
+611
+00:50:42,510 --> 00:50:45,030
+-绝对是一台雅达利  -什么
+<font face="微软雅黑"><font size="14">- It's definitely an Atari. - An a-what-I?</font></font>
+
+612
+00:50:45,040 --> 00:50:46,760
+绿色的礼物  是一台雅达利
+<font face="微软雅黑"><font size="14">The green present. It's an Atari.</font></font>
+
+613
+00:50:46,760 --> 00:50:49,910
+我今天掂过达斯汀的  一样重
+<font face="微软雅黑"><font size="14">I felt Dustin's today, it's the same exact weight.</font></font>
+
+614
+00:50:49,910 --> 00:50:52,180
+-真的吗  -是的
+<font face="微软雅黑"><font size="14">- Really? Well... - Yeah.</font></font>
+
+615
+00:50:52,180 --> 00:50:54,290
+那到时候就知道了
+<font face="微软雅黑"><font size="14">We'll have to see, won't we?</font></font>
+
+616
+00:50:56,550 --> 00:50:57,340
+不许再偷看了
+<font face="微软雅黑"><font size="14">Hey, no more snooping.</font></font>
+
+617
+00:50:57,340 --> 00:51:00,060
+不  我忘记洗手了  我马上回来
+<font face="微软雅黑"><font size="14">No, I forgot to wash my hands. I'll be right back.</font></font>
+
+618
+00:51:00,060 --> 00:51:01,160
+好的
+<font face="微软雅黑"><font size="14">Okay.</font></font>
+
+619
+00:51:02,270 --> 00:51:03,900
+他要去洗手
+<font face="微软雅黑"><font size="14">He's washing his hands?</font></font>
+
+620
+00:51:44,640 --> 00:51:46,390
+谢谢
+<font face="微软雅黑"><font size="14">Thanks.</font></font>
+
+621
+00:51:49,690 --> 00:51:50,680
+你没事吧
+<font face="微软雅黑"><font size="14">Are you okay?</font></font>
+
+622
+00:51:51,850 --> 00:51:53,170
+我没事
+<font face="微软雅黑"><font size="14">Yeah, I'm okay.</font></font>
+
+623
+00:51:54,460 --> 00:51:55,650
+真不错  妈妈
+<font face="微软雅黑"><font size="14">Very good, Mom.</font></font>
+
+624
+00:51:57,020 --> 00:51:59,680
+妈妈  威尔有没有和你说过游戏的事
+<font face="微软雅黑"><font size="14">Hey, Mom. Did Will tell you about, uh, the game?</font></font>
+
+625
+00:51:59,680 --> 00:52:00,720
+-是啊  -没有  什么游戏
+<font face="微软雅黑"><font size="14">- Oh, yeah. - No. What game?</font></font>
+
+626
+00:52:00,720 --> 00:52:03,280
+我冲他扔了一个火球...就死了
+<font face="微软雅黑"><font size="14">I threw a fireball at him and... dead.</font></font>
+
+627
+00:52:03,280 --> 00:52:05,730
+等等  什么  你是说...
+<font face="微软雅黑"><font size="14">Wait, what is... You mean, this is...</font></font>
+
+628
+00:52:05,730 --> 00:52:06,460
+不  你说的是龙与地下城吧
+<font face="微软雅黑"><font size="14">No, it's just Dungeons & Dragons.</font></font>
+
+629
+00:52:06,460 --> 00:52:09,280
+-对  龙与地下城  -很好玩
+<font face="微软雅黑"><font size="14">- Dungeons & Dragons. Right. - It's fun.</font></font>
+

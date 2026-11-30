@@ -37,3 +37,11 @@ Each directory has `companion-acceptance.json` and `full-decode.json`. Browser s
 ## Other probes
 
 The original ITA-ENG Stranger Things source still had no transfer in a 93-second recheck. YYeTs Young Sheldon and 52movieba Shameless alternatives also had no transfer in that window. Breaking Bad CRFW 2160p transferred a bounded 16 MiB but its 6.27 GB first episode was not chosen or accepted. One ION265 metadata response was truncated and rejected. Gated/login-only sites were not bypassed. Short probe failure is not a claim that a source is globally dead. See companion provenance in `app/cinema-sources/COMPANIONS.md`.
+
+## Subsequent local library restore
+
+The completed pilots initially remained isolated QA downloads and were not visible in the user's cinema library. At the user's request, all five actual prepared pilots (including Wednesday) were copied into owned `data/cinema-bt` storage, with original research files and packages preserved. Existing user tasks were retained and the previous index was backed up. No network re-download or learner-record mutation was used.
+
+`scripts/import-cinema-downloads.js` is an offline administrative tool: stop the desktop service before running it. It checks exact torrent identity, selected raw size, prepared video/audio metadata and bilingual captions before registering a ready episode. It copies into separate owned storage; deleting the imported library entry cannot delete the original source. No HTTP route exposes arbitrary filesystem import paths. Repeat import is idempotent.
+
+Library cards match the exact torrent hash and approved episode, then display a direct watch button for a ready local copy. Non-ready, different-source and unapproved-episode tasks do not qualify. All five play endpoints, byte ranges and captions passed checks. A normal card click for Breaking Bad played the local file and displayed English and Chinese dialogue. Validation: 14 native cinema tests, 3 frontend source/readiness tests, TypeScript check and production build passed.

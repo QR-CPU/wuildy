@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152720">
+  <title>墨词 WordMaster</title>
+  <link rel="icon" href="/account/mark.png">
+  <link rel="stylesheet" href="/account/style.css">
+  <script defer src="/account/form.js"></script>
+</head>
+<body data-email-registration="false">
+  <main class="landing">
+    <div class="gallery" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="entry">
+      <h1 class="brand">
+        <img src="/account/mark.png" alt="" width="1318" height="663">
+        <span class="brand-name"><span>墨词</span><small lang="en">WordMaster</small></span>
+      </h1>
+      <div class="actions">
+        <button class="button primary" type="button" data-account-mode="login">登录</button>
+        <button class="button secondary" type="button" data-account-mode="register">注册</button>
+      </div>
+    </div>
+    <button id="motion" type="button" class="motion" aria-label="暂停背景滚动" aria-pressed="false" hidden>
+      <span aria-hidden="true"></span>
+    </button>
+  </main>
+
+  <dialog class="panel" aria-labelledby="formTitle">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <h2 id="formTitle">登录墨词</h2>
+    <form id="accountForm">
+      <label id="identityLabel" for="username">邮箱或用户名</label>
+      <input id="username" name="username" autocomplete="username" maxlength="254" required autocapitalize="none" spellcheck="false">
+      <div id="verificationFields" class="verification-fields" hidden>
+        <label for="code">邮箱验证码</label>
+        <div class="verification-input">
+          <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" disabled>
+          <button id="sendCode" type="button">发送验证码</button>
+        </div>
+      </div>
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+      <p id="guidance" hidden></p>
+      <p id="message" role="status" aria-live="polite"></p>
+      <button id="submit" class="button primary" type="submit">登录</button>
+    </form>
+    <button class="switch" type="button" id="switch">还没有账号？注册</button>
+  </dialog>
+</body>
+</html>

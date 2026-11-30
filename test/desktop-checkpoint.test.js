@@ -158,7 +158,7 @@ test('UI connects saved progress, phase stepper and the daily route without touc
   const html = fs.readFileSync(path.join(__dirname, '../static/index.html'), 'utf8');
   const app = fs.readFileSync(path.join(__dirname, '../static/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '../static/desktop-redesign.css'), 'utf8');
-  assert.match(html, /src="\/shared\/desktop-checkpoint\.js"/);
+  assert.match(html, /src="\/shared\/desktop-checkpoint\.js(?:\?[^"]*)?"/);
   for (const id of ['desktopStudyJourney', 'desktopStudySteps', 'desktopStudyOverallFill',
     'desktopDoneJourney', 'hubResumeNote', 'studyDoneTitle']) {
     assert.ok(html.includes('id="' + id + '"'), 'missing ' + id);

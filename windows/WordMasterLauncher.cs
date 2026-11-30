@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("墨词 WordMaster")]
 [assembly: System.Reflection.AssemblyDescription("墨词本地启动器")]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.6.1.0")]
 static class WordMasterLauncher {
     static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
     static string Root, Key;
@@ -51,6 +51,15 @@ static class WordMasterLauncher {
             }
             Root = AppDomain.CurrentDomain.BaseDirectory;
             Directory.SetCurrentDirectory(Root);
+            if (Array.IndexOf(args, "--stop") >= 0) {
+                var stop = new ProcessStartInfo(Path.Combine(Root, "runtime", "node.exe"), "app/desktop-control.js --stop") {
+                    WorkingDirectory = Root, UseShellExecute = false, CreateNoWindow = true
+                };
+                using (var child = Process.Start(stop)) {
+                    if (!child.WaitForExit(20000)) throw new Exception("墨词仍在保存，请稍后再试。");
+                    return child.ExitCode;
+                }
+            }
             foreach (var file in new [] { "runtime/node.exe", "app/main.js", "static/index.html", "node_modules/express/package.json" })
                 if (!File.Exists(Path.Combine(Root, file))) throw new Exception("应用文件不完整，请重新解压完整发行包。缺少：" + file);
             string database = Environment.GetEnvironmentVariable("WORDMASTER_DB_PATH");

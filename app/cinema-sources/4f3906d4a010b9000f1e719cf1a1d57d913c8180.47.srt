@@ -1,0 +1,2083 @@
+1
+00:00:02,470 --> 00:00:05,410
+<font face="方正黑体_GBK" size="20">你看他  我心都要碎了
+<font face="微软雅黑"><font size="14">Look at him. Breaks my heart.</font></font></font>
+
+2
+00:00:05,410 --> 00:00:08,660
+<font face="方正黑体_GBK" size="20">可怜的小家伙  形单影只
+<font face="微软雅黑"><font size="14">Poor little guy, all alone.</font></font></font>
+
+3
+00:00:08,660 --> 00:00:10,850
+<font face="方正黑体_GBK" size="20">他哥哥为什么不能跟他坐在一起
+<font face="微软雅黑"><font size="14">I don't see why his brother can't sit with him.</font></font></font>
+
+4
+00:00:10,850 --> 00:00:11,790
+<font face="方正黑体_GBK" size="20">拜托  玛丽
+<font face="微软雅黑"><font size="14">Come on, Mary.</font></font></font>
+
+5
+00:00:11,790 --> 00:00:12,570
+<font face="方正黑体_GBK" size="20">你上高中时
+<font face="微软雅黑"><font size="14">When you were in high school,</font></font></font>
+
+6
+00:00:12,570 --> 00:00:13,750
+<font face="方正黑体_GBK" size="20">难道你会跟一个9岁小孩吃午饭吗
+<font face="微软雅黑"><font size="14">would you have lunch with a nine-year-old?</font></font></font>
+
+7
+00:00:13,750 --> 00:00:15,020
+<font face="方正黑体_GBK" size="20">我当然会啊
+<font face="微软雅黑"><font size="14">Yes, I would've.</font></font></font>
+
+8
+00:00:15,020 --> 00:00:17,040
+<font face="方正黑体_GBK" size="20">那你肯定是哪里有毛病
+<font face="微软雅黑"><font size="14">Well, there's something wrong with you.</font></font></font>
+
+9
+00:00:17,060 --> 00:00:18,250
+<font face="方正黑体_GBK" size="20">我要去陪他
+<font face="微软雅黑"><font size="14">I'm gonna keep him company.</font></font></font>
+
+10
+00:00:18,250 --> 00:00:19,710
+<font face="方正黑体_GBK" size="20">别  别  玛丽  玛丽
+<font face="微软雅黑"><font size="14">Hey, hey, hey, Mary. Mary.</font></font></font>
+
+11
+00:00:19,710 --> 00:00:23,440
+<font face="方正黑体_GBK" size="20">你可得想清楚  现在大家只是无视他
+<font face="微软雅黑"><font size="14">Think this through. Right now the kids are just ignoring Sheldon.</font></font></font>
+
+12
+00:00:23,440 --> 00:00:25,930
+<font face="方正黑体_GBK" size="20">如果再发现他吃午饭还要妈妈陪会怎么样
+<font face="微软雅黑"><font size="14">What happens if he's sitting with his mommy?</font></font></font>
+
+13
+00:00:25,930 --> 00:00:28,520
+<font face="方正黑体_GBK" size="20">他们说不定会以为我是高三学姐啊
+<font face="微软雅黑"><font size="14">They could mistake me for a senior.</font></font></font>
+
+14
+00:00:29,630 --> 00:00:31,750
+<font face="方正黑体_GBK" size="20">我看起来是比你年轻啊
+<font face="微软雅黑"><font size="14">Well, I look younger than you.</font></font></font>
+
+15
+00:00:31,750 --> 00:00:33,240
+<font face="方正黑体_GBK" size="20">先静观其变  好吗
+<font face="微软雅黑"><font size="14">Just give this time, all right?</font></font></font>
+
+16
+00:00:33,240 --> 00:00:35,480
+<font face="方正黑体_GBK" size="20">船到桥头自然直
+<font face="微软雅黑"><font size="14">It'll work itself out.</font></font></font>
+
+17
+00:00:36,390 --> 00:00:38,010
+<font face="方正黑体_GBK" size="20">我母亲从未理解
+<font face="微软雅黑"><font size="14">My mother never understood</font></font></font>
+
+18
+00:00:38,010 --> 00:00:41,080
+<font face="方正黑体_GBK" size="20">我其实很享受独自一人
+<font face="微软雅黑"><font size="14">that I actually enjoyed being alone.</font></font></font>
+
+19
+00:00:41,080 --> 00:00:44,510
+<font face="方正黑体_GBK" size="20">独处让我能思考更重大的事情
+<font face="微软雅黑"><font size="14">Solitude allowed me to think about important things,</font></font></font>
+
+20
+00:00:44,510 --> 00:00:46,780
+<font face="方正黑体_GBK" size="20">比如当你接近事件视界时
+<font face="微软雅黑"><font size="14">like the effect of gravitational forces</font></font></font>
+
+21
+00:00:46,780 --> 00:00:50,070
+<font face="方正黑体_GBK" size="20">地心引力会造成的影响
+<font face="微软雅黑"><font size="14">as you approach an event horizon,</font></font></font>
+
+22
+00:00:50,240 --> 00:00:52,640
+<font face="方正黑体_GBK" size="20">而不是那些无关紧要的事
+<font face="微软雅黑"><font size="14">as opposed to less important things,</font></font></font>
+
+23
+00:00:52,640 --> 00:00:55,870
+<font face="方正黑体_GBK" size="20">比如我哥嘴里一次能塞多少葡萄
+<font face="微软雅黑"><font size="14">like how many grapes my brother can fit in his mouth.</font></font></font>
+
+24
+00:00:55,870 --> 00:00:57,010
+<font face="方正黑体_GBK" size="20">14颗
+<font face="微软雅黑"><font size="14">14!</font></font></font>
+
+25
+00:00:57,010 --> 00:00:58,620
+<font face="方正黑体_GBK" size="20">太厉害啦
+<font face="微软雅黑"><font size="14">Yeah!</font></font></font>
+
+26
+00:00:59,320 --> 00:01:01,100
+<font face="方正黑体_GBK" size="20">哲学家让-保罗·萨特说过
+<font face="微软雅黑"><font size="14">Jean-Paul Sartre said,</font></font></font>
+
+27
+00:01:01,100 --> 00:01:03,820
+<font face="方正黑体_GBK" size="20">"他人即地狱"
+<font face="微软雅黑"><font size="14">"Hell is other people."</font></font></font>
+
+28
+00:01:04,330 --> 00:01:07,890
+<font face="方正黑体_GBK" size="20">这话很有趣  因为这是真的
+<font face="微软雅黑"><font size="14">That's humorous because it's true.</font></font></font>
+
+29
+00:01:08,300 --> 00:01:11,280
+<font face="方正黑体_GBK" size="20">♪ 世上没人比我强壮 ♪
+<font face="微软雅黑"><font size="14">♪ Nobody else is stronger than I am ♪</font></font></font>
+
+30
+00:01:11,280 --> 00:01:14,010
+<font face="方正黑体_GBK" size="20">♪ 昨天我移了一座山 ♪
+<font face="微软雅黑"><font size="14">♪ Yesterday I moved a mountain ♪</font></font></font>
+
+31
+00:01:14,010 --> 00:01:16,710
+<font face="方正黑体_GBK" size="20">♪ 我相信我能当你的英雄 ♪
+<font face="微软雅黑"><font size="14">♪ I bet I could be your hero ♪</font></font></font>
+
+32
+00:01:16,720 --> 00:01:19,480
+<font face="方正黑体_GBK" size="20">♪ 我是个了不起的小家伙 ♪
+<font face="微软雅黑"><font size="14">♪ I am a mighty little man ♪</font></font></font>
+
+33
+00:01:19,490 --> 00:01:23,500
+<font face="方正黑体_GBK" size="20">♪ 我是个了不起的小家伙 ♪
+<font face="微软雅黑"><font size="14">♪ I am a mighty little man ♪</font></font></font>
+
+34
+00:01:20,590 --> 00:01:22,840
+<font face="方正黑体_GBK" size="20"><font face="方正宋三_GBK"><font color="#ffffff"><font size="45"><b>少
+年</b></font></font></font></font>
+
+35
+00:01:20,590 --> 00:01:22,840
+<font face="方正黑体_GBK" size="20"><font face="方正宋三_GBK"><font color="#ffffff"><font size="60"><b>谢尔顿</b></font></font></font></font>
+
+36
+00:01:32,980 --> 00:01:34,460
+<font face="方正黑体_GBK" size="20">怎么了吗
+<font face="微软雅黑"><font size="14">Something wrong?</font></font></font>
+
+37
+00:01:34,610 --> 00:01:37,670
+<font face="方正黑体_GBK" size="20">为什么谢尔顿数学那么好  我数学却那么差
+<font face="微软雅黑"><font size="14">How come math is easy for Sheldon and hard for me?</font></font></font>
+
+38
+00:01:37,670 --> 00:01:38,760
+<font face="方正黑体_GBK" size="20">我也不知道啊  亲爱的
+<font face="微软雅黑"><font size="14">I don't know, honey,</font></font></font>
+
+39
+00:01:38,760 --> 00:01:40,770
+<font face="方正黑体_GBK" size="20">但你也有你的天赋啊
+<font face="微软雅黑"><font size="14">but you have your own gifts.</font></font></font>
+
+40
+00:01:40,770 --> 00:01:42,000
+<font face="方正黑体_GBK" size="20">比如什么
+<font face="微软雅黑"><font size="14">Like what?</font></font></font>
+
+41
+00:01:42,000 --> 00:01:44,010
+<font face="方正黑体_GBK" size="20">比如说...
+<font face="微软雅黑"><font size="14">Well, like...</font></font></font>
+
+42
+00:01:47,350 --> 00:01:50,110
+<font face="方正黑体_GBK" size="20">你有一头秀丽长发
+<font face="微软雅黑"><font size="14">...you have very pretty hair.</font></font></font>
+
+43
+00:01:50,110 --> 00:01:51,660
+<font face="方正黑体_GBK" size="20">的确
+<font face="微软雅黑"><font size="14">True.</font></font></font>
+
+44
+00:01:53,620 --> 00:01:54,820
+<font face="方正黑体_GBK" size="20">小乔治
+<font face="微软雅黑"><font size="14">Georgie.</font></font></font>
+
+45
+00:01:54,830 --> 00:01:56,790
+<font face="方正黑体_GBK" size="20">能麻烦你帮我一个小忙吗
+<font face="微软雅黑"><font size="14">Would you do me a little tiny favor?</font></font></font>
+
+46
+00:01:56,790 --> 00:01:57,800
+<font face="方正黑体_GBK" size="20">什么事
+<font face="微软雅黑"><font size="14">Like what?</font></font></font>
+
+47
+00:01:57,800 --> 00:02:00,750
+<font face="方正黑体_GBK" size="20">明天午餐时间  你能不能跟你弟弟坐一起吃
+<font face="微软雅黑"><font size="14">Tomorrow at lunch, would you mind sitting with your brother?</font></font></font>
+
+48
+00:02:00,750 --> 00:02:02,020
+<font face="方正黑体_GBK" size="20">千万别  小乔治
+<font face="微软雅黑"><font size="14">Don't do it, Georgie.</font></font></font>
+
+49
+00:02:02,020 --> 00:02:03,640
+<font face="方正黑体_GBK" size="20">你别多管闲事
+<font face="微软雅黑"><font size="14">You stay out of this.</font></font></font>
+
+50
+00:02:03,640 --> 00:02:05,050
+<font face="方正黑体_GBK" size="20">二年级的时候我跟他一起吃过饭
+<font face="微软雅黑"><font size="14">I ate with him in second grade.</font></font></font>
+
+51
+00:02:05,050 --> 00:02:07,640
+<font face="方正黑体_GBK" size="20">害我在学校人气严重受创
+<font face="微软雅黑"><font size="14">It really hurt my social life.</font></font></font>
+
+52
+00:02:07,640 --> 00:02:10,310
+<font face="方正黑体_GBK" size="20">抱歉了  老妈  没办法
+<font face="微软雅黑"><font size="14">Sorry, Mom. Can't do it.</font></font></font>
+
+53
+00:02:11,940 --> 00:02:13,500
+<font face="方正黑体_GBK" size="20">你为什么这么皮
+<font face="微软雅黑"><font size="14">Why are you such a brat?</font></font></font>
+
+54
+00:02:13,500 --> 00:02:16,270
+<font face="方正黑体_GBK" size="20">可能我渴求关爱呢
+<font face="微软雅黑"><font size="14">Maybe I'm crying for attention.</font></font></font>
+
+55
+00:02:16,780 --> 00:02:18,550
+<font face="方正黑体_GBK" size="20">小姑娘  这事你别闹
+<font face="微软雅黑"><font size="14">This isn't a joke, young lady.</font></font></font>
+
+56
+00:02:18,550 --> 00:02:21,150
+<font face="方正黑体_GBK" size="20">没错  你弟弟是很聪明
+<font face="微软雅黑"><font size="14">Yes, your brother may be smart,</font></font></font>
+
+57
+00:02:21,150 --> 00:02:23,030
+<font face="方正黑体_GBK" size="20">但他在这世上还没有一个朋友
+<font face="微软雅黑"><font size="14">but he doesn't have a friend in the world.</font></font></font>
+
+58
+00:02:23,030 --> 00:02:27,400
+<font face="方正黑体_GBK" size="20">对不起  但我真的很担心他
+<font face="微软雅黑"><font size="14">And I am sorry, but I am very worried about him.</font></font></font>
+
+59
+00:02:31,100 --> 00:02:34,210
+<font face="方正黑体_GBK" size="20">不错啊  你害妈妈快急疯了
+<font face="微软雅黑"><font size="14">Nice going. You're making Mom a nervous wreck.</font></font></font>
+
+60
+00:02:34,210 --> 00:02:35,290
+<font face="方正黑体_GBK" size="20">我干嘛了
+<font face="微软雅黑"><font size="14">What did I do?</font></font></font>
+
+61
+00:02:35,290 --> 00:02:38,320
+<font face="方正黑体_GBK" size="20">你没有朋友  她着急坏了
+<font face="微软雅黑"><font size="14">You don't have any friends, and she is beside herself.</font></font></font>
+
+62
+00:02:38,320 --> 00:02:39,830
+<font face="方正黑体_GBK" size="20">但我不介意没朋友啊
+<font face="微软雅黑"><font size="14">But I'm fine without friends.</font></font></font>
+
+63
+00:02:39,830 --> 00:02:41,390
+<font face="方正黑体_GBK" size="20">我不知道该跟你怎么说了  谢尔顿
+<font face="微软雅黑"><font size="14">I don't know what to tell you, Sheldon.</font></font></font>
+
+64
+00:02:41,390 --> 00:02:43,440
+<font face="方正黑体_GBK" size="20">但她觉得是你的问题
+<font face="微软雅黑"><font size="14">She said it's your fault.</font></font></font>
+
+65
+00:02:43,440 --> 00:02:45,690
+<font face="方正黑体_GBK" size="20">我要去看电视剧了
+<font face="微软雅黑"><font size="14">I'm going to watch ALF.</font></font></font>
+
+66
+00:02:46,230 --> 00:02:47,760
+<font face="方正黑体_GBK" size="20">科学事实
+<font face="微软雅黑"><font size="14">Science fact:</font></font></font>
+
+67
+00:02:47,760 --> 00:02:50,500
+<font face="方正黑体_GBK" size="20">姐妹最差劲了
+<font face="微软雅黑"><font size="14">sisters are the worst.</font></font></font>
+
+68
+00:02:55,930 --> 00:02:58,840
+<font face="方正黑体_GBK" size="20">当你只有90公分高却在高中就读时
+<font face="微软雅黑"><font size="14">When you're three foot ten and in high school,</font></font></font>
+
+69
+00:02:58,840 --> 00:03:01,400
+<font face="方正黑体_GBK" size="20">从A点到B点
+<font face="微软雅黑"><font size="14">getting from point "A" to point "B"</font></font></font>
+
+70
+00:03:01,400 --> 00:03:04,970
+<font face="方正黑体_GBK" size="20">可以是一种要人命的体验
+<font face="微软雅黑"><font size="14">can be a harrowing experience.</font></font></font>
+
+71
+00:03:11,030 --> 00:03:14,400
+<font face="方正黑体_GBK" size="20">但如果"B"点是...
+<font face="微软雅黑"><font size="14">But it's worth it when point "B" is...</font></font></font>
+
+72
+00:03:16,510 --> 00:03:18,170
+<font face="方正黑体_GBK" size="20">图书馆  那就值了
+<font face="微软雅黑"><font size="14">...the library.</font></font></font>
+
+73
+00:03:18,170 --> 00:03:21,330
+<font face="方正黑体_GBK" size="20">信息高速公路的起源地
+<font face="微软雅黑"><font size="14">Home to the original information superhighway,</font></font></font>
+
+74
+00:03:21,330 --> 00:03:23,220
+<font face="方正黑体_GBK" size="20">杜威十进制图书分类法
+<font face="微软雅黑"><font size="14">the Dewey Decimal System.</font></font></font>
+
+75
+00:03:21,330 --> 00:03:26,760
+<font face="方正黑体_GBK" size="20">{\an8}<font face="微软雅黑"><font size="18"><b>由美国图书馆专家麦尔威·杜威发明
+对世界图书馆分类学有相当大的影响</b></font></font></font>
+
+76
+00:03:23,220 --> 00:03:24,720
+<font face="方正黑体_GBK" size="20">你好啊  谢尔顿
+<font face="微软雅黑"><font size="14">Hey there, Sheldon.</font></font></font>
+
+77
+00:03:24,720 --> 00:03:26,760
+<font face="方正黑体_GBK" size="20">今天你想看什么书
+<font face="微软雅黑"><font size="14">What can I get for you today?</font></font></font>
+
+78
+00:03:26,880 --> 00:03:28,100
+<font face="方正黑体_GBK" size="20">化学
+<font face="微软雅黑"><font size="14">Chemistry?</font></font></font>
+
+79
+00:03:28,100 --> 00:03:30,370
+<font face="方正黑体_GBK" size="20">量子力学  天文学
+<font face="微软雅黑"><font size="14">Quantum mechanics? Astronomy?</font></font></font>
+
+80
+00:03:30,370 --> 00:03:31,960
+<font face="方正黑体_GBK" size="20">不  今天不看有趣的书
+<font face="微软雅黑"><font size="14">No, nothing fun today.</font></font></font>
+
+81
+00:03:31,960 --> 00:03:34,010
+<font face="方正黑体_GBK" size="20">我想学习怎么交朋友
+<font face="微软雅黑"><font size="14">I need to learn how to make a friend.</font></font></font>
+
+82
+00:03:34,010 --> 00:03:37,220
+<font face="方正黑体_GBK" size="20">亲爱的  适应高中生活碰到困难了吗
+<font face="微软雅黑"><font size="14">Aw, honey, you having a hard time adjusting to high school?</font></font></font>
+
+83
+00:03:37,220 --> 00:03:40,040
+<font face="方正黑体_GBK" size="20">我是对适应地球生活碰到了困难
+<font face="微软雅黑"><font size="14">I'm having a hard time adjusting to Earth.</font></font></font>
+
+84
+00:03:40,040 --> 00:03:42,490
+<font face="方正黑体_GBK" size="20">是啊  我们同病相怜
+<font face="微软雅黑"><font size="14">Yeah. You and me both.</font></font></font>
+
+85
+00:03:45,610 --> 00:03:46,790
+<font face="方正黑体_GBK" size="20">试试这本
+<font face="微软雅黑"><font size="14">Try this.</font></font></font>
+
+86
+00:03:46,790 --> 00:03:49,820
+<font face="方正黑体_GBK" size="20">这书有些上年头了  但还是挺受欢迎的
+<font face="微软雅黑"><font size="14">It's been around a while, but it's still quite popular.</font></font></font>
+
+87
+00:03:50,010 --> 00:03:51,640
+<font face="方正黑体_GBK" size="20">不像我
+<font face="微软雅黑"><font size="14">Unlike me,</font></font></font>
+
+88
+00:03:51,750 --> 00:03:54,390
+<font face="方正黑体_GBK" size="20">只是单纯地上年头
+<font face="微软雅黑"><font size="14">who's just been around a while.</font></font></font>
+
+89
+00:03:57,280 --> 00:04:00,360
+<font face="方正黑体_GBK" size="20">《如何赢取友谊与影响他人》
+<font face="微软雅黑"><font size="14">"How to Win Friends and Influence People."</font></font></font>
+
+90
+00:03:57,280 --> 00:04:01,960
+<font face="方正黑体_GBK" size="20">{\an8}<font face="微软雅黑"><font size="18"><b>由戴尔·卡耐基在1936年所写  世上最畅销励志书之一</b></font></font></font>
+
+91
+00:04:00,360 --> 00:04:02,260
+<font face="方正黑体_GBK" size="20">这本或许有用
+<font face="微软雅黑"><font size="14">This might do it.</font></font></font>
+
+92
+00:04:02,260 --> 00:04:04,240
+<font face="方正黑体_GBK" size="20">原则一
+<font face="微软雅黑"><font size="14">Principle one.</font></font></font>
+
+93
+00:04:04,830 --> 00:04:07,620
+<font face="方正黑体_GBK" size="20">"不要批评  谴责  或抱怨"
+<font face="微软雅黑"><font size="14">"Don't criticize, condemn or complain."</font></font></font>
+
+94
+00:04:07,840 --> 00:04:11,460
+<font face="方正黑体_GBK" size="20">这是我的三大扎心之箭
+<font face="微软雅黑"><font size="14">The three sharpest arrows in my quiver.</font></font></font>
+
+95
+00:04:11,750 --> 00:04:15,170
+<font face="方正黑体_GBK" size="20">我也从此展开了我幼年时期最大的挑战
+<font face="微软雅黑"><font size="14">Thus began the greatest challenge of my young life.</font></font></font>
+
+96
+00:04:15,170 --> 00:04:17,160
+<font face="方正黑体_GBK" size="20">你好啊  乔治
+<font face="微软雅黑"><font size="14">Hello, George.</font></font></font>
+
+97
+00:04:17,390 --> 00:04:18,140
+<font face="方正黑体_GBK" size="20">怎么了
+<font face="微软雅黑"><font size="14">What?</font></font></font>
+
+98
+00:04:18,140 --> 00:04:21,650
+<font face="方正黑体_GBK" size="20">我很欣赏你的一头浓密头发
+<font face="微软雅黑"><font size="14">I do admire your thick head of hair...</font></font></font>
+
+99
+00:04:21,730 --> 00:04:22,690
+<font face="方正黑体_GBK" size="20">乔治
+<font face="微软雅黑"><font size="14">George.</font></font></font>
+
+100
+00:04:22,690 --> 00:04:24,220
+<font face="方正黑体_GBK" size="20">谢谢
+<font face="微软雅黑"><font size="14">Thanks.</font></font></font>
+
+101
+00:04:25,980 --> 00:04:26,920
+<font face="方正黑体_GBK" size="20">这是在干嘛
+<font face="微软雅黑"><font size="14">What's going on?</font></font></font>
+
+102
+00:04:26,930 --> 00:04:29,960
+<font face="方正黑体_GBK" size="20">我在练习运用这本书里教的原则
+<font face="微软雅黑"><font size="14">Well, I'm practicing the principles in this book.</font></font></font>
+
+103
+00:04:29,960 --> 00:04:32,100
+<font face="方正黑体_GBK" size="20">-为什么  -我知道妈妈很担心
+<font face="微软雅黑"><font size="14">- Why? - Well, I know Mom is concerned</font></font></font>
+
+104
+00:04:32,100 --> 00:04:33,860
+<font face="方正黑体_GBK" size="20">我身边没有朋友
+<font face="微软雅黑"><font size="14">that I don't have any friends,</font></font></font>
+
+105
+00:04:33,860 --> 00:04:37,040
+<font face="方正黑体_GBK" size="20">所以我下决心要解决这个问题
+<font face="微软雅黑"><font size="14">so I'm determined to remedy the situation.</font></font></font>
+
+106
+00:04:38,410 --> 00:04:39,720
+<font face="方正黑体_GBK" size="20">乔治
+<font face="微软雅黑"><font size="14">George.</font></font></font>
+
+107
+00:04:39,720 --> 00:04:41,680
+<font face="方正黑体_GBK" size="20">那挺好
+<font face="微软雅黑"><font size="14">Well, good for you.</font></font></font>
+
+108
+00:04:41,860 --> 00:04:44,900
+<font face="方正黑体_GBK" size="20">我这么喊你名字  你有感到受称赞吗  乔治
+<font face="微软雅黑"><font size="14">Do you feel complimented when I say your name, George?</font></font></font>
+
+109
+00:04:44,900 --> 00:04:47,650
+<font face="方正黑体_GBK" size="20">书上说你会有这感受  乔治
+<font face="微软雅黑"><font size="14">The book says you should. George.</font></font></font>
+
+110
+00:04:47,650 --> 00:04:49,290
+<font face="方正黑体_GBK" size="20">大概吧
+<font face="微软雅黑"><font size="14">I suppose.</font></font></font>
+
+111
+00:04:49,300 --> 00:04:51,290
+<font face="方正黑体_GBK" size="20">不过你有点用力过猛
+<font face="微软雅黑"><font size="14">Kind of overdoing it a little.</font></font></font>
+
+112
+00:04:51,410 --> 00:04:54,490
+<font face="方正黑体_GBK" size="20">-谢尔顿  -谢谢你的批评
+<font face="微软雅黑"><font size="14">- Sheldon. - Well, thank you for your criticism.</font></font></font>
+
+113
+00:04:54,490 --> 00:04:58,700
+<font face="方正黑体_GBK" size="20">书里也说  我应该对你任何的进步做出赞赏
+<font face="微软雅黑"><font size="14">It also says I should praise any improvements that you've made.</font></font></font>
+
+114
+00:04:59,510 --> 00:05:00,940
+<font face="方正黑体_GBK" size="20">好吧
+<font face="微软雅黑"><font size="14">Okay.</font></font></font>
+
+115
+00:05:02,940 --> 00:05:05,710
+<font face="方正黑体_GBK" size="20">我想到了再告诉你
+<font face="微软雅黑"><font size="14">I'll get back to you.</font></font></font>
+
+116
+00:05:06,910 --> 00:05:08,450
+<font face="方正黑体_GBK" size="20">乔治
+<font face="微软雅黑"><font size="14">George.</font></font></font>
+
+117
+00:05:10,620 --> 00:05:13,360
+<font face="方正黑体_GBK" size="20">紧接在这大获成功的测试后
+<font face="微软雅黑"><font size="14">On the heels of that successful beta test,</font></font></font>
+
+118
+00:05:13,360 --> 00:05:18,460
+<font face="方正黑体_GBK" size="20">我决定对我同龄人练习卡耐基原则
+<font face="微软雅黑"><font size="14">I decided to practice the Carnegie principles on someone my own age.</font></font></font>
+
+119
+00:05:19,690 --> 00:05:22,630
+<font face="方正黑体_GBK" size="20">-你好啊  比利·斯巴克斯  -你好啊  谢尔顿
+<font face="微软雅黑"><font size="14">- Hello, Billy Sparks. - Hey, Sheldon.</font></font></font>
+
+120
+00:05:22,630 --> 00:05:24,880
+<font face="方正黑体_GBK" size="20">我真心想多了解你
+<font face="微软雅黑"><font size="14">I am genuinely interested in you</font></font></font>
+
+121
+00:05:24,880 --> 00:05:28,040
+<font face="方正黑体_GBK" size="20">也想鼓励你多聊聊你自己
+<font face="微软雅黑"><font size="14">and would like to encourage you to talk about yourself.</font></font></font>
+
+122
+00:05:28,040 --> 00:05:29,180
+<font face="方正黑体_GBK" size="20">比利·斯巴克斯
+<font face="微软雅黑"><font size="14">Billy Sparks.</font></font></font>
+
+123
+00:05:29,180 --> 00:05:30,640
+<font face="方正黑体_GBK" size="20">谢谢
+<font face="微软雅黑"><font size="14">Thank you.</font></font></font>
+
+124
+00:05:36,990 --> 00:05:38,890
+<font face="方正黑体_GBK" size="20">现在该你说了
+<font face="微软雅黑"><font size="14">You have the floor.</font></font></font>
+
+125
+00:05:39,050 --> 00:05:40,520
+<font face="方正黑体_GBK" size="20">谢谢
+<font face="微软雅黑"><font size="14">Thank you.</font></font></font>
+
+126
+00:05:43,130 --> 00:05:45,360
+<font face="方正黑体_GBK" size="20">现在回想起来 当初我真应该
+<font face="微软雅黑"><font size="14">Looking back, I would've had better luck</font></font></font>
+
+127
+00:05:45,360 --> 00:05:47,620
+<font face="方正黑体_GBK" size="20">去结交那些母鸡
+<font face="微软雅黑"><font size="14">making friends with the chickens.</font></font></font>
+
+128
+00:05:47,950 --> 00:05:49,390
+<font face="方正黑体_GBK" size="20">狼队加油
+<font face="微软雅黑"><font size="14">Go Wolves.</font></font></font>
+
+129
+00:05:49,390 --> 00:05:50,520
+<font face="方正黑体_GBK" size="20">什么
+<font face="微软雅黑"><font size="14">What?</font></font></font>
+
+130
+00:05:50,520 --> 00:05:52,150
+<font face="方正黑体_GBK" size="20">你是拉拉队员  当我说
+<font face="微软雅黑"><font size="14">You're a cheerleader, and by saying</font></font></font>
+
+131
+00:05:52,150 --> 00:05:54,470
+<font face="方正黑体_GBK" size="20">"狼队加油"  我就开始了一段
+<font face="微软雅黑"><font size="14">"Go Wolves," I'm initiating a conversation</font></font></font>
+
+132
+00:05:54,470 --> 00:05:56,290
+<font face="方正黑体_GBK" size="20">你会感兴趣的交谈
+<font face="微软雅黑"><font size="14">about something that interests you.</font></font></font>
+
+133
+00:05:56,290 --> 00:05:59,950
+<font face="方正黑体_GBK" size="20">你是"特殊教育"班的孩子吗
+<font face="微软雅黑"><font size="14">Oh, are you one of those special ed kids?</font></font></font>
+
+134
+00:05:59,960 --> 00:06:01,790
+<font face="方正黑体_GBK" size="20">我妈说我很特殊
+<font face="微软雅黑"><font size="14">My mom says I'm special.</font></font></font>
+
+135
+00:06:01,790 --> 00:06:03,770
+<font face="方正黑体_GBK" size="20">你想跟我做朋友吗
+<font face="微软雅黑"><font size="14">Would you like to be friends?</font></font></font>
+
+136
+00:06:03,770 --> 00:06:05,420
+<font face="方正黑体_GBK" size="20">没什么兴趣
+<font face="微软雅黑"><font size="14">I don't think so.</font></font></font>
+
+137
+00:06:05,420 --> 00:06:07,470
+<font face="方正黑体_GBK" size="20">你确定吗  那如果我告诉你
+<font face="微软雅黑"><font size="14">Are you sure? What if I told you</font></font></font>
+
+138
+00:06:07,480 --> 00:06:10,640
+<font face="方正黑体_GBK" size="20">我很欣赏你着色大胆的浓妆呢
+<font face="微软雅黑"><font size="14">I admired your boldly-applied makeup?</font></font></font>
+
+139
+00:06:16,830 --> 00:06:19,070
+<font face="方正黑体_GBK" size="20">从一号隔间向你们问好
+<font face="微软雅黑"><font size="14">Greetings from stall number one.</font></font></font>
+
+140
+00:06:19,070 --> 00:06:22,140
+<font face="方正黑体_GBK" size="20">虽然我十分讨厌你们气味特殊的"烟"
+<font face="微软雅黑"><font size="14">As much as I detest that odd-smelling cigarette,</font></font></font>
+
+141
+00:06:22,150 --> 00:06:25,510
+<font face="方正黑体_GBK" size="20">但我为你们违反规矩的勇气鼓掌
+<font face="微软雅黑"><font size="14">I do applaud your rule-breaking bravado.</font></font></font>
+
+142
+00:06:26,880 --> 00:06:29,680
+<font face="方正黑体_GBK" size="20">我叫谢尔顿  你们叫什么
+<font face="微软雅黑"><font size="14">My name is Sheldon. What's yours?</font></font></font>
+
+143
+00:06:30,250 --> 00:06:32,210
+<font face="方正黑体_GBK" size="20">男士们好
+<font face="微软雅黑"><font size="14">Hello, gentlemen.</font></font></font>
+
+144
+00:06:32,470 --> 00:06:36,270
+<font face="方正黑体_GBK" size="20">你们上周末有看任何体育节目吗
+<font face="微软雅黑"><font size="14">Did you watch any sports programs over the weekend?</font></font></font>
+
+145
+00:06:38,280 --> 00:06:41,440
+<font face="方正黑体_GBK" size="20">又或者跟姑娘们玩亲亲了吗
+<font face="微软雅黑"><font size="14">Or perhaps did some kissing with girls?</font></font></font>
+
+146
+00:06:45,290 --> 00:06:47,300
+<font face="方正黑体_GBK" size="20">你们能听见我说话吗
+<font face="微软雅黑"><font size="14">Can you hear me?</font></font></font>
+
+147
+00:06:47,880 --> 00:06:51,110
+<font face="方正黑体_GBK" size="20">95  96  97
+<font face="微软雅黑"><font size="14">95, 96, 97.</font></font></font>
+
+148
+00:06:51,110 --> 00:06:52,370
+<font face="方正黑体_GBK" size="20">98
+<font face="微软雅黑"><font size="14">98.</font></font></font>
+
+149
+00:06:52,370 --> 00:06:55,170
+<font face="方正黑体_GBK" size="20">99  100
+<font face="微软雅黑"><font size="14">99, 100.</font></font></font>
+
+150
+00:06:55,170 --> 00:06:56,700
+<font face="方正黑体_GBK" size="20">你中间数漏了11个数
+<font face="微软雅黑"><font size="14">You missed 11 numbers.</font></font></font>
+
+151
+00:06:56,700 --> 00:07:00,070
+<font face="方正黑体_GBK" size="20">我不需要数学那么好  人家有一头秀发
+<font face="微软雅黑"><font size="14">I don't need to be good at math. I have beautiful hair.</font></font></font>
+
+152
+00:07:00,070 --> 00:07:02,850
+<font face="方正黑体_GBK" size="20">这是我这辈子听过最悲催的话
+<font face="微软雅黑"><font size="14">That's the saddest thing I've ever heard.</font></font></font>
+
+153
+00:07:03,030 --> 00:07:05,150
+<font face="方正黑体_GBK" size="20">你不是已经读完那本书了吗
+<font face="微软雅黑"><font size="14">Didn't you already read that book?</font></font></font>
+
+154
+00:07:05,310 --> 00:07:06,760
+<font face="方正黑体_GBK" size="20">我在重读
+<font face="微软雅黑"><font size="14">I'm reading it again.</font></font></font>
+
+155
+00:07:06,760 --> 00:07:07,880
+<font face="方正黑体_GBK" size="20">为什么
+<font face="微软雅黑"><font size="14">How come?</font></font></font>
+
+156
+00:07:07,880 --> 00:07:09,500
+<font face="方正黑体_GBK" size="20">我肯定有哪里读漏了
+<font face="微软雅黑"><font size="14">I clearly missed something.</font></font></font>
+
+157
+00:07:09,500 --> 00:07:12,730
+<font face="方正黑体_GBK" size="20">我找不到一个愿意跟我当朋友的人
+<font face="微软雅黑"><font size="14">I couldn't find one person who wanted to be my friend.</font></font></font>
+
+158
+00:07:12,730 --> 00:07:15,090
+<font face="方正黑体_GBK" size="20">你看过里面的借书卡了吗
+<font face="微软雅黑"><font size="14">Did you look at the card inside?</font></font></font>
+
+159
+00:07:15,630 --> 00:07:16,440
+<font face="方正黑体_GBK" size="20">为什么
+<font face="微软雅黑"><font size="14">Why?</font></font></font>
+
+160
+00:07:16,450 --> 00:07:19,180
+<font face="方正黑体_GBK" size="20">卡上只有其他借过这本书的人的名字
+<font face="微软雅黑"><font size="14">That's just other people who checked out the book.</font></font></font>
+
+161
+00:07:19,180 --> 00:07:22,310
+<font face="方正黑体_GBK" size="20">这是其他像你一样找不到朋友的废柴名单
+<font face="微软雅黑"><font size="14">It's a list of losers like you who can't find a friend.</font></font></font>
+
+162
+00:07:22,320 --> 00:07:23,490
+<font face="方正黑体_GBK" size="20">那又如何
+<font face="微软雅黑"><font size="14">So?</font></font></font>
+
+163
+00:07:23,490 --> 00:07:26,600
+<font face="方正黑体_GBK" size="20">他们求友心切  而你手握名单
+<font face="微软雅黑"><font size="14">So they're desperate, and you have their names.</font></font></font>
+
+164
+00:07:27,280 --> 00:07:29,860
+<font face="方正黑体_GBK" size="20">太聪明了
+<font face="微软雅黑"><font size="14">That's brilliant.</font></font></font>
+
+165
+00:07:31,440 --> 00:07:34,240
+<font face="方正黑体_GBK" size="20">那你怎么就数不好数呢
+<font face="微软雅黑"><font size="14">Now, how is it that you can't count?</font></font></font>
+
+166
+00:07:41,840 --> 00:07:44,480
+<font face="方正黑体_GBK" size="20">你爸爸跟我说你最近新读了本书
+<font face="微软雅黑"><font size="14">So your father tells me you've been reading a new book?</font></font></font>
+
+167
+00:07:44,480 --> 00:07:47,530
+<font face="方正黑体_GBK" size="20">是啊  是教你怎么交朋友
+<font face="微软雅黑"><font size="14">I am. It's about how to make friends.</font></font></font>
+
+168
+00:07:47,590 --> 00:07:49,340
+<font face="方正黑体_GBK" size="20">你对这件事有兴趣吗
+<font face="微软雅黑"><font size="14">Is that something you're interested in?</font></font></font>
+
+169
+00:07:49,340 --> 00:07:51,630
+<font face="方正黑体_GBK" size="20">没什么兴趣  但米希跟我说
+<font face="微软雅黑"><font size="14">Not really, but Missy told me</font></font></font>
+
+170
+00:07:51,630 --> 00:07:54,640
+<font face="方正黑体_GBK" size="20">我没有朋友你很难过
+<font face="微软雅黑"><font size="14">it makes you sad that I don't have any.</font></font></font>
+
+171
+00:07:56,060 --> 00:07:58,690
+<font face="方正黑体_GBK" size="20">我得去把这姑娘的嘴缝起来
+<font face="微软雅黑"><font size="14">I got to sew that girl's mouth shut.</font></font></font>
+
+172
+00:07:59,060 --> 00:08:00,420
+<font face="方正黑体_GBK" size="20">那发展如何
+<font face="微软雅黑"><font size="14">So how's it going?</font></font></font>
+
+173
+00:08:00,420 --> 00:08:03,730
+<font face="方正黑体_GBK" size="20">书里教的原则对我根本不管用
+<font face="微软雅黑"><font size="14">Well, the principles in the book didn't work for me at all.</font></font></font>
+
+174
+00:08:03,730 --> 00:08:06,870
+<font face="方正黑体_GBK" size="20">不过老爸挺喜欢被人反复叫乔治
+<font face="微软雅黑"><font size="14">Although Dad does like being called George over and over again,</font></font></font>
+
+175
+00:08:06,880 --> 00:08:08,900
+<font face="方正黑体_GBK" size="20">你可以试试这招
+<font face="微软雅黑"><font size="14">so you might give that a try.</font></font></font>
+
+176
+00:08:08,900 --> 00:08:11,560
+<font face="方正黑体_GBK" size="20">宝贝  你不需要因为我而给自己添麻烦
+<font face="微软雅黑"><font size="14">Baby, you don't have to go to any trouble for me.</font></font></font>
+
+177
+00:08:11,560 --> 00:08:13,180
+<font face="方正黑体_GBK" size="20">但我喜欢为你付出
+<font face="微软雅黑"><font size="14">But I like doing things for you.</font></font></font>
+
+178
+00:08:13,180 --> 00:08:14,950
+<font face="方正黑体_GBK" size="20">你是个好人
+<font face="微软雅黑"><font size="14">You're a nice lady.</font></font></font>
+
+179
+00:08:14,950 --> 00:08:17,670
+<font face="方正黑体_GBK" size="20">-但如果那书没用...  -的确没用
+<font face="微软雅黑"><font size="14">- But if the book's not working... - It isn't.</font></font></font>
+
+180
+00:08:17,850 --> 00:08:20,150
+<font face="方正黑体_GBK" size="20">但我意识到如果我去找
+<font face="微软雅黑"><font size="14">But I realized if I find the other people</font></font></font>
+
+181
+00:08:20,150 --> 00:08:23,480
+<font face="方正黑体_GBK" size="20">其他借过这书的人  因为他们也想结交朋友
+<font face="微软雅黑"><font size="14">who checked out the book, they'd be looking for friends, too.</font></font></font>
+
+182
+00:08:23,480 --> 00:08:25,170
+<font face="方正黑体_GBK" size="20">这招真聪明
+<font face="微软雅黑"><font size="14">That's really smart.</font></font></font>
+
+183
+00:08:25,170 --> 00:08:27,840
+<font face="方正黑体_GBK" size="20">-是米希想出来的  -不是吧
+<font face="微软雅黑"><font size="14">- Missy thought of it. - You're kidding.</font></font></font>
+
+184
+00:08:27,840 --> 00:08:30,100
+<font face="方正黑体_GBK" size="20">我当时也像你一样惊讶
+<font face="微软雅黑"><font size="14">I'm as surprised as you are.</font></font></font>
+
+185
+00:08:33,390 --> 00:08:35,530
+<font face="方正黑体_GBK" size="20">打扰一下  英格拉姆女士
+<font face="微软雅黑"><font size="14">Excuse me, Ms. Ingram?</font></font></font>
+
+186
+00:08:35,530 --> 00:08:37,360
+<font face="方正黑体_GBK" size="20">谢尔顿  现在是下课时间
+<font face="微软雅黑"><font size="14">Sheldon, it's recess.</font></font></font>
+
+187
+00:08:37,360 --> 00:08:39,290
+<font face="方正黑体_GBK" size="20">去外面玩  体验一下外面
+<font face="微软雅黑"><font size="14">Go outside, see what it's like.</font></font></font>
+
+188
+00:08:39,290 --> 00:08:42,830
+<font face="方正黑体_GBK" size="20">你是伊芙琳·英格拉姆吗
+<font face="微软雅黑"><font size="14">Are you by any chance Evelyn Ingram?</font></font></font>
+
+189
+00:08:42,900 --> 00:08:43,990
+<font face="方正黑体_GBK" size="20">是的
+<font face="微软雅黑"><font size="14">Yes.</font></font></font>
+
+190
+00:08:43,990 --> 00:08:47,350
+<font face="方正黑体_GBK" size="20">借出过这本书的伊芙琳·英格拉姆吗
+<font face="微软雅黑"><font size="14">The same Evelyn Ingram who checked out this book?</font></font></font>
+
+191
+00:08:47,350 --> 00:08:49,110
+<font face="方正黑体_GBK" size="20">这关你什么事呢
+<font face="微软雅黑"><font size="14">And why is that your business?</font></font></font>
+
+192
+00:08:49,120 --> 00:08:52,270
+<font face="方正黑体_GBK" size="20">我只是在想你当时想要结交朋友
+<font face="微软雅黑"><font size="14">I just assumed you were looking to make a friend.</font></font></font>
+
+193
+00:08:53,210 --> 00:08:55,040
+<font face="方正黑体_GBK" size="20">这是很久以前了
+<font face="微软雅黑"><font size="14">Well, that was a long time ago.</font></font></font>
+
+194
+00:08:55,040 --> 00:08:58,070
+<font face="方正黑体_GBK" size="20">我当时刚从一段惨痛的感情抽身
+<font face="微软雅黑"><font size="14">I had just gotten out of a very difficult relationship.</font></font></font>
+
+195
+00:08:58,070 --> 00:08:59,720
+<font face="方正黑体_GBK" size="20">-跟朋友吗  -朋友
+<font face="微软雅黑"><font size="14">- With a friend? - Friend.</font></font></font>
+
+196
+00:08:59,720 --> 00:09:02,480
+<font face="方正黑体_GBK" size="20">我给那男人奉献了我三年的人生时光
+<font face="微软雅黑"><font size="14">Ha! I gave that man three years of my life</font></font></font>
+
+197
+00:09:02,480 --> 00:09:03,820
+<font face="方正黑体_GBK" size="20">还有我的童真
+<font face="微软雅黑"><font size="14">and my innocence.</font></font></font>
+
+198
+00:09:03,820 --> 00:09:05,260
+<font face="方正黑体_GBK" size="20">我不懂那是什么意思
+<font face="微软雅黑"><font size="14">I don't know what that means.</font></font></font>
+
+199
+00:09:05,260 --> 00:09:08,930
+<font face="方正黑体_GBK" size="20">男人都是骗人的狗东西  只对一件事感兴趣
+<font face="微软雅黑"><font size="14">It means men are lying dogs only interested in one thing.</font></font></font>
+
+200
+00:09:08,930 --> 00:09:11,810
+<font face="方正黑体_GBK" size="20">字典上不是这么解释的
+<font face="微软雅黑"><font size="14">Well, that's not the dictionary definition.</font></font></font>
+
+201
+00:09:11,900 --> 00:09:13,570
+<font face="方正黑体_GBK" size="20">开始都是一样的
+<font face="微软雅黑"><font size="14">Always starts the same.</font></font></font>
+
+202
+00:09:13,570 --> 00:09:17,510
+<font face="方正黑体_GBK" size="20">茫茫人海中的一次对视  不经意地手搭肩上
+<font face="微软雅黑"><font size="14">A quick glance across the room, a casual hand on the shoulder,</font></font></font>
+
+203
+00:09:17,520 --> 00:09:19,530
+<font face="方正黑体_GBK" size="20">在连锁便利店里吃午饭
+<font face="微软雅黑"><font size="14">lunch at Stuckey's.</font></font></font>
+
+204
+00:09:19,530 --> 00:09:22,110
+<font face="方正黑体_GBK" size="20">一开始都是很浪漫  花前月下
+<font face="微软雅黑"><font size="14">Oh, yeah, it's all romance and flowers in the beginning...</font></font></font>
+
+205
+00:09:22,110 --> 00:09:25,230
+<font face="方正黑体_GBK" size="20">这名单被证明是一把双刃剑
+<font face="微软雅黑"><font size="14">The list proved to be a double-edged sword.</font></font></font>
+
+206
+00:09:25,230 --> 00:09:29,150
+<font face="方正黑体_GBK" size="20">原来1936年写的励志书
+<font face="微软雅黑"><font size="14">It turns out self-help books written in 1936</font></font></font>
+
+207
+00:09:29,150 --> 00:09:31,500
+<font face="方正黑体_GBK" size="20">是专门写给成年人看的
+<font face="微软雅黑"><font size="14">were only of interest to adults.</font></font></font>
+
+208
+00:09:31,500 --> 00:09:32,600
+<font face="方正黑体_GBK" size="20">我就说"老娘是因为在乎才来
+<font face="微软雅黑"><font size="14">You're like, "I'm here because I care.</font></font></font>
+
+209
+00:09:32,600 --> 00:09:34,760
+<font face="方正黑体_GBK" size="20">还有  你的电话也是能打出去的好吗"
+<font face="微软雅黑"><font size="14">And by the way, your phone could make calls, too."</font></font></font>
+
+210
+00:09:34,760 --> 00:09:36,180
+<font face="方正黑体_GBK" size="20">然后他就试着把整件事
+<font face="微软雅黑"><font size="14">Then tries to turn this whole thing around</font></font></font>
+
+211
+00:09:36,180 --> 00:09:37,690
+<font face="方正黑体_GBK" size="20">转移成是你太粘人
+<font face="微软雅黑"><font size="14">like it's all about you being needy,</font></font></font>
+
+212
+00:09:37,690 --> 00:09:39,390
+<font face="方正黑体_GBK" size="20">你当然会说"废话  我当然有需求
+<font face="微软雅黑"><font size="14">and you're like, "Yes, I have needs!</font></font></font>
+
+213
+00:09:39,390 --> 00:09:41,160
+<font face="方正黑体_GBK" size="20">人就是有需求才会是人啊"
+<font face="微软雅黑"><font size="14">That's what makes me human!"</font></font></font>
+
+214
+00:09:41,160 --> 00:09:43,640
+<font face="方正黑体_GBK" size="20">感情上有问题的成人
+<font face="微软雅黑"><font size="14">Emotionally troubled adults.</font></font></font>
+
+215
+00:09:43,640 --> 00:09:45,480
+<font face="方正黑体_GBK" size="20">孩子  出去外面玩吧
+<font face="微软雅黑"><font size="14">Child, go outside.</font></font></font>
+
+216
+00:09:48,460 --> 00:09:50,600
+<font face="方正黑体_GBK" size="20">是的  那是我的签名  你问这个干嘛
+<font face="微软雅黑"><font size="14">Yes, that's my signature. Why do you ask?</font></font></font>
+
+217
+00:09:50,600 --> 00:09:53,430
+<font face="方正黑体_GBK" size="20">我在寻找想交朋友的人
+<font face="微软雅黑"><font size="14">I'm seeking people who want to make friends.</font></font></font>
+
+218
+00:09:53,440 --> 00:09:55,060
+<font face="方正黑体_GBK" size="20">我没兴趣交朋友
+<font face="微软雅黑"><font size="14">I wasn't interested in friends.</font></font></font>
+
+219
+00:09:55,060 --> 00:09:57,670
+<font face="方正黑体_GBK" size="20">我借那本书是为了帮助自己爬到校长位置
+<font face="微软雅黑"><font size="14">I took out that book to help me become school principal.</font></font></font>
+
+220
+00:09:57,670 --> 00:10:01,670
+<font face="方正黑体_GBK" size="20">-成功了吗  -我们现在是在校长办公室说话吗
+<font face="微软雅黑"><font size="14">- Did it work? - Are we sitting in the principal's office?</font></font></font>
+
+221
+00:10:01,670 --> 00:10:03,750
+<font face="方正黑体_GBK" size="20">-不是  -你知道为什么吗
+<font face="微软雅黑"><font size="14">- No. - And you know why?</font></font></font>
+
+222
+00:10:03,750 --> 00:10:07,820
+<font face="方正黑体_GBK" size="20">因为维多利亚·马克艾罗伊不是男人
+<font face="微软雅黑"><font size="14">Because Victoria MacElroy is not a man!</font></font></font>
+
+223
+00:10:07,890 --> 00:10:10,650
+<font face="方正黑体_GBK" size="20">我确认一下  你没兴趣交朋友
+<font face="微软雅黑"><font size="14">So to be clear, you're not interested in making friends?</font></font></font>
+
+224
+00:10:10,650 --> 00:10:14,600
+<font face="方正黑体_GBK" size="20">我唯一有兴趣的就是命够长
+<font face="微软雅黑"><font size="14">What I'm interested in is in living long enough</font></font></font>
+
+225
+00:10:14,600 --> 00:10:18,530
+<font face="方正黑体_GBK" size="20">长到可以看到女人不再被当二等公民对待
+<font face="微软雅黑"><font size="14">to see women no longer treated like second-class citizens.</font></font></font>
+
+226
+00:10:18,530 --> 00:10:20,120
+<font face="方正黑体_GBK" size="20">如果你想长命百岁
+<font face="微软雅黑"><font size="14">Well if your goal is a long life,</font></font></font>
+
+227
+00:10:20,120 --> 00:10:23,920
+<font face="方正黑体_GBK" size="20">那你吃这个热辣芝士堡只能帮倒忙
+<font face="微软雅黑"><font size="14">that chili cheeseburger is a step in the wrong direction.</font></font></font>
+
+228
+00:10:24,100 --> 00:10:26,720
+<font face="方正黑体_GBK" size="20">食物是老娘唯一的慰藉了
+<font face="微软雅黑"><font size="14">Food is all I have.</font></font></font>
+
+229
+00:10:27,060 --> 00:10:28,320
+<font face="方正黑体_GBK" size="20">如同我说的
+<font face="微软雅黑"><font size="14">Like I said,</font></font></font>
+
+230
+00:10:28,320 --> 00:10:31,160
+<font face="方正黑体_GBK" size="20">感情上有问题的成人
+<font face="微软雅黑"><font size="14">emotionally troubled adults.</font></font></font>
+
+231
+00:10:31,160 --> 00:10:32,610
+<font face="方正黑体_GBK" size="20">你要看着我吃饭吗
+<font face="微软雅黑"><font size="14">You gonna watch me eat?</font></font></font>
+
+232
+00:10:32,620 --> 00:10:34,090
+<font face="方正黑体_GBK" size="20">出去
+<font face="微软雅黑"><font size="14">Get out of here.</font></font></font>
+
+233
+00:10:37,030 --> 00:10:38,300
+<font face="方正黑体_GBK" size="20">所有人都告诉我
+<font face="微软雅黑"><font size="14">Everybody told me,</font></font></font>
+
+234
+00:10:38,300 --> 00:10:40,580
+<font face="方正黑体_GBK" size="20">"休伯特  别跟同事约会"
+<font face="微软雅黑"><font size="14">"Hubert, don't date someone from work."</font></font></font>
+
+235
+00:10:40,580 --> 00:10:42,640
+<font face="方正黑体_GBK" size="20">我听话了吗  没有
+<font face="微软雅黑"><font size="14">But did I listen? No.</font></font></font>
+
+236
+00:10:42,640 --> 00:10:43,800
+<font face="方正黑体_GBK" size="20">让我告诉你一件事
+<font face="微软雅黑"><font size="14">Let me tell you something.</font></font></font>
+
+237
+00:10:43,810 --> 00:10:45,530
+<font face="方正黑体_GBK" size="20">她喜欢说我偷走她童真对吗
+<font face="微软雅黑"><font size="14">She likes to say I stole her innocence?</font></font></font>
+
+238
+00:10:45,530 --> 00:10:46,880
+<font face="方正黑体_GBK" size="20">那我的童真呢
+<font face="微软雅黑"><font size="14">Well, what about my innocence?</font></font></font>
+
+239
+00:10:46,880 --> 00:10:48,530
+<font face="方正黑体_GBK" size="20">分手之后我再也不是从前那个我了
+<font face="微软雅黑"><font size="14">I was never the same after we broke up.</font></font></font>
+
+240
+00:10:48,530 --> 00:10:49,480
+<font face="方正黑体_GBK" size="20">两年后
+<font face="微软雅黑"><font size="14">Two years later,</font></font></font>
+
+241
+00:10:49,480 --> 00:10:52,060
+<font face="方正黑体_GBK" size="20">吉文斯先生变成了校长
+<font face="微软雅黑"><font size="14">Mr. Givens became the high school principal,</font></font></font>
+
+242
+00:10:52,060 --> 00:10:55,360
+<font face="方正黑体_GBK" size="20">或许马克艾罗伊女士变成重度胖子也与此有关
+<font face="微软雅黑"><font size="14">which might be why Ms. MacElroy became morbidly obese.</font></font></font>
+
+243
+00:10:55,360 --> 00:10:57,900
+<font face="方正黑体_GBK" size="20">我有头脑  又讨人喜欢  而且我不想炫耀
+<font face="微软雅黑"><font size="14">I had the brains, I had the charm, and I don't like to brag,</font></font></font>
+
+244
+00:10:57,900 --> 00:10:59,840
+<font face="方正黑体_GBK" size="20">但我当年也算得上小鲜肉一枚
+<font face="微软雅黑"><font size="14">but I was pretty easy on the eyes back then.</font></font></font>
+
+245
+00:10:59,840 --> 00:11:02,000
+<font face="方正黑体_GBK" size="20">那娘们简直赚大发了好吗
+<font face="微软雅黑"><font size="14">That woman got herself one heck of a package.</font></font></font>
+
+246
+00:11:02,010 --> 00:11:04,470
+<font face="方正黑体_GBK" size="20">但某些人就是不想被满足
+<font face="微软雅黑"><font size="14">But some people don't want to be satisfied.</font></font></font>
+
+247
+00:11:06,130 --> 00:11:08,030
+<font face="方正黑体_GBK" size="20">这书有用吗
+<font face="微软雅黑"><font size="14">Is that any good?</font></font></font>
+
+248
+00:11:08,330 --> 00:11:09,380
+<font face="方正黑体_GBK" size="20">很遗憾并没有
+<font face="微软雅黑"><font size="14">I'm afraid not.</font></font></font>
+
+249
+00:11:09,380 --> 00:11:11,300
+<font face="方正黑体_GBK" size="20">我没交到一个朋友
+<font face="微软雅黑"><font size="14">I failed to make a single friend.</font></font></font>
+
+250
+00:11:11,310 --> 00:11:14,320
+<font face="方正黑体_GBK" size="20">真可惜  我交朋友也四处碰壁
+<font face="微软雅黑"><font size="14">That sucks. I have a tough time making friends, too.</font></font></font>
+
+251
+00:11:14,320 --> 00:11:16,820
+<font face="方正黑体_GBK" size="20">最糟糕的部分是  我妈妈很在意这件事
+<font face="微软雅黑"><font size="14">The worst part is, it was important to my mom.</font></font></font>
+
+252
+00:11:16,820 --> 00:11:19,910
+<font face="方正黑体_GBK" size="20">我父母也总是给我压力让我去交朋友
+<font face="微软雅黑"><font size="14">My parents pressure me about making friends all the time.</font></font></font>
+
+253
+00:11:19,920 --> 00:11:22,670
+<font face="方正黑体_GBK" size="20">所以你很能理解我的遭遇
+<font face="微软雅黑"><font size="14">So you understand what I'm going through.</font></font></font>
+
+254
+00:11:23,290 --> 00:11:25,960
+<font face="方正黑体_GBK" size="20">我读过那本书  很赞
+<font face="微软雅黑"><font size="14">Oh, I read that book. It's excellent.</font></font></font>
+
+255
+00:11:23,290 --> 00:11:27,360
+<font face="方正黑体_GBK" size="20">{\an8}<font face="微软雅黑"><font size="18"><b>罗伯特·戈达德  美国教授  物理学家和发明家
+液体火箭的发明者</b></font></font></font>
+
+256
+00:11:25,960 --> 00:11:27,360
+<font face="方正黑体_GBK" size="20">你也对火箭学有兴趣吗
+<font face="微软雅黑"><font size="14">Are you into rocketry?</font></font></font>
+
+257
+00:11:27,360 --> 00:11:29,740
+<font face="方正黑体_GBK" size="20">我是从气压式喷水火箭开始玩
+<font face="微软雅黑"><font size="14">I started with water propulsion,</font></font></font>
+
+258
+00:11:29,740 --> 00:11:31,140
+<font face="方正黑体_GBK" size="20">后来开始玩固体燃料火箭
+<font face="微软雅黑"><font size="14">worked my way up to solid fuel,</font></font></font>
+
+259
+00:11:31,140 --> 00:11:34,410
+<font face="方正黑体_GBK" size="20">把我家车库烧了之后  我又回去玩喷水火箭了
+<font face="微软雅黑"><font size="14">then went back to water after I set our garage on fire.</font></font></font>
+
+260
+00:11:34,410 --> 00:11:37,070
+<font face="方正黑体_GBK" size="20">-厉害  -我也尝试过去弄铀
+<font face="微软雅黑"><font size="14">- Nice. - I also tried to get some uranium</font></font></font>
+
+261
+00:11:37,070 --> 00:11:41,290
+<font face="方正黑体_GBK" size="20">来做一个原子能引擎  但那东西太难弄到手
+<font face="微软雅黑"><font size="14">and build an atomic engine, but that stuff's hard to find.</font></font></font>
+
+262
+00:11:41,290 --> 00:11:43,310
+<font face="方正黑体_GBK" size="20">这样也好
+<font face="微软雅黑"><font size="14">Probably for the best.</font></font></font>
+
+263
+00:11:43,310 --> 00:11:45,760
+<font face="方正黑体_GBK" size="20">祝你找朋友的道路能一切顺遂
+<font face="微软雅黑"><font size="14">Well, good luck on your quest to find a friend.</font></font></font>
+
+264
+00:11:45,760 --> 00:11:47,400
+<font face="方正黑体_GBK" size="20">你也是
+<font face="微软雅黑"><font size="14">You, too.</font></font></font>
+
+265
+00:11:53,010 --> 00:11:56,620
+<font face="方正黑体_GBK" size="20">如果你还没找到朋友  我有个好消息
+<font face="微软雅黑"><font size="14">If you haven't found one yet, I have good news.</font></font></font>
+
+266
+00:11:58,700 --> 00:12:01,620
+<font face="方正黑体_GBK" size="20">妈  你对百忧解这种药了解吗
+<font face="微软雅黑"><font size="14">Mom, what do you know about the drug Prozac?</font></font></font>
+
+267
+00:12:01,920 --> 00:12:03,010
+<font face="方正黑体_GBK" size="20">了解不多
+<font face="微软雅黑"><font size="14">Not much.</font></font></font>
+
+268
+00:12:03,010 --> 00:12:05,620
+<font face="方正黑体_GBK" size="20">好像能让忧郁的人们开心点  怎么了
+<font face="微软雅黑"><font size="14">Supposed to make people happier. Why?</font></font></font>
+
+269
+00:12:06,050 --> 00:12:10,460
+<font face="方正黑体_GBK" size="20">我只是在想这药或许能帮助我一些老师
+<font face="微软雅黑"><font size="14">I was just thinking some of my teachers might benefit from it.</font></font></font>
+
+270
+00:12:10,460 --> 00:12:11,620
+<font face="方正黑体_GBK" size="20">说到这个
+<font face="微软雅黑"><font size="14">Speaking of which,</font></font></font>
+
+271
+00:12:11,620 --> 00:12:14,380
+<font face="方正黑体_GBK" size="20">有一件你会高兴的事  我今天交到朋友了
+<font face="微软雅黑"><font size="14">you'll be happy to know I made a friend today.</font></font></font>
+
+272
+00:12:16,600 --> 00:12:18,240
+<font face="方正黑体_GBK" size="20">那太好啦
+<font face="微软雅黑"><font size="14">Well, that's nice.</font></font></font>
+
+273
+00:12:18,240 --> 00:12:20,320
+<font face="方正黑体_GBK" size="20">但就像我说过的  交朋友不是为了我
+<font face="微软雅黑"><font size="14">But, as I said, this isn't for me.</font></font></font>
+
+274
+00:12:20,320 --> 00:12:21,760
+<font face="方正黑体_GBK" size="20">是为了你自己
+<font face="微软雅黑"><font size="14">It's for you.</font></font></font>
+
+275
+00:12:22,730 --> 00:12:24,140
+<font face="方正黑体_GBK" size="20">他交到朋友啦
+<font face="微软雅黑"><font size="14">He made a friend!</font></font></font>
+
+276
+00:12:24,140 --> 00:12:25,110
+<font face="方正黑体_GBK" size="20">他成功了
+<font face="微软雅黑"><font size="14">He did it!</font></font></font>
+
+277
+00:12:25,110 --> 00:12:28,240
+<font face="方正黑体_GBK" size="20">我们的儿子交到朋友了
+<font face="微软雅黑"><font size="14">Our little boy has got a friend.</font></font></font>
+
+278
+00:12:28,240 --> 00:12:30,020
+<font face="方正黑体_GBK" size="20">-谁啊  -无所谓啦
+<font face="微软雅黑"><font size="14">- Who is it? - Who cares?</font></font></font>
+
+279
+00:12:30,020 --> 00:12:32,920
+<font face="方正黑体_GBK" size="20">反正是个人类  是个有血有肉的人
+<font face="微软雅黑"><font size="14">It's a human being. It's a warm body.</font></font></font>
+
+280
+00:12:33,230 --> 00:12:34,020
+<font face="方正黑体_GBK" size="20">妈
+<font face="微软雅黑"><font size="14">Mom?</font></font></font>
+
+281
+00:12:34,020 --> 00:12:34,920
+<font face="方正黑体_GBK" size="20">怎么啦  亲爱的
+<font face="微软雅黑"><font size="14">Yes, honey?</font></font></font>
+
+282
+00:12:34,920 --> 00:12:36,720
+<font face="方正黑体_GBK" size="20">我能进来吗  当然
+<font face="微软雅黑"><font size="14">Can I come in? Of course.</font></font></font>
+
+283
+00:12:36,720 --> 00:12:38,580
+<font face="方正黑体_GBK" size="20">冷静
+<font face="微软雅黑"><font size="14">Be cool.</font></font></font>
+
+284
+00:12:39,240 --> 00:12:40,310
+<font face="方正黑体_GBK" size="20">怎么啦  小宝贝
+<font face="微软雅黑"><font size="14">What's up, sweetie?</font></font></font>
+
+285
+00:12:40,310 --> 00:12:43,740
+<font face="方正黑体_GBK" size="20">我想知道我什么时候能继续我火箭学的爱好
+<font face="微软雅黑"><font size="14">I was wondering when I could continue my rocketry hobby.</font></font></font>
+
+286
+00:12:43,740 --> 00:12:45,920
+<font face="方正黑体_GBK" size="20">谢尔顿  我们聊过这个了
+<font face="微软雅黑"><font size="14">Uh, Sheldon, we've been through this.</font></font></font>
+
+287
+00:12:45,920 --> 00:12:47,680
+<font face="方正黑体_GBK" size="20">火箭随便造  但不许发射
+<font face="微软雅黑"><font size="14">You can build them. You just can't launch them.</font></font></font>
+
+288
+00:12:47,680 --> 00:12:49,700
+<font face="方正黑体_GBK" size="20">但发射才是好玩的那部分啊
+<font face="微软雅黑"><font size="14">But launching them is the fun part.</font></font></font>
+
+289
+00:12:49,700 --> 00:12:52,740
+<font face="方正黑体_GBK" size="20">你去跟那被火烧死的松鼠一家解释去
+<font face="微软雅黑"><font size="14">Tell that to the family of squirrels who died in the fire.</font></font></font>
+
+290
+00:12:52,860 --> 00:12:53,370
+<font face="方正黑体_GBK" size="20">好吧
+<font face="微软雅黑"><font size="14">Okay.</font></font></font>
+
+291
+00:12:53,370 --> 00:12:56,100
+<font face="方正黑体_GBK" size="20">我只是想跟新朋友一起做这个
+<font face="微软雅黑"><font size="14">It was just something I was hoping to do with my new friend.</font></font></font>
+
+292
+00:12:56,100 --> 00:12:57,100
+<font face="方正黑体_GBK" size="20">等等
+<font face="微软雅黑"><font size="14">Hang on.</font></font></font>
+
+293
+00:12:57,100 --> 00:12:58,640
+<font face="方正黑体_GBK" size="20">行吧
+<font face="微软雅黑"><font size="14">Uh, yes.</font></font></font>
+
+294
+00:12:58,640 --> 00:12:59,750
+<font face="方正黑体_GBK" size="20">做吧
+<font face="微软雅黑"><font size="14">It's fine.</font></font></font>
+
+295
+00:12:59,750 --> 00:13:00,730
+<font face="方正黑体_GBK" size="20">解除禁令
+<font face="微软雅黑"><font size="14">Ban is lifted.</font></font></font>
+
+296
+00:13:00,730 --> 00:13:02,640
+<font face="方正黑体_GBK" size="20">-玛丽  -是为了跟他朋友玩嘛
+<font face="微软雅黑"><font size="14">- Mary... - It's for his friend.</font></font></font>
+
+297
+00:13:02,640 --> 00:13:04,620
+<font face="方正黑体_GBK" size="20">他有朋友了
+<font face="微软雅黑"><font size="14">He's got a friend.</font></font></font>
+
+298
+00:13:04,620 --> 00:13:06,410
+<font face="方正黑体_GBK" size="20">而且当时被烧死的也可能是老鼠啊
+<font face="微软雅黑"><font size="14">Besides, those could have been rats.</font></font></font>
+
+299
+00:13:06,410 --> 00:13:08,760
+<font face="方正黑体_GBK" size="20">被烧得都不成鼠形了  谁知道呢
+<font face="微软雅黑"><font size="14">Their bodies were so badly burned.</font></font></font>
+
+300
+00:13:08,760 --> 00:13:11,460
+<font face="方正黑体_GBK" size="20">我还以为我们要冷静  行吧
+<font face="微软雅黑"><font size="14">I thought we were being cool, but okay.</font></font></font>
+
+301
+00:13:11,710 --> 00:13:12,990
+<font face="方正黑体_GBK" size="20">对了  这样吧
+<font face="微软雅黑"><font size="14">Hey, here's an idea.</font></font></font>
+
+302
+00:13:12,990 --> 00:13:15,470
+<font face="方正黑体_GBK" size="20">要不你邀请你的朋友来家里吃晚饭吧
+<font face="微软雅黑"><font size="14">Why don't you invite your new buddy over for dinner?</font></font></font>
+
+303
+00:13:15,470 --> 00:13:16,980
+<font face="方正黑体_GBK" size="20">-为什么  -亲爱的
+<font face="微软雅黑"><font size="14">- Why? - Well, honey,</font></font></font>
+
+304
+00:13:16,980 --> 00:13:19,900
+<font face="方正黑体_GBK" size="20">因为朋友之间就会这样啊
+<font face="微软雅黑"><font size="14">um, that is what friends do.</font></font></font>
+
+305
+00:13:20,280 --> 00:13:22,070
+<font face="方正黑体_GBK" size="20">我妈妈要我问问你
+<font face="微软雅黑"><font size="14">My mother asked me to ask you</font></font></font>
+
+306
+00:13:22,070 --> 00:13:24,370
+<font face="方正黑体_GBK" size="20">愿不愿意来我们家共进晚餐
+<font face="微软雅黑"><font size="14">if you'd like to join us for dinner.</font></font></font>
+
+307
+00:13:24,370 --> 00:13:28,140
+<font face="方正黑体_GBK" size="20">-为什么  -我还希望你知道为什么呢
+<font face="微软雅黑"><font size="14">- Why? - I was hoping you'd know.</font></font></font>
+
+308
+00:13:33,640 --> 00:13:34,720
+<font face="方正黑体_GBK" size="20">他到了
+<font face="微软雅黑"><font size="14">He's here!</font></font></font>
+
+309
+00:13:34,720 --> 00:13:36,240
+<font face="方正黑体_GBK" size="20">大家保持冷静
+<font face="微软雅黑"><font size="14">Everybody, stay calm!</font></font></font>
+
+310
+00:13:36,240 --> 00:13:38,390
+<font face="方正黑体_GBK" size="20">只是普通的一天  普通的一顿晚餐
+<font face="微软雅黑"><font size="14">Just a normal day, just a normal dinner.</font></font></font>
+
+311
+00:13:38,390 --> 00:13:39,850
+<font face="方正黑体_GBK" size="20">我能去电视前吃吗
+<font face="微软雅黑"><font size="14">Can I eat in front of the TV?</font></font></font>
+
+312
+00:13:39,850 --> 00:13:41,940
+<font face="方正黑体_GBK" size="20">不行  但你可以在谢尔顿朋友的面前吃
+<font face="微软雅黑"><font size="14">No, you can eat in front of Sheldon's friend.</font></font></font>
+
+313
+00:13:41,940 --> 00:13:44,110
+<font face="方正黑体_GBK" size="20">-卧槽  -我知道"卧槽"是什么意思
+<font face="微软雅黑"><font size="14">- Aw, fudge. - I know what "fudge" means,</font></font></font>
+
+314
+00:13:44,110 --> 00:13:46,790
+<font face="方正黑体_GBK" size="20">你差一点点就要挨削了  小姑娘
+<font face="微软雅黑"><font size="14">and you are right on the edge, young lady.</font></font></font>
+
+315
+00:13:46,980 --> 00:13:49,120
+<font face="方正黑体_GBK" size="20">欢迎你来
+<font face="微软雅黑"><font size="14">Welcome.</font></font></font>
+
+316
+00:13:58,380 --> 00:13:59,610
+<font face="方正黑体_GBK" size="20">所以...
+<font face="微软雅黑"><font size="14">So, uh...</font></font></font>
+
+317
+00:13:59,610 --> 00:14:01,950
+<font face="方正黑体_GBK" size="20">丹  你这是哪国名字
+<font face="微软雅黑"><font size="14">Tam. What kind of name is that?</font></font></font>
+
+318
+00:14:01,950 --> 00:14:03,540
+<font face="方正黑体_GBK" size="20">是越南名  先生
+<font face="微软雅黑"><font size="14">Vietnamese. Sir.</font></font></font>
+
+319
+00:14:03,540 --> 00:14:05,830
+<font face="方正黑体_GBK" size="20">懂了  我也曾经在那里待过
+<font face="微软雅黑"><font size="14">Sure. You know, I spent a little time over there.</font></font></font>
+
+320
+00:14:05,840 --> 00:14:07,170
+<font face="方正黑体_GBK" size="20">我在军队
+<font face="微软雅黑"><font size="14">Army.</font></font></font>
+
+321
+00:14:09,920 --> 00:14:11,880
+<font face="方正黑体_GBK" size="20">你妈妈的名字不叫金李吧
+<font face="微软雅黑"><font size="14">Your mom's name isn't Kim-Lee, is it?</font></font></font>
+
+322
+00:14:11,880 --> 00:14:13,620
+<font face="方正黑体_GBK" size="20">不  先生
+<font face="微软雅黑"><font size="14">No. Sir.</font></font></font>
+
+323
+00:14:13,620 --> 00:14:14,830
+<font face="方正黑体_GBK" size="20">太好了
+<font face="微软雅黑"><font size="14">Good.</font></font></font>
+
+324
+00:14:14,830 --> 00:14:18,510
+<font face="方正黑体_GBK" size="20">你懂的  小国家嘛
+<font face="微软雅黑"><font size="14">I mean, you know, it's a small country.</font></font></font>
+
+325
+00:14:18,780 --> 00:14:19,510
+<font face="方正黑体_GBK" size="20">说不定就...
+<font face="微软雅黑"><font size="14">So...</font></font></font>
+
+326
+00:14:19,510 --> 00:14:20,940
+<font face="方正黑体_GBK" size="20">玛丽  还要多久才能做完
+<font face="微软雅黑"><font size="14">Mary, how's that food coming?</font></font></font>
+
+327
+00:14:20,940 --> 00:14:22,050
+<font face="方正黑体_GBK" size="20">快啦
+<font face="微软雅黑"><font size="14">Almost.</font></font></font>
+
+328
+00:14:22,050 --> 00:14:24,260
+<font face="方正黑体_GBK" size="20">越南  就像电影《第一滴血》吗
+<font face="微软雅黑"><font size="14">So, Vietnam, like in Rambo.</font></font></font>
+
+329
+00:14:22,050 --> 00:14:26,400
+<font face="方正黑体_GBK" size="20">{\an8}<font face="微软雅黑"><font size="18"><b>该电影男主角兰博是个越战退伍军人
+该片的第二部场景是在越南</b></font></font></font>
+
+330
+00:14:24,260 --> 00:14:26,400
+<font face="方正黑体_GBK" size="20">-是的  -那电影超屌
+<font face="微软雅黑"><font size="14">- Yes. - That's a cool movie.</font></font></font>
+
+331
+00:14:26,400 --> 00:14:27,470
+<font face="方正黑体_GBK" size="20">是啊
+<font face="微软雅黑"><font size="14">Yes.</font></font></font>
+
+332
+00:14:27,470 --> 00:14:28,790
+<font face="方正黑体_GBK" size="20">你有在里面演出吗
+<font face="微软雅黑"><font size="14">Are you in it?</font></font></font>
+
+333
+00:14:28,790 --> 00:14:30,940
+<font face="方正黑体_GBK" size="20">没有
+<font face="微软雅黑"><font size="14">No.</font></font></font>
+
+334
+00:14:31,460 --> 00:14:33,860
+<font face="方正黑体_GBK" size="20">你为什么会觉得你认识他妈妈
+<font face="微软雅黑"><font size="14">Why would you think you knew his mom?</font></font></font>
+
+335
+00:14:33,860 --> 00:14:35,440
+<font face="方正黑体_GBK" size="20">好啦  丹
+<font face="微软雅黑"><font size="14">All right, Tam.</font></font></font>
+
+336
+00:14:35,440 --> 00:14:38,460
+<font face="方正黑体_GBK" size="20">我决定给你做纯正的德州风味晚餐
+<font face="微软雅黑"><font size="14">I decided I was gonna make you a real Texas dinner.</font></font></font>
+
+337
+00:14:38,460 --> 00:14:40,060
+<font face="方正黑体_GBK" size="20">德州烧烤鸡肉与牛胸肉
+<font face="微软雅黑"><font size="14">Barbecued chicken and brisket.</font></font></font>
+
+338
+00:14:40,060 --> 00:14:40,860
+<font face="方正黑体_GBK" size="20">谢谢您
+<font face="微软雅黑"><font size="14">Thank you.</font></font></font>
+
+339
+00:14:40,870 --> 00:14:42,530
+<font face="方正黑体_GBK" size="20">我估计你应该也很烦
+<font face="微软雅黑"><font size="14">Well, I figured you were probably tired</font></font></font>
+
+340
+00:14:42,530 --> 00:14:45,140
+<font face="方正黑体_GBK" size="20">你吃的东西会在盘子上扭动了
+<font face="微软雅黑"><font size="14">of stuff wiggling around on your plate.</font></font></font>
+
+341
+00:14:45,170 --> 00:14:46,650
+<font face="方正黑体_GBK" size="20">我们来饭前祷告
+<font face="微软雅黑"><font size="14">Okay, let's say grace.</font></font></font>
+
+342
+00:14:46,650 --> 00:14:48,380
+<font face="方正黑体_GBK" size="20">丹  当我们说"耶稣"
+<font face="微软雅黑"><font size="14">Now, Tam, when I say "Jesus,"</font></font></font>
+
+343
+00:14:48,380 --> 00:14:50,480
+<font face="方正黑体_GBK" size="20">也欢迎你在你脑海里说"菩萨"
+<font face="微软雅黑"><font size="14">feel free to say the word "Buddha" in your head.</font></font></font>
+
+344
+00:14:50,480 --> 00:14:51,730
+<font face="方正黑体_GBK" size="20">我其实是信天主教的
+<font face="微软雅黑"><font size="14">I'm actually Catholic.</font></font></font>
+
+345
+00:14:51,730 --> 00:14:54,800
+<font face="方正黑体_GBK" size="20">那就太不幸了
+<font face="微软雅黑"><font size="14">Oh. Well, that's too bad.</font></font></font>
+
+346
+00:14:54,830 --> 00:14:56,400
+<font face="方正黑体_GBK" size="20">感谢主  赐予我们桌上的食物
+<font face="微软雅黑"><font size="14">Thank you, God, for this food,</font></font></font>
+
+347
+00:14:56,400 --> 00:14:57,840
+<font face="方正黑体_GBK" size="20">也保佑准备这餐点的人
+<font face="微软雅黑"><font size="14">and bless the hands that prepared it.</font></font></font>
+
+348
+00:14:57,840 --> 00:15:01,050
+<font face="方正黑体_GBK" size="20">也感谢您给谢尔顿带来了新朋友
+<font face="微软雅黑"><font size="14">And thank you so much for Sheldon's new friend.</font></font></font>
+
+349
+00:15:01,050 --> 00:15:02,740
+<font face="方正黑体_GBK" size="20">阿门
+<font face="微软雅黑"><font size="14">Amen.</font></font></font>
+
+350
+00:15:03,780 --> 00:15:05,980
+<font face="方正黑体_GBK" size="20">丹  跟我们聊聊你的家人啊
+<font face="微软雅黑"><font size="14">So, Tam, tell us about your family.</font></font></font>
+
+351
+00:15:05,990 --> 00:15:07,410
+<font face="方正黑体_GBK" size="20">你们为什么会来德克萨斯
+<font face="微软雅黑"><font size="14">What brings y'all to Texas?</font></font></font>
+
+352
+00:15:07,410 --> 00:15:09,610
+<font face="方正黑体_GBK" size="20">在美战结束过后
+<font face="微软雅黑"><font size="14">Well, after the American War...</font></font></font>
+
+353
+00:15:09,610 --> 00:15:10,920
+<font face="方正黑体_GBK" size="20">你是说越战吧
+<font face="微软雅黑"><font size="14">You mean the Vietnam War.</font></font></font>
+
+354
+00:15:10,920 --> 00:15:12,850
+<font face="方正黑体_GBK" size="20">我们那里叫美战
+<font face="微软雅黑"><font size="14">We call it the American War.</font></font></font>
+
+355
+00:15:12,850 --> 00:15:13,750
+<font face="方正黑体_GBK" size="20">然后呢
+<font face="微软雅黑"><font size="14">Hmm. Anyway,</font></font></font>
+
+356
+00:15:13,750 --> 00:15:16,840
+<font face="方正黑体_GBK" size="20">在战争结束后  我父亲被送去再教育营
+<font face="微软雅黑"><font size="14">after the war, my father was sent to a reeducation camp</font></font></font>
+
+357
+00:15:16,840 --> 00:15:18,200
+<font face="方正黑体_GBK" size="20">因为他在战时站错边
+<font face="微软雅黑"><font size="14">because he fought on the wrong side.</font></font></font>
+
+358
+00:15:18,200 --> 00:15:19,860
+<font face="方正黑体_GBK" size="20">错边是指我们这边吧
+<font face="微软雅黑"><font size="14">You mean our side.</font></font></font>
+
+359
+00:15:20,180 --> 00:15:22,110
+<font face="方正黑体_GBK" size="20">礼貌性不说穿而已
+<font face="微软雅黑"><font size="14">I was trying to be nice.</font></font></font>
+
+360
+00:15:22,110 --> 00:15:23,730
+<font face="方正黑体_GBK" size="20">所以有很多年
+<font face="微软雅黑"><font size="14">So, for many years,</font></font></font>
+
+361
+00:15:23,730 --> 00:15:26,780
+<font face="方正黑体_GBK" size="20">我们一家一直都非常穷
+<font face="微软雅黑"><font size="14">my mother and my sisters and I were very poor</font></font></font>
+
+362
+00:15:26,780 --> 00:15:29,150
+<font face="方正黑体_GBK" size="20">吃不饱是常事
+<font face="微软雅黑"><font size="14">and very often didn't have much to eat.</font></font></font>
+
+363
+00:15:29,150 --> 00:15:31,150
+<font face="方正黑体_GBK" size="20">最后当我爸爸被放出来后...
+<font face="微软雅黑"><font size="14">Then, when he was released...</font></font></font>
+
+364
+00:15:31,150 --> 00:15:33,250
+<font face="方正黑体_GBK" size="20">他们在再教育营里都教育他什么了
+<font face="微软雅黑"><font size="14">What'd they teach him at the reeducation camp?</font></font></font>
+
+365
+00:15:33,250 --> 00:15:34,500
+<font face="方正黑体_GBK" size="20">教他如何成为共产党人
+<font face="微软雅黑"><font size="14">How to be a communist.</font></font></font>
+
+366
+00:15:34,500 --> 00:15:36,830
+<font face="方正黑体_GBK" size="20">酷啊  就像电影里那样
+<font face="微软雅黑"><font size="14">Cool, like in Rambo.</font></font></font>
+
+367
+00:15:37,840 --> 00:15:38,990
+<font face="方正黑体_GBK" size="20">当我爸爸被放出来后
+<font face="微软雅黑"><font size="14">When he was released,</font></font></font>
+
+368
+00:15:38,990 --> 00:15:41,110
+<font face="方正黑体_GBK" size="20">我们坐小船出逃
+<font face="微软雅黑"><font size="14">we escaped on a small boat</font></font></font>
+
+369
+00:15:41,110 --> 00:15:44,540
+<font face="方正黑体_GBK" size="20">我们在海上漂了几周  一路躲着柬埔寨海盗
+<font face="微软雅黑"><font size="14">and spent many weeks at sea dodging Cambodian pirates</font></font></font>
+
+370
+00:15:44,540 --> 00:15:46,250
+<font face="方正黑体_GBK" size="20">最终漂到了泰国
+<font face="微软雅黑"><font size="14">until we reached Thailand.</font></font></font>
+
+371
+00:15:46,250 --> 00:15:49,310
+<font face="方正黑体_GBK" size="20">那里好像是个很美的国家
+<font face="微软雅黑"><font size="14">Oh, that's supposed to be a beautiful country.</font></font></font>
+
+372
+00:15:49,310 --> 00:15:51,440
+<font face="方正黑体_GBK" size="20">-很美的阳光沙滩  -我不知道
+<font face="微软雅黑"><font size="14">- Lovely beaches. - I wouldn't know.</font></font></font>
+
+373
+00:15:51,440 --> 00:15:53,940
+<font face="方正黑体_GBK" size="20">我们被逼着住进难民营
+<font face="微软雅黑"><font size="14">We were forced to live in a refugee camp,</font></font></font>
+
+374
+00:15:53,950 --> 00:15:56,810
+<font face="方正黑体_GBK" size="20">我们唯一能吃到的只有鸽子与老鼠
+<font face="微软雅黑"><font size="14">where the only thing we had to eat were pigeons and rats.</font></font></font>
+
+375
+00:15:56,810 --> 00:15:59,720
+<font face="方正黑体_GBK" size="20">这时候就要靠辣酱了
+<font face="微软雅黑"><font size="14">Ha! That's a job for hot sauce.</font></font></font>
+
+376
+00:16:00,990 --> 00:16:02,110
+<font face="方正黑体_GBK" size="20">最后
+<font face="微软雅黑"><font size="14">Finally,</font></font></font>
+
+377
+00:16:02,110 --> 00:16:03,970
+<font face="方正黑体_GBK" size="20">我们被允许来到美国
+<font face="微软雅黑"><font size="14">we were allowed to come to United States</font></font></font>
+
+378
+00:16:03,970 --> 00:16:05,790
+<font face="方正黑体_GBK" size="20">在德州加尔维斯顿重新开始
+<font face="微软雅黑"><font size="14">and start over in Galveston.</font></font></font>
+
+379
+00:16:05,800 --> 00:16:09,240
+<font face="方正黑体_GBK" size="20">我爸爸辛苦存钱  终于买下一艘捕虾船
+<font face="微软雅黑"><font size="14">My father saved money and bought his own shrimp boat.</font></font></font>
+
+380
+00:16:09,240 --> 00:16:11,580
+<font face="方正黑体_GBK" size="20">守得云开见月明  对吧
+<font face="微软雅黑"><font size="14">There's a happy ending. Huh?</font></font></font>
+
+381
+00:16:11,580 --> 00:16:13,460
+<font face="方正黑体_GBK" size="20">孩子们看  当生活困难重重
+<font face="微软雅黑"><font size="14">See, kids? When the going gets tough,</font></font></font>
+
+382
+00:16:13,470 --> 00:16:15,730
+<font face="方正黑体_GBK" size="20">-大美利坚会伸出援手  -的确是
+<font face="微软雅黑"><font size="14">- America provides. - It did.</font></font></font>
+
+383
+00:16:15,730 --> 00:16:18,730
+<font face="方正黑体_GBK" size="20">直到极端白人至上组织烧了我家的船
+<font face="微软雅黑"><font size="14">Until the Ku Klux Klan burned our boat</font></font></font>
+
+384
+00:16:18,740 --> 00:16:20,700
+<font face="方正黑体_GBK" size="20">还把我们赶跑
+<font face="微软雅黑"><font size="14">and chased us away.</font></font></font>
+
+385
+00:16:20,960 --> 00:16:22,970
+<font face="方正黑体_GBK" size="20">要试试说这一段有何美好之处吗
+<font face="微软雅黑"><font size="14">You gonna put a good spin on that one?</font></font></font>
+
+386
+00:16:22,970 --> 00:16:24,530
+<font face="方正黑体_GBK" size="20">所以我们搬来了梅德福
+<font face="微软雅黑"><font size="14">So we came to Medford</font></font></font>
+
+387
+00:16:24,540 --> 00:16:26,660
+<font face="方正黑体_GBK" size="20">然后开了一家便利店
+<font face="微软雅黑"><font size="14">and opened up a convenience store.</font></font></font>
+
+388
+00:16:26,660 --> 00:16:29,280
+<font face="方正黑体_GBK" size="20">我父母一天工作16小时
+<font face="微软雅黑"><font size="14">My parents work 16 hours a day,</font></font></font>
+
+389
+00:16:29,280 --> 00:16:31,240
+<font face="方正黑体_GBK" size="20">一周7天都不休息
+<font face="微软雅黑"><font size="14">seven days a week</font></font></font>
+
+390
+00:16:31,240 --> 00:16:33,250
+<font face="方正黑体_GBK" size="20">就为了挣一点微薄的钱
+<font face="微软雅黑"><font size="14">for very little money.</font></font></font>
+
+391
+00:16:38,680 --> 00:16:40,900
+<font face="方正黑体_GBK" size="20">这也太致郁了
+<font face="微软雅黑"><font size="14">Well, that was depressing.</font></font></font>
+
+392
+00:16:46,500 --> 00:16:48,770
+<font face="方正黑体_GBK" size="20">我不明白它为什么不能发射
+<font face="微软雅黑"><font size="14">I don't understand why it didn't launch.</font></font></font>
+
+393
+00:16:48,770 --> 00:16:50,170
+<font face="方正黑体_GBK" size="20">我也不懂
+<font face="微软雅黑"><font size="14">Me, neither.</font></font></font>
+
+394
+00:16:50,170 --> 00:16:53,520
+<font face="方正黑体_GBK" size="20">邪恶的纳粹科学家50年前就能了
+<font face="微软雅黑"><font size="14">Evil Nazi scientists did it 50 years ago.</font></font></font>
+
+395
+00:16:53,630 --> 00:16:55,420
+<font face="方正黑体_GBK" size="20">这能有多难啊
+<font face="微软雅黑"><font size="14">How hard could it be?</font></font></font>
+
+396
+00:16:59,950 --> 00:17:01,160
+<font face="方正黑体_GBK" size="20">有什么事吗
+<font face="微软雅黑"><font size="14">Can I help you?</font></font></font>
+
+397
+00:17:01,160 --> 00:17:03,680
+<font face="方正黑体_GBK" size="20">女士  抱歉打扰了  我们是联邦调查局
+<font face="微软雅黑"><font size="14">Sorry to bother you, ma'am. FBI.</font></font></font>
+
+398
+00:17:03,680 --> 00:17:06,240
+<font face="方正黑体_GBK" size="20">我们想找谢尔顿·李·库珀
+<font face="微软雅黑"><font size="14">We're looking for a Sheldon Lee Cooper.</font></font></font>
+
+399
+00:17:06,860 --> 00:17:07,820
+<font face="方正黑体_GBK" size="20">乔治
+<font face="微软雅黑"><font size="14">George!</font></font></font>
+
+400
+00:17:07,820 --> 00:17:09,530
+<font face="方正黑体_GBK" size="20">我在蹲坑呢
+<font face="微软雅黑"><font size="14">I'm on the can.</font></font></font>
+
+401
+00:17:09,530 --> 00:17:11,170
+<font face="方正黑体_GBK" size="20">现在
+<font face="微软雅黑"><font size="14">Now!</font></font></font>
+
+402
+00:17:12,730 --> 00:17:15,220
+<font face="方正黑体_GBK" size="20">-怎么了  -这两位先生是联邦调查局的
+<font face="微软雅黑"><font size="14">- What? - These gentlemen are with the FBI.</font></font></font>
+
+403
+00:17:15,220 --> 00:17:17,250
+<font face="方正黑体_GBK" size="20">他们想找谢尔顿谈话
+<font face="微软雅黑"><font size="14">They want to talk to Sheldon.</font></font></font>
+
+404
+00:17:17,700 --> 00:17:18,860
+<font face="方正黑体_GBK" size="20">什么
+<font face="微软雅黑"><font size="14">What?</font></font></font>
+
+405
+00:17:18,860 --> 00:17:20,010
+<font face="方正黑体_GBK" size="20">我们...
+<font face="微软雅黑"><font size="14">We... Uh...</font></font></font>
+
+406
+00:17:20,010 --> 00:17:22,090
+<font face="方正黑体_GBK" size="20">你们肯定是哪里误会了
+<font face="微软雅黑"><font size="14">Y-You fellas must have made a mistake.</font></font></font>
+
+407
+00:17:22,100 --> 00:17:23,310
+<font face="方正黑体_GBK" size="20">谢尔顿才9岁
+<font face="微软雅黑"><font size="14">Sheldon's nine.</font></font></font>
+
+408
+00:17:23,310 --> 00:17:24,800
+<font face="方正黑体_GBK" size="20">某个住在这个地址的人
+<font face="微软雅黑"><font size="14">Well, someone living at this address</font></font></font>
+
+409
+00:17:24,800 --> 00:17:27,190
+<font face="方正黑体_GBK" size="20">近期曾试图打给加拿大的矿场
+<font face="微软雅黑"><font size="14">recently called a mining operation in Canada</font></font></font>
+
+410
+00:17:27,190 --> 00:17:28,890
+<font face="方正黑体_GBK" size="20">想要买铀
+<font face="微软雅黑"><font size="14">and tried to buy uranium.</font></font></font>
+
+411
+00:17:28,890 --> 00:17:30,200
+<font face="方正黑体_GBK" size="20">可能真的不是误会
+<font face="微软雅黑"><font size="14">Okay, maybe it's not a mistake.</font></font></font>
+
+412
+00:17:30,200 --> 00:17:32,300
+<font face="方正黑体_GBK" size="20">这不可能啦
+<font face="微软雅黑"><font size="14">It's ridiculous.</font></font></font>
+
+413
+00:17:32,300 --> 00:17:34,090
+<font face="方正黑体_GBK" size="20">我们去问问他吧
+<font face="微软雅黑"><font size="14">Let's just go talk to him.</font></font></font>
+
+414
+00:17:34,090 --> 00:17:36,170
+<font face="方正黑体_GBK" size="20">他就是个一个小小小不点而已
+<font face="微软雅黑"><font size="14">He's just a little, itty-bitty thing.</font></font></font>
+
+415
+00:17:36,180 --> 00:17:37,850
+<font face="方正黑体_GBK" size="20">真的  他人畜无害
+<font face="微软雅黑"><font size="14">Really, he's harmless.</font></font></font>
+
+416
+00:17:41,940 --> 00:17:43,950
+<font face="方正黑体_GBK" size="20">对不起
+<font face="微软雅黑"><font size="14">Sorry!</font></font></font>
+
+417
+00:17:44,300 --> 00:17:46,090
+<font face="方正黑体_GBK" size="20">他在车库里呢
+<font face="微软雅黑"><font size="14">He's in the garage.</font></font></font>
+

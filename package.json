@@ -1,6 +1,6 @@
 {
   "name": "wordmaster",
-  "version": "1.0.0",
+  "version": "1.6.1",
   "description": "英语默写背单词应用",
   "main": "app/main.js",
   "scripts": {
@@ -17,6 +17,7 @@
     "abc:coverage": "node scripts/merge-abc-candidate-coverage.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "nodemailer": "^10.6.0"
   }
 }

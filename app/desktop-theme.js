@@ -21,7 +21,7 @@ function install(app, options={}) {
  app.get('/api/desktop/theme',(_req,res)=>res.set('Cache-Control','no-store').json({available:theme!==undefined,theme:theme??null}));
  app.post('/api/desktop/theme',(req,res)=>{
   // The publisher is WordMaster itself, never a remote website.
-  if(req.get('origin')!==`${req.protocol}://${req.get('host')}`) return res.sendStatus(403);
+  if(options.checkOrigin!==false&&req.get('origin')!==`${req.protocol}://${req.get('host')}`) return res.sendStatus(403);
   const next=validateTheme(req.body?.theme);
   if(next===undefined)return res.status(400).json({error:'主题格式不正确'});
   try {

@@ -49,7 +49,7 @@ function create(db){
  }
  return {summary,collect};
 }
-function install(app,db,{directory=path.join(__dirname,'../static/practice')}={}){
+function install(app,db,{directory=path.join(__dirname,'../static/practice'),checkOrigin=true}={}){
  const store=create(db),available=()=>fs.existsSync(path.join(directory,'index.html'));
  app.get('/api/desktop/training',(_req,res)=>res.set('Cache-Control','no-store').json({available:available(),url:'/practice/',vocabulary:store.summary()}));
  app.get('/api/desktop/training/dictionary',(req,res)=>{
@@ -60,7 +60,7 @@ function install(app,db,{directory=path.join(__dirname,'../static/practice')}={}
   res.set('Cache-Control','no-store').json({entry:row?{word:row.headword||row.word,translation:row.meaning,phonetic:row.phonetic,pos:row.pos,tag:'墨词 · '+row.book_name}:null});
  });
  app.post('/api/desktop/training/vocabulary',(req,res)=>{
-  if(req.get('origin')!==`${req.protocol}://${req.get('host')}`)return res.sendStatus(403);
+  if(checkOrigin&&req.get('origin')!==`${req.protocol}://${req.get('host')}`)return res.sendStatus(403);
   try{res.set('Cache-Control','no-store').json(store.collect(req.body?.entries));}
   catch(error){res.status(400).json({error:error.message});}
  });

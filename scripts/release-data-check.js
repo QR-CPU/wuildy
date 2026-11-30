@@ -1,5 +1,5 @@
 'use strict';
-// Release migration checks allow only known empty metadata tables and preserve every existing row.
+// Release migration checks allow only reviewed schema additions and preserve every existing row.
 const {createHash}=require('node:crypto');
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const quote=name=>'"'+name.replaceAll('"','""')+'"';
@@ -9,18 +9,22 @@ function snapshot(db){
 }
 const newTables={book_history:['book_id','replacement_book_id','reason_json','original_plan_json','archived_at'],word_answer_policies:['word_id','policy_json','content_sha256'],desktop_daily_workload:['day','book_id','review_ids_json','new_target','catchup_until','forecast_json','deferred_ids_json','initial_new_ids_json','created_at']};
 function verifyUpgrade(before,after){
- if(![11,12,13].includes(before.version)||![12,13].includes(after.version)||after.version<before.version)throw new Error('Unexpected release schema transition');
+ if(![11,12,13,14].includes(before.version)||![12,13,14].includes(after.version)||after.version<before.version)throw new Error('Unexpected release schema transition');
  const old=new Map(before.tables.map(t=>[t.name,t])),next=new Map(after.tables.map(t=>[t.name,t]));
  for(const [name,table]of old){
-  const updated=next.get(name);if(!updated||table.sql!==updated.sql||hash(table.columns)!==hash(updated.columns))throw new Error('Existing table structure changed: '+name);
-  const expected=name==='schema_meta'?table.rows.map(row=>row.id===1?{...row,schema_version:after.version}:row):table.rows;
+  const updated=next.get(name);
+  const addsFamiliarMark=name==='progress'&&before.version<14&&after.version>=14;
+  const expectedSql=addsFamiliarMark?table.sql.replace(/\)(\s*)$/, ', familiar_mark TEXT)$1'):table.sql;
+  const expectedColumns=addsFamiliarMark?[...table.columns,{cid:table.columns.length,name:'familiar_mark',type:'TEXT',notnull:0,dflt_value:null,pk:0}]:table.columns;
+  if(!updated||expectedSql!==updated.sql||hash(expectedColumns)!==hash(updated.columns))throw new Error('Existing table structure changed: '+name);
+  const expected=name==='schema_meta'?table.rows.map(row=>row.id===1?{...row,schema_version:after.version}:row):addsFamiliarMark?table.rows.map(row=>({...row,familiar_mark:null})):table.rows;
   if(hash(expected)!==hash(updated.rows))throw new Error('Existing rows changed: '+name);
  }
  for(const [name,table]of next)if(!old.has(name)){
-  const allowed=name==='desktop_daily_workload'?before.version<13&&after.version===13:before.version===11;
+  const allowed=name==='desktop_daily_workload'?before.version<13&&after.version>=13:before.version===11;
   if(!allowed||!newTables[name]||table.rows.length||JSON.stringify(table.columns.map(c=>c.name))!==JSON.stringify(newTables[name]))throw new Error('Unexpected added table or rows: '+name);
  }
- for(const name of Object.keys(newTables).filter(n=>n!=='desktop_daily_workload'||after.version===13))if(!next.has(name))throw new Error('Migration table missing: '+name);
+ for(const name of Object.keys(newTables).filter(n=>n!=='desktop_daily_workload'||after.version>=13))if(!next.has(name))throw new Error('Migration table missing: '+name);
  return {from_schema:before.version,to_schema:after.version,existing_tables_checked:old.size,existing_rows_unchanged:true,new_tables_empty:Object.keys(newTables).filter(name=>next.has(name)&&!old.has(name))};
 }
 function patchedRows(table,patches,key,fields){
@@ -30,7 +34,7 @@ function patchedRows(table,patches,key,fields){
  if(seen.size!==byId.size)throw Error('Reviewed content update identity missing');return rows;
 }
 function verifyContentUpdate(before,after,{words=[],builds=[]}={}){
- if(![12,13].includes(before.version)||after.version!==before.version)throw Error('Content update must follow schema migration');
+ if(![12,13,14].includes(before.version)||after.version!==before.version)throw Error('Content update must follow schema migration');
  const old=new Map(before.tables.map(t=>[t.name,t])),next=new Map(after.tables.map(t=>[t.name,t]));
  if(old.size!==next.size||!old.has('words')||!old.has('vocabulary_builds'))throw Error('Content update changed table identities');
  for(const [name,table]of old){const updated=next.get(name);if(!updated||table.sql!==updated.sql||hash(table.columns)!==hash(updated.columns))throw Error('Content update changed table structure: '+name);
