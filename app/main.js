@@ -32,6 +32,7 @@ function createApp(store, {databasePath = defaultDatabasePath(), hosted = false}
    return BattlePool.preparePool(VocabularyHistory.policies(rows));
   }
   const ChapterEnding=require('./chapter-ending').createChapterEnding(db,Campaign,adventurePool,getDatabaseInstanceId);
+  const WorldSystem=require('./world-system').createWorldSystem(db);
 
   const app = express();
   if (hosted) app.set('trust proxy', 'loopback');
@@ -81,6 +82,92 @@ function createApp(store, {databasePath = defaultDatabasePath(), hosted = false}
   app.get('/api/adventure/pool', (req, res) => {
     const words=adventurePool();
     res.set('Cache-Control','no-store').json({instanceId:getDatabaseInstanceId(),words,available:words.length,minimum:10});
+  });
+
+  // ---- 多世界闯关、四级抽卡与 Steam 式累加成就（桌面端专用）----
+  app.get('/api/desktop/worlds', (req, res) => {
+    try {
+      const bookId = req.query.bookId ? Number(req.query.bookId) : null;
+      res.set('Cache-Control', 'no-store').json(WorldSystem.listWorlds(bookId));
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  app.get('/api/desktop/worlds/:worldId', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      const bookId = req.query.bookId ? Number(req.query.bookId) : null;
+      res.set('Cache-Control', 'no-store').json(WorldSystem.getWorldState(worldId, bookId));
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  app.get('/api/desktop/worlds/:worldId/stages/:stageNo/quiz', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      const stageNo = Number(req.params.stageNo);
+      const bookId = req.query.bookId ? Number(req.query.bookId) : null;
+      res.set('Cache-Control', 'no-store').json(WorldSystem.getStageQuiz(worldId, stageNo, bookId));
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  app.post('/api/desktop/worlds/:worldId/stages/:stageNo/complete', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      const stageNo = Number(req.params.stageNo);
+      const result = WorldSystem.completeStage(worldId, stageNo, req.body || {});
+      res.json(result);
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  app.post('/api/desktop/worlds/:worldId/books/:bookId/bind', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      res.json(WorldSystem.bindBookToWorld(Number(req.params.bookId), worldId));
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  app.get('/api/desktop/worlds/:worldId/cards', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      res.set('Cache-Control', 'no-store').json(WorldSystem.getCardsState(worldId));
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  app.post('/api/desktop/worlds/:worldId/cards/draw', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      const simulate = Boolean(req.body?.simulate);
+      const result = WorldSystem.drawCard(worldId, { simulate });
+      if (!result.ok) return res.status(result.status || 400).json({ error: result.error });
+      res.json(result);
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  app.get('/api/desktop/achievements', (_req, res) => {
+    try {
+      res.set('Cache-Control', 'no-store').json(WorldSystem.getAchievementsState());
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
   });
 
   const q = {

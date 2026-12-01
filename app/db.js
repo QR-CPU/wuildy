@@ -250,6 +250,107 @@ function createDatabase(databasePath) {
         ensureColumn('progress', 'familiar_mark', 'TEXT');
       },
     },
+    {
+      version: 15,
+      name: 'multi-world stages, tiered cards, pity state, and cumulative achievements',
+      up() {
+        db.exec(`
+        CREATE TABLE IF NOT EXISTS worlds (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          subtitle TEXT DEFAULT '',
+          theme TEXT DEFAULT 'ink-scroll',
+          description TEXT DEFAULT '',
+          map_asset TEXT DEFAULT '',
+          companion_asset TEXT DEFAULT '',
+          stage_count INTEGER NOT NULL DEFAULT 14,
+          created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+        );
+        CREATE TABLE IF NOT EXISTS world_books (
+          world_id TEXT NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
+          book_id INTEGER NOT NULL REFERENCES wordbooks(id) ON DELETE CASCADE,
+          is_default INTEGER NOT NULL DEFAULT 0,
+          easter_egg_json TEXT NOT NULL DEFAULT '{}',
+          created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          PRIMARY KEY (world_id, book_id)
+        );
+        CREATE TABLE IF NOT EXISTS world_stage_progress (
+          world_id TEXT NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
+          stage_no INTEGER NOT NULL,
+          book_id INTEGER,
+          rounds_done INTEGER NOT NULL DEFAULT 1,
+          total_answered INTEGER NOT NULL DEFAULT 0,
+          first_correct INTEGER NOT NULL DEFAULT 0,
+          wrong_count INTEGER NOT NULL DEFAULT 0,
+          comment_tier TEXT DEFAULT 'minor',
+          comment_text TEXT DEFAULT '',
+          cleared_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          PRIMARY KEY (world_id, stage_no)
+        );
+        CREATE TABLE IF NOT EXISTS world_card_collection (
+          world_id TEXT NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
+          card_slug TEXT NOT NULL,
+          count INTEGER NOT NULL DEFAULT 1,
+          first_earned_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          last_earned_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          PRIMARY KEY (world_id, card_slug)
+        );
+        CREATE TABLE IF NOT EXISTS world_card_draws (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          world_id TEXT NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
+          day TEXT NOT NULL,
+          card_slug TEXT NOT NULL,
+          rarity TEXT NOT NULL,
+          is_duplicate INTEGER NOT NULL DEFAULT 0,
+          new_count INTEGER NOT NULL DEFAULT 1,
+          pity_sr_before INTEGER NOT NULL DEFAULT 0,
+          pity_ur_before INTEGER NOT NULL DEFAULT 0,
+          created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_world_card_draws_world_day ON world_card_draws(world_id, day);
+        CREATE TABLE IF NOT EXISTS world_pity_state (
+          world_id TEXT PRIMARY KEY REFERENCES worlds(id) ON DELETE CASCADE,
+          since_sr INTEGER NOT NULL DEFAULT 0,
+          since_ur INTEGER NOT NULL DEFAULT 0,
+          total_draws INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS user_achievements (
+          achievement_id TEXT PRIMARY KEY,
+          world_id TEXT NOT NULL DEFAULT 'global',
+          progress_value INTEGER NOT NULL DEFAULT 0,
+          unlocked_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+        );
+        `);
+      },
+    },
+    {
+      version: 16,
+      name: 'per-book world stage progress for adaptive multi-world binding',
+      up() {
+        db.exec(`
+        CREATE TABLE IF NOT EXISTS world_book_stage_progress (
+          world_id TEXT NOT NULL REFERENCES worlds(id) ON DELETE CASCADE,
+          book_id INTEGER NOT NULL REFERENCES wordbooks(id) ON DELETE CASCADE,
+          stage_no INTEGER NOT NULL,
+          rounds_done INTEGER NOT NULL DEFAULT 1,
+          total_answered INTEGER NOT NULL DEFAULT 0,
+          first_correct INTEGER NOT NULL DEFAULT 0,
+          wrong_count INTEGER NOT NULL DEFAULT 0,
+          comment_tier TEXT DEFAULT 'minor',
+          comment_text TEXT DEFAULT '',
+          cleared_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+          PRIMARY KEY (world_id, book_id, stage_no)
+        );
+        INSERT OR IGNORE INTO world_book_stage_progress
+          (world_id, book_id, stage_no, rounds_done, total_answered, first_correct, wrong_count, comment_tier, comment_text, cleared_at, updated_at)
+        SELECT world_id, book_id, stage_no, rounds_done, total_answered, first_correct, wrong_count, comment_tier, comment_text, cleared_at, updated_at
+        FROM world_stage_progress
+        WHERE book_id IS NOT NULL AND EXISTS (SELECT 1 FROM wordbooks b WHERE b.id = world_stage_progress.book_id);
+        `);
+      },
+    },
   ];
 
   for (const migration of migrations) {

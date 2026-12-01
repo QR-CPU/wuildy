@@ -1,0 +1,354 @@
+'use strict';
+
+(function initWorldGallery() {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RARITY_LABEL = { N: 'N · 素宣纯墨', R: 'R · 暖宣浅绛', SR: 'SR · 细绢青绿', UR: 'UR · 洒金泥金' };
+
+  const WorldCards = {
+    mode: 'world1', // 'world1' | 'legacy'
+    filter: 'all',  // 'all' | 'UR' | 'SR' | 'R' | 'N' | 'wuyue' | 'cat-chronicle'
+    previewAll: false,
+    data: null,
+
+    async render() {
+      const mount = document.getElementById('world1CardsSection');
+      const legacyHero = document.getElementById('cardsNormalHero');
+      const legacyStyle = document.querySelector('.card-gallery-style');
+      const legacyChapters = document.getElementById('journalChapters');
+      const legacyHeading = document.getElementById('journalAlbumHeading');
+      const legacyGrid = document.getElementById('cardsGrid');
+      const switcher = document.getElementById('worldCardsSwitcher');
+
+      if (!mount || !switcher) return;
+      switcher.hidden = false;
+      switcher.querySelectorAll('[data-world-mode]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.worldMode === this.mode));
+      });
+
+      const showW1 = this.mode === 'world1';
+      mount.hidden = !showW1;
+      if (legacyHero) legacyHero.classList.toggle('hidden', showW1);
+      if (legacyStyle) legacyStyle.classList.toggle('hidden', showW1);
+      if (legacyChapters) legacyChapters.classList.toggle('hidden', showW1);
+      if (legacyHeading) legacyHeading.classList.toggle('hidden', showW1);
+      if (legacyGrid) legacyGrid.classList.toggle('hidden', showW1);
+
+      if (!showW1) return;
+
+      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在展开《山河补墨》图鉴……</p>';
+      try {
+        const res = await fetch('/api/desktop/worlds/world1/cards', { cache: 'no-store' });
+        if (!res.ok) throw new Error('第一世界卡册读取失败');
+        this.data = await res.json();
+        this.paint();
+      } catch (err) {
+        mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
+      }
+    },
+
+    paint() {
+      const mount = document.getElementById('world1CardsSection');
+      const d = this.data;
+      if (!mount || !d) return;
+      const q = d.quota;
+
+      const filtered = d.cards.filter(c => {
+        if (this.filter === 'all') return true;
+        if (['UR', 'SR', 'R', 'N'].includes(this.filter)) return c.rarity === this.filter;
+        return c.series === this.filter;
+      });
+
+      const wuyue = d.series.find(s => s.id === 'wuyue') || { owned: 0, total: 5 };
+      const cats = d.series.find(s => s.id === 'cat-chronicle') || { owned: 0, total: 3 };
+
+      mount.innerHTML = `
+        <section class="w1-gallery-hero">
+          <div>
+            <p class="w1-gallery-kicker">WORLD 01 · 山河补墨卡池（纯收集观赏，不干涉关卡与复习）</p>
+            <h2>山河补墨 · 四级水墨图鉴</h2>
+            <div class="w1-gallery-stats">
+              <div class="w1-stat-box"><span>图鉴进度</span><strong>${d.uniqueOwned} / ${d.totalCards}</strong></div>
+              <div class="w1-stat-box"><span>可抽次数</span><strong style="color:#b43a2f">${q.availableDraws} 次</strong></div>
+              <div class="w1-stat-box"><span>每 10 词进度</span><strong>${q.progressInCurrentTen} / ${q.wordsPerDraw}</strong></div>
+              <div class="w1-stat-box"><span>今日已抽</span><strong>${q.todayUsed} / ${q.dailyCap}</strong></div>
+            </div>
+            <p class="w1-pity-line">
+              概率：N 60% · R 26% · SR 11% · UR 3% ｜ 软保底：距 SR+ 还差 <strong>${q.pity.srPityRemaining}</strong> 抽，距 UR 还差 <strong>${q.pity.urPityRemaining}</strong> 抽 ｜ 可重复抽卡逐层解锁更深文案
+            </p>
+          </div>
+          <div class="w1-draw-actions">
+            <button type="button" class="w1-draw-primary" id="w1RealDrawBtn" ${q.availableDraws > 0 ? '' : 'disabled'}>
+              ${q.availableDraws > 0 ? `✦ 落墨抽卡（余 ${q.availableDraws} 抽）` : `再答对 ${q.wordsToNext} 词可抽`}
+            </button>
+            <button type="button" class="w1-draw-secondary" id="w1SimDrawBtn">试抽体验一次（不保存）</button>
+            <button type="button" class="w1-draw-secondary" id="w1PreviewAllBtn">${this.previewAll ? '退出全图鉴预览' : '预览全部 33 张卡面'}</button>
+          </div>
+        </section>
+
+        <div class="w1-filter-bar">
+          <div class="w1-filter-pills">
+            <button type="button" class="w1-filter-pill" data-w1-filter="all" aria-pressed="${this.filter === 'all'}">全部 (${d.totalCards})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="UR" aria-pressed="${this.filter === 'UR'}">UR 泥金 (${d.rarityCounts.UR}/${d.rarityTotals.UR})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="SR" aria-pressed="${this.filter === 'SR'}">SR 青绿 (${d.rarityCounts.SR}/${d.rarityTotals.SR})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="R" aria-pressed="${this.filter === 'R'}">R 浅绛 (${d.rarityCounts.R}/${d.rarityTotals.R})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="N" aria-pressed="${this.filter === 'N'}">N 纯墨 (${d.rarityCounts.N}/${d.rarityTotals.N})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="wuyue" aria-pressed="${this.filter === 'wuyue'}">五岳系列 (${wuyue.owned}/${wuyue.total})</button>
+            <button type="button" class="w1-filter-pill" data-w1-filter="cat-chronicle" aria-pressed="${this.filter === 'cat-chronicle'}">宣纸猫影 (${cats.owned}/${cats.total})</button>
+          </div>
+        </div>
+
+        <div class="w1-card-grid">
+          ${filtered.map(c => {
+            const shownOwned = c.owned || this.previewAll;
+            const dots = Array.from({ length: c.totalLayers }, (_, idx) =>
+              `<i class="${idx < c.unlockedLayers ? 'is-open' : ''}"></i>`
+            ).join('');
+            return `
+              <button type="button" class="w1-card${shownOwned ? '' : ' is-locked'}" data-rarity="${esc(c.rarity)}" data-w1-slug="${esc(c.slug)}">
+                <div class="w1-card-art">
+                  <img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">
+                  <span class="w1-rarity-badge" data-rarity="${esc(c.rarity)}">${esc(c.rarity)}</span>
+                  ${c.count > 0 ? `<span class="w1-count-badge">×${c.count}</span>` : ''}
+                </div>
+                <div class="w1-card-meta">
+                  <strong>${shownOwned ? esc(c.title) : '未收集 · ' + esc(c.title)}</strong>
+                  <small>
+                    <span>${esc(c.category)}${c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</span>
+                    <span class="w1-layer-dots" title="重复抽到解锁更深描述">${dots}</span>
+                  </small>
+                </div>
+              </button>`;
+          }).join('')}
+        </div>`;
+
+      mount.querySelectorAll('[data-w1-filter]').forEach(btn => {
+        btn.onclick = () => { this.filter = btn.dataset.w1Filter; this.paint(); };
+      });
+      mount.querySelectorAll('[data-w1-slug]').forEach(btn => {
+        btn.onclick = () => this.openCardDetail(btn.dataset.w1Slug);
+      });
+      document.getElementById('w1RealDrawBtn')?.addEventListener('click', () => this.doDraw(false));
+      document.getElementById('w1SimDrawBtn')?.addEventListener('click', () => this.doDraw(true));
+      document.getElementById('w1PreviewAllBtn')?.addEventListener('click', () => {
+        this.previewAll = !this.previewAll;
+        this.paint();
+      });
+    },
+
+    async doDraw(simulate) {
+      const res = await fetch('/api/desktop/worlds/world1/cards/draw', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ simulate }),
+      });
+      const r = await res.json();
+      if (!res.ok) {
+        alert(r.error || '抽卡失败');
+        return;
+      }
+      if (!simulate) {
+        const reload = await fetch('/api/desktop/worlds/world1/cards', { cache: 'no-store' });
+        if (reload.ok) this.data = await reload.json();
+        this.paint();
+      }
+      this.openDrawResult(r);
+    },
+
+    openDrawResult(r) {
+      const c = r.card;
+      const modal = document.getElementById('cardModal');
+      const reveal = document.getElementById('cardReveal');
+      if (!modal || !reveal) return;
+
+      const achHtml = (r.newlyUnlockedAchievements || []).length
+        ? `<div style="margin:12px 0;padding:10px 12px;border-radius:10px;background:rgba(169,130,55,0.14);border:1px solid rgba(169,130,55,0.35);font-size:13px">
+            ${r.newlyUnlockedAchievements.map(a => `<div>🏅 <strong>解锁成就：${esc(a.name)}</strong>（${esc(a.rarityTier.label)}）</div>`).join('')}
+           </div>`
+        : '';
+
+      reveal.innerHTML = `
+        <article class="w1-modal-detail">
+          <div class="w1-modal-detail-art" style="border-color:${c.rarity === 'UR' ? '#c59638' : c.rarity === 'SR' ? '#387a7e' : c.rarity === 'R' ? '#a47943' : '#777'}">
+            <img src="${esc(c.image)}" alt="${esc(c.title)}">
+          </div>
+          <div>
+            <p style="margin:0 0 4px;font-size:12px;color:#b43a2f;letter-spacing:0.08em">
+              ${r.simulated ? '试抽体验 · 不写入记录' : (r.isDuplicate ? `重复收录 · 已拥有 ×${r.newCount}` : '新卡收入 · 第一世界《山河补墨》')}
+              ${r.pityTriggered ? ` · 触发 ${esc(r.pityTriggered)} 保底！` : ''}
+            </p>
+            <h2 style="margin:4px 0 8px;font-family:'Noto Serif SC',serif;font-size:24px">${esc(c.title)}</h2>
+            <p style="margin:0 0 12px;font-size:13px;color:#6b655c">
+              <strong>${esc(RARITY_LABEL[c.rarity] || c.rarity)}</strong> · ${esc(c.category)}${c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}
+            </p>
+            <blockquote style="margin:0 0 14px;padding:12px 14px;background:#fff;border-left:3px solid #b43a2f;border-radius:8px;font-size:15px">
+              ${esc(c.flavor)}
+            </blockquote>
+            ${r.layerUnlocked && r.newlyUnlockedLayerText ? `
+              <div style="padding:10px 12px;border-radius:10px;background:rgba(180,58,47,0.08);border:1px solid rgba(180,58,47,0.28);font-size:13.5px;margin-bottom:12px">
+                <strong>✦ 重复解锁新层次：</strong>${esc(r.newlyUnlockedLayerText)}
+              </div>` : ''}
+            ${achHtml}
+            <div style="display:flex;gap:10px;margin-top:16px">
+              <button type="button" class="w1-draw-primary" id="w1RevealClose" style="padding:10px 20px;font-size:14px">收入图鉴</button>
+              <button type="button" class="w1-draw-secondary" id="w1RevealAgain">${r.simulated ? '再试抽一次' : '再抽一张'}</button>
+            </div>
+          </div>
+        </article>`;
+
+      modal.classList.remove('hidden');
+      document.getElementById('w1RevealClose').onclick = () => modal.classList.add('hidden');
+      document.getElementById('w1RevealAgain').onclick = () => this.doDraw(r.simulated);
+    },
+
+    openCardDetail(slug) {
+      const c = this.data?.cards?.find(x => x.slug === slug);
+      if (!c) return;
+      const modal = document.getElementById('cardModal');
+      const reveal = document.getElementById('cardReveal');
+      if (!modal || !reveal) return;
+      const shownOwned = c.owned || this.previewAll;
+      const thresholds = [2, 3, 5];
+
+      reveal.innerHTML = `
+        <article class="w1-modal-detail">
+          <div class="w1-modal-detail-art">
+            <img src="${esc(c.image)}" alt="${esc(c.title)}" style="${shownOwned ? '' : 'filter:grayscale(1) opacity(0.35)'}">
+          </div>
+          <div>
+            <p style="margin:0 0 4px;font-size:12px;color:#8c281f">${esc(RARITY_LABEL[c.rarity] || c.rarity)} · ${esc(c.category)}${c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</p>
+            <h2 style="margin:4px 0 8px;font-family:'Noto Serif SC',serif;font-size:24px">${esc(c.title)}</h2>
+            <p style="margin:0 0 12px;font-size:13px;color:#6b655c">
+              ${c.owned ? `已收集 ×${c.count} 张 · 解锁 ${c.unlockedLayers}/${c.totalLayers} 层深读` : (this.previewAll ? '预览模式 · 尚未真实收集' : '尚未收集 · 每学 10 词可抽一次')}
+            </p>
+            <blockquote style="margin:0 0 12px;padding:12px 14px;background:#fff;border-left:3px solid #1e1d1a;border-radius:8px;font-size:14.5px">
+              ${shownOwned ? esc(c.flavor) : '收进图鉴后显现题句。'}
+            </blockquote>
+            ${shownOwned && c.senses ? `<p style="margin:0 0 10px;font-size:13px;color:#5b564e"><strong>感官札记：</strong>${esc(c.senses)}</p>` : ''}
+            <div class="w1-layers-list">
+              ${(c.detail_layers || []).map((layerText, i) => {
+                const need = thresholds[i] || (i + 2);
+                const open = i < c.unlockedLayers || this.previewAll;
+                return `<div class="w1-layer-item${open ? '' : ' is-locked'}">
+                  <strong style="font-size:12px;display:block;margin-bottom:3px">第 ${i + 1} 层深读（累计抽到 ${need} 张解锁）</strong>
+                  ${open ? esc(layerText) : `还差 ${Math.max(1, need - c.count)} 张即可揭开这一层。`}
+                </div>`;
+              }).join('')}
+            </div>
+            <button type="button" class="w1-draw-secondary" id="w1DetailClose">关闭详情</button>
+          </div>
+        </article>`;
+
+      modal.classList.remove('hidden');
+      document.getElementById('w1DetailClose').onclick = () => modal.classList.add('hidden');
+    },
+  };
+
+  const AchievementsView = {
+    category: 'all',
+    data: null,
+
+    async render() {
+      const mount = document.getElementById('achievementsMount');
+      if (!mount) return;
+      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在核对累加成就……</p>';
+      try {
+        const res = await fetch('/api/desktop/achievements', { cache: 'no-store' });
+        if (!res.ok) throw new Error('成就读取失败');
+        this.data = await res.json();
+        this.paint();
+      } catch (err) {
+        mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
+      }
+    },
+
+    paint() {
+      const mount = document.getElementById('achievementsMount');
+      const d = this.data;
+      if (!mount || !d) return;
+
+      const list = d.items.filter(i => {
+        if (this.category === 'all') return true;
+        if (this.category === 'global') return i.scope === 'global';
+        if (this.category === 'world1') return i.scope === 'world1';
+        if (this.category === 'book_world') return i.scope === 'book_world';
+        if (this.category === 'coming_soon') return false;
+        return i.category === this.category;
+      });
+      const filterTabs = [
+        { key: 'all', label: `全部 (${d.total})` },
+        { key: 'global', label: '通用成长' },
+        { key: 'world1', label: '世界 01 · 山河补墨' },
+        { key: 'book_world', label: '词书 × 世界联动' },
+        { key: '隐藏', label: '隐藏彩蛋' },
+        { key: 'coming_soon', label: '更多世界 · 敬请期待' },
+      ];
+      mount.innerHTML = `
+        <section class="ach-hero">
+          <div>
+            <p class="w1-gallery-kicker">MULTI-WORLD CUMULATIVE ACHIEVEMENTS</p>
+            <h1>墨词成就墙</h1>
+            <p style="margin:0;color:#5b564e;font-size:13.5px">三层累加成就：通用学习 + 世界专属 + 每本「词书 × 世界」定制勋章（不同词书适配不同关数与专属成就）</p>
+          </div>
+          <div class="w1-stat-box">
+            <span>已点亮成就</span>
+            <strong style="color:#b43a2f">${d.unlocked} / ${d.total}</strong>
+          </div>
+        </section>
+
+        <div class="w1-filter-pills" style="margin-bottom:16px">
+          ${filterTabs.map(tab =>
+            `<button type="button" class="w1-filter-pill" data-ach-cat="${tab.key}" aria-pressed="${this.category === tab.key}">${tab.label}</button>`
+          ).join('')}
+        </div>
+
+        ${this.category === 'coming_soon' ? `
+          <div class="ach-coming-soon">
+            <strong>WORLD 02 / WORLD 03+ · 更多世界成就筹备中</strong>
+            <p>未来开放新世界后，每个世界都会拥有独立的世界探索成就与全新的「词书 × 世界」专属联动勋章，敬请期待！</p>
+          </div>
+        ` : `
+        <div class="ach-grid">
+          ${list.map(item => {
+            const pct = Math.min(100, Math.round((item.progress / Math.max(1, item.target)) * 100));
+            const scopeTag = item.scope === 'book_world'
+              ? `词书联动 · ${item.bookName || '自选词书'}`
+              : item.scope === 'world1'
+                ? '世界 01 · 山河补墨'
+                : '通用成长';
+            return `
+              <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}">
+                <div class="ach-card-top">
+                  <strong style="font-size:15.5px">${item.unlocked ? '🏅 ' : '🔒 '}${esc(item.name)}</strong>
+                  <span class="ach-tier" data-tier="${esc(item.rarityTier.key)}">${esc(item.rarityTier.label)}</span>
+                </div>
+                <p style="margin:0;font-size:13px;color:#5b564e">${esc(item.desc)}</p>
+                <div class="ach-progress-track"><span style="width:${pct}%"></span></div>
+                <small style="display:flex;justify-content:space-between;color:#7c776d;font-size:11.5px;gap:8px;flex-wrap:wrap">
+                  <span>${esc(scopeTag)} · 进度 ${item.progress} / ${item.target}</span>
+                  <span>${item.unlocked ? `已解锁 ${String(item.unlockedAt || '').slice(0, 10)}` : `参考解锁率 ${item.estRate}%`}</span>
+                </small>
+              </article>`;
+          }).join('')}
+        </div>`}`;
+
+      mount.querySelectorAll('[data-ach-cat]').forEach(btn => {
+        btn.onclick = () => { this.category = btn.dataset.achCat; this.paint(); };
+      });
+    },
+  };
+
+  window.MociWorldCards = WorldCards;
+  window.MociAchievementsView = AchievementsView;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const switcher = document.getElementById('worldCardsSwitcher');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        const btn = e.target.closest('[data-world-mode]');
+        if (!btn) return;
+        WorldCards.mode = btn.dataset.worldMode;
+        WorldCards.render();
+      });
+    }
+  });
+})();

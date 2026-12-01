@@ -1,0 +1,156 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const { createDatabase } = require('../app/db');
+const { createWorldSystem } = require('../app/world-system');
+const Catalog = require('../shared/world1-catalog');
+
+function createIsolatedStore(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wordmaster-world1-'));
+  const dbPath = path.join(dir, 'test.db');
+  const store = createDatabase(dbPath);
+  const { db } = store;
+  t.after(() => {
+    try { db.close(); } catch {}
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  const bookId = Number(db.prepare("INSERT INTO wordbooks (name, description, is_builtin) VALUES ('六级核心词汇', '测试词书', 1)").run().lastInsertRowid);
+  const insertWord = db.prepare('INSERT INTO words (book_id, word, headword, phonetic, pos, meaning) VALUES (?, ?, ?, ?, ?, ?)');
+  const sampleWords = [
+    ['serene', 'serene', '/səˈriːn/', 'adj.', '宁静的'],
+    ['lucid', 'lucid', '/ˈluːsɪd/', 'adj.', '清晰的'],
+    ['summit', 'summit', '/ˈsʌmɪt/', 'n.', '山顶'],
+    ['mist', 'mist', '/mɪst/', 'n.', '薄雾'],
+    ['ridge', 'ridge', '/rɪdʒ/', 'n.', '山脊'],
+    ['valley', 'valley', '/ˈvæli/', 'n.', '山谷'],
+    ['brook', 'brook', '/brʊk/', 'n.', '小溪'],
+    ['lantern', 'lantern', '/ˈlæntən/', 'n.', '灯笼'],
+    ['bamboo', 'bamboo', '/ˌbæmˈbuː/', 'n.', '竹子'],
+    ['scroll', 'scroll', '/skrəʊl/', 'n.', '长卷'],
+    ['inkstone', 'inkstone', '/ˈɪŋkstəʊn/', 'n.', '砚台'],
+    ['pavilion', 'pavilion', '/pəˈvɪljən/', 'n.', '凉亭'],
+  ];
+  for (const w of sampleWords) insertWord.run(bookId, ...w);
+  return { store, db, bookId, ws: createWorldSystem(db) };
+}
+
+test('all 33 World 1 cards, pure B&W scroll map, and transparent Little Ink Cat assets exist on disk', () => {
+  const staticRoot = path.resolve(__dirname, '..', 'static');
+  assert.equal(Catalog.CARDS.length, 33);
+  assert.equal(Catalog.STAGES.length, 14);
+  assert.ok(fs.existsSync(path.join(staticRoot, Catalog.WORLD.mapAsset.replace(/^\//, ''))));
+  assert.ok(fs.existsSync(path.join(staticRoot, Catalog.WORLD.companionAsset.replace(/^\//, ''))));
+  for (const card of Catalog.CARDS) {
+    const filePath = path.join(staticRoot, card.image.replace(/^\//, ''));
+    assert.ok(fs.existsSync(filePath), `Missing card asset: ${card.image}`);
+  }
+});
+
+test('non-combat stage quiz & completion record witty comments and cumulative achievements without touching spaced repetition', (t) => {
+  const { db, bookId, ws } = createIsolatedStore(t);
+  const beforeProgress = db.prepare('SELECT COUNT(*) AS n FROM progress').get().n;
+  const quiz = ws.getStageQuiz('world1', 1, bookId);
+  assert.equal(quiz.stage.id, 1);
+  assert.equal(quiz.questions.length, 6);
+
+  // First clear: flawless -> unlocks stage_flawless + world1_stage_1
+  const flawless = ws.completeStage('world1', 1, { bookId, answered: 6, firstCorrect: 6, wrongCount: 0 });
+  assert.equal(flawless.ok, true);
+  assert.equal(flawless.comment.tier, 'perfect');
+  assert.ok(flawless.comment.text.length > 5);
+
+  // Second clear with mistakes: unlocks stage_perseverance WITHOUT replacing stage_flawless!
+  const rough = ws.completeStage('world1', 2, { bookId, answered: 9, firstCorrect: 4, wrongCount: 3 });
+  assert.equal(rough.comment.tier, 'rough');
+
+  const ach = ws.getAchievementsState();
+  const ids = new Set(ach.items.filter(i => i.unlocked).map(i => i.id));
+  assert.ok(ids.has('stage_flawless'));
+  assert.ok(ids.has('stage_perseverance'));
+  assert.ok(ids.has('world1_stage_1'));
+  assert.equal(ach.items[0].globalUnlockRate, null);
+
+  // Spaced repetition progress table must stay completely untouched!
+  const afterProgress = db.prepare('SELECT COUNT(*) AS n FROM progress').get().n;
+  assert.equal(afterProgress, beforeProgress);
+});
+
+test('World 1 card draws enforce 10-words-per-draw, Scheme 2 soft pity (10 SR+, 35 UR), and duplicate layer unlocking', (t) => {
+  const { db, ws } = createIsolatedStore(t);
+
+  // 0 words learned -> cannot real-draw, but simulation works without mutating DB
+  const blocked = ws.drawCard('world1');
+  assert.equal(blocked.ok, false);
+  const sim = ws.drawCard('world1', { simulate: true });
+  assert.equal(sim.ok, true);
+  assert.equal(sim.simulated, true);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_card_draws').get().n, 0);
+
+  // Add 350 correct review logs -> grants 35 draw tickets
+  const wordId = db.prepare('SELECT id FROM words LIMIT 1').get().id;
+  const logStmt = db.prepare("INSERT INTO review_log (word_id, correct, outcome) VALUES (?, 1, 'first_correct')");
+  for (let i = 0; i < 350; i++) logStmt.run(wordId);
+
+  // Force worst-case RNG (0.999 -> always N unless soft pity fires!)
+  let srCount = 0;
+  let urCount = 0;
+  for (let i = 0; i < 35; i++) {
+    const r = ws.drawCard('world1', { rand: () => 0.999 });
+    assert.equal(r.ok, true);
+    if (r.rarity === 'SR') srCount++;
+    if (r.rarity === 'UR') urCount++;
+  }
+  // With 35 worst-case draws: 10th, 20th, 30th trigger SR+ pity (3 SR), and 35th MUST trigger UR pity!
+  assert.ok(srCount >= 3, `Expected at least 3 SR pity triggers, got ${srCount}`);
+  assert.equal(urCount, 1, '35th draw must guarantee UR pity');
+
+  const cardsState = ws.getCardsState('world1');
+  assert.ok(cardsState.cards.some(c => c.count >= 2 && c.unlockedLayers >= 1), 'Duplicate draws unlock deeper layers');
+  assert.equal(cardsState.quota.availableDraws, 0);
+});
+
+
+test('adaptive book-world stage counts (6/10/14/28), isolated per-book progress, and book-world achievements', (t) => {
+  const { db, ws } = createIsolatedStore(t);
+
+  // Verify 4 adaptive book tiers
+  assert.equal(Catalog.bookStagePlan(80, '短词表').stages, 6);
+  assert.equal(Catalog.bookStagePlan(600, '中词表').stages, 10);
+  assert.equal(Catalog.bookStagePlan(2500, '标准词表').stages, 14);
+  const epicPlan = Catalog.bookStagePlan(5600, '考研核心词汇');
+  assert.equal(epicPlan.stages, 28);
+  assert.equal(epicPlan.chapterCount, 2);
+
+  // Create two custom books (short 6-stage vs medium 10-stage)
+  const bShort = db.prepare("INSERT INTO wordbooks (name, description, is_builtin) VALUES ('生词短卷', '测试', 0)").run().lastInsertRowid;
+  const bMed = db.prepare("INSERT INTO wordbooks (name, description, is_builtin) VALUES ('中程词卷', '测试', 0)").run().lastInsertRowid;
+  const addW = db.prepare('INSERT INTO words (book_id, word, meaning) VALUES (?, ?, ?)');
+  for (let i = 1; i <= 20; i++) addW.run(bShort, `short${i}`, `短词释义${i}`);
+  for (let i = 1; i <= 180; i++) addW.run(bMed, `med${i}`, `中词释义${i}`);
+
+  const sShort = ws.getWorldState('world1', bShort);
+  const sMed = ws.getWorldState('world1', bMed);
+  assert.equal(sShort.totalStages, 6);
+  assert.equal(sMed.totalStages, 10);
+  assert.equal(sShort.clearedCount, 0);
+  assert.equal(sMed.clearedCount, 0);
+
+  // Clear stage 1 on bShort only -> must NOT affect bMed progress
+  ws.completeStage('world1', 1, { bookId: bShort, answered: 6, firstCorrect: 6, wrongCount: 0 });
+  assert.equal(ws.getWorldState('world1', bShort).clearedCount, 1);
+  assert.equal(ws.getWorldState('world1', bMed).clearedCount, 0);
+
+  // Book × World dynamic achievements exist and unlock for bShort
+  const achs = ws.getAchievementsState();
+  const shortStartAch = achs.items.find(a => a.id === `bw_world1_b${bShort}_start`);
+  assert.ok(shortStartAch && shortStartAch.unlocked === true, 'Book-specific start achievement should unlock');
+
+  // Multi-world registry exposes world1 + coming_soon worlds
+  const list = ws.listWorlds(bShort);
+  assert.ok(list.worlds.some(w => w.id === 'world1' && w.status === 'available'));
+  assert.ok(list.worlds.some(w => w.id === 'world2' && w.status === 'coming_soon'));
+});

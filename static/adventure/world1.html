@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山河补墨 · 第一世界闯关地图</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="world1.css?v=20261201-v3">
+</head>
+<body class="world1-page">
+  <header class="w1-header">
+    <a class="w1-brand" href="/#/adventure">
+      <strong>山河补墨</strong>
+      <span>世界 01 · 墨词多世界闯关</span>
+    </a>
+    <nav class="w1-nav" aria-label="第一世界导航">
+      <a href="/#/">← 回今日学习</a>
+      <a href="/#/adventure">万千世界（更多敬请期待）</a>
+      <a href="/#/cards" class="w1-nav-accent">第一世界抽卡 · 图鉴</a>
+      <a href="/#/achievements">成就墙</a>
+      <button type="button" id="w1PreviewToggle" aria-pressed="false">预演全卷</button>
+      <button type="button" id="w1WorldGuideBtn" title="查看世界玩法引导">? 引导</button>
+    </nav>
+  </header>
+
+  <main class="w1-main">
+    <div class="w1-topline">
+      <div class="w1-title-block">
+        <p>WORLD 01 · INK WORLD ADVENTURE</p>
+        <h1>山河补墨<small id="w1ZoneCaption">第一境 · 墨院启程</small></h1>
+      </div>
+      <div class="w1-progress-strip">
+        <div>
+          <strong id="w1ClearedCount">0 / 14</strong>
+          <div style="font-size:12px;color:var(--ink-muted)" id="w1ProgressLabel">已补墨关卡</div>
+        </div>
+        <div class="w1-progress-dots" id="w1ProgressDots" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="w1-chapter-bar" id="w1ChapterBar" hidden></div>
+
+    <div class="w1-preview-bar" id="w1PreviewBar" hidden>
+      <label for="w1PreviewSlider">长卷预演 · 模拟已通 <strong id="w1PreviewNum">0</strong> 关</label>
+      <input id="w1PreviewSlider" type="range" min="0" max="14" value="0">
+      <span>预演仅用于观赏纯墨长卷与朱砂落印，不会改动真实进度</span>
+    </div>
+
+    <div class="w1-workspace">
+      <!-- Left: Pure B&W Ink Scroll Map -->
+      <section class="w1-map-card" aria-label="第一世界纯墨闯关大地图">
+        <div class="w1-map-toolbar">
+          <div>
+            <strong id="w1MapHeadline">墨院山门 · 启笔补墨</strong>
+            <span id="w1MapSub" style="margin-left:8px">点击朱砂印章进入该关</span>
+          </div>
+          <div class="w1-map-tools">
+            <button type="button" class="w1-chip-btn" id="w1CatModeBtn" aria-pressed="true">猫猫：自由漫游</button>
+            <button type="button" class="w1-chip-btn" id="w1CatMuteBtn" aria-pressed="true">猫声：开</button>
+            <button type="button" class="w1-chip-btn" id="w1ReplayUnfurl">重看展卷</button>
+            <button type="button" class="w1-chip-btn" id="w1ToggleMist" aria-pressed="true">落墨显影：开</button>
+            <button type="button" class="w1-chip-btn" id="w1LocateBtn">定位当前关</button>
+          </div>
+        </div>
+
+        <div class="w1-map-stage is-scroll-closed" id="w1MapStage">
+          <div class="w1-scroll-canvas" id="w1ScrollCanvas">
+            <img class="w1-map-img" src="/adventure/assets/world1-scroll-map.webp" alt="纯黑白水墨山河闯关长卷地图：自左下墨院山门蜿蜒穿过梯田、石桥、竹林、半山亭与险崖关隘，直上右上角云巅双亭。">
+            <svg class="w1-svg-layer" id="w1MistSvg" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="w1-svg-layer" id="w1RouteSvg" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="w1-cat-trail" id="w1CatTrail" aria-hidden="true"></div>
+            <div class="w1-pins" id="w1Pins"></div>
+            <div class="w1-cat-token w1-cat-pet" id="w1CatPet" data-state="idle" role="button" tabindex="0" aria-label="伴行小墨猫桌宠：点击对话、来回抚摸撸猫、按住拎起拖到朱砂印直接开闯">
+              <div class="w1-cat-bubble" id="w1CatBubble" role="status" aria-live="polite"></div>
+              <div class="w1-cat-fx" id="w1CatFx" aria-hidden="true"></div>
+              <div class="w1-cat-body">
+                <img class="w1-cat-sprite" id="w1CatSprite" src="/adventure/assets/little-ink-cat.png" alt="伴行小墨猫" draggable="false">
+              </div>
+              <span class="w1-cat-shadow" aria-hidden="true"></span>
+            </div>
+          </div>
+          <!-- Left & Right Handscroll Rollers (画轴) -->
+          <div class="w1-roller w1-roller-left" aria-hidden="true">
+            <i class="w1-roller-cap w1-cap-top"></i>
+            <span class="w1-roller-shaft"></span>
+            <i class="w1-roller-cap w1-cap-bottom"></i>
+          </div>
+          <div class="w1-roller w1-roller-right" aria-hidden="true">
+            <i class="w1-roller-cap w1-cap-top"></i>
+            <span class="w1-roller-shaft"></span>
+            <i class="w1-roller-cap w1-cap-bottom"></i>
+          </div>
+          <!-- Scroll Opening Title Slip (题签 · 展卷仪式) -->
+          <div class="w1-scroll-intro" id="w1ScrollIntro" aria-hidden="true">
+            <div class="w1-scroll-slip">
+              <span class="w1-slip-seal">世界 01</span>
+              <strong>山河补墨</strong>
+              <small id="w1SlipSub">提笔展卷 · 墨染山河</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="w1-map-legend">
+          <div class="w1-legend-items">
+            <span><i class="w1-legend-dot" style="background:var(--vermilion)"></i>已补墨（朱砂印）</span>
+            <span><i class="w1-legend-dot" style="border:2px solid var(--vermilion);background:#fff;border-radius:50%"></i>当前关</span>
+            <span><i class="w1-legend-dot" style="background:rgba(30,29,26,0.22);border-radius:50%"></i>待补墨</span>
+          </div>
+          <span>不是战斗，不扣血；答完即落墨盖印</span>
+        </div>
+      </section>
+
+      <!-- Right: Little Ink Cat + Stage Drawer + Book Switcher -->
+      <aside class="w1-sidebar">
+        <section class="w1-panel w1-cat-card" aria-label="伴行小墨猫桌宠控制">
+          <div class="w1-cat-card-top">
+            <img class="w1-cat-avatar" id="w1SidebarCatAvatar" src="/adventure/assets/little-ink-cat.png" alt="小墨猫" title="点我一下听句大实话">
+            <div class="w1-cat-speech">
+              <div class="w1-cat-speech-head">
+                <small>伴行小墨猫 · 毒舌监学</small>
+                <span class="w1-cat-title-badge" id="w1CatTitleBadge">称号：新来磨墨生</span>
+              </div>
+              <p id="w1CatSpeech">爪子已沾好墨，挑好词书就开闯吧。</p>
+            </div>
+          </div>
+          <div class="w1-cat-controls">
+            <div class="w1-spice-group" id="w1CatSpiceGroup" role="group" aria-label="小墨猫毒舌火力档位">
+              <button type="button" class="w1-spice-btn" data-spice="gentle" aria-pressed="false">🍵 温润</button>
+              <button type="button" class="w1-spice-btn is-active" data-spice="sharp" aria-pressed="true">😼 毒舌</button>
+              <button type="button" class="w1-spice-btn" data-spice="hell" aria-pressed="false">🔥 地狱</button>
+            </div>
+            <button type="button" class="w1-fish-btn" id="w1CatFishBtn" title="通关 1 关或连对 5 词自动赚 1 条墨鱼干">
+              🐟 喂墨鱼干 <strong id="w1CatFishCount">0</strong>
+            </button>
+          </div>
+          <p class="w1-cat-tip">玩法：点它对话 · 鼠标来回蹭撸猫 · 拎起拖到朱砂印直接开考</p>
+        </section>
+
+        <section class="w1-panel" aria-live="polite">
+          <p class="w1-stage-kicker" id="w1StageKicker">第 1 关 · 卷一</p>
+          <h2 class="w1-stage-title" id="w1StageTitle">墨院山门</h2>
+          <p class="w1-stage-story" id="w1StageStory"></p>
+          <div class="w1-stage-meta" id="w1StageMeta"></div>
+          <button type="button" class="w1-btn w1-btn-primary" id="w1StartStageBtn">开始本关补墨 →</button>
+          <div class="w1-last-comment" id="w1LastComment" hidden></div>
+        </section>
+
+        <section class="w1-panel w1-book-card" aria-label="词书适配与独立进度">
+          <label for="w1BookSelect">当前同行词书（按词量自动适配关数 · 每书进度独立）</label>
+          <select id="w1BookSelect"></select>
+          <p class="w1-book-plan" id="w1BookPlan"></p>
+          <p class="w1-book-egg" id="w1BookEgg"></p>
+          <div class="w1-book-achs" id="w1BookAchList"></div>
+        </section>
+
+        <section class="w1-panel w1-draw-card" aria-label="第一世界抽卡入口">
+          <div>
+            <strong id="w1QuotaHeadline">可抽 0 次</strong>
+            <small id="w1QuotaSub">每答对 10 词得 1 抽 · 与关卡互不干涉</small>
+          </div>
+          <a href="/#/cards">去抽卡 ↗</a>
+        </section>
+
+        <section class="w1-panel w1-next-world-teaser" aria-label="更多世界敬请期待">
+          <div>
+            <small>NEXT WORLDS · 敬请期待</small>
+            <strong>第二世界 / 更多词境筹备中</strong>
+            <p>未来可携同一本词书穿梭不同画风世界，解锁全新桌宠、卡池与跨界成就。</p>
+          </div>
+          <a href="/#/adventure">世界大厅 ↗</a>
+        </section>
+
+        <details class="w1-panel">
+          <summary style="cursor:pointer;font-size:13px;font-weight:600" id="w1StageListSummary">本词书全部关卡一览</summary>
+          <div class="w1-stage-list" id="w1StageList"></div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Non-combat Stage-Clearing Modal -->
+  <div class="w1-modal-mask" id="w1QuizModal" hidden role="dialog" aria-modal="true" aria-labelledby="w1QuizTitle">
+    <div class="w1-modal">
+      <div class="w1-modal-top">
+        <h2 id="w1QuizTitle">第 1 关 · 墨院山门</h2>
+        <button type="button" class="w1-close-btn" id="w1CloseQuiz">收起先歇</button>
+      </div>
+      <div class="w1-ink-bar"><span id="w1QuizBar" style="width:0%"></span></div>
+      <div class="w1-quiz-catbar" id="w1QuizCatBar" data-mood="judge">
+        <img class="w1-quiz-cat-img" id="w1QuizCatImg" src="/adventure/assets/little-ink-cat.png" alt="监考小墨猫" title="别逗监考猫，专心看题！">
+        <div class="w1-quiz-cat-copy">
+          <small id="w1QuizCatTag">😼 毒舌小墨 · 现场监考</small>
+          <p id="w1QuizCatText">眼睛擦亮了，本猫蹲这儿全程监考！</p>
+        </div>
+      </div>
+      <div id="w1QuizBody"></div>
+    </div>
+  </div>
+
+  <script src="/shared/world1-catalog.js?v=20261201-v3"></script>
+  <script src="ink-scroll-cinematic.js?v=20261201-v3"></script>
+  <script src="ink-cat-pet.js?v=20261201-v3"></script>
+  <script src="/world-onboarding.js?v=20261201-v3"></script>
+  <script src="world1.js?v=20261201-v3"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/shared/desktop-shell.css">
 <link rel="stylesheet" href="theme-layout.css?v=20261126-study">
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
+<link rel="stylesheet" href="world-gallery.css?v=20261201">
 </head>
 <body>
 <div class="grain"></div>
@@ -46,7 +47,9 @@
     <a href="/practice/" class="desktop-only" data-nav="practice">英语训练</a>
     <a href="#/cinema" class="desktop-only" data-nav="cinema">电影院</a>
     <a href="#/cards" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
-    <a href="#/adventure" data-nav="adventure">旅行与咒语</a>
+    <a href="#/adventure" data-nav="adventure">世界闯关</a>
+    <a href="#/achievements" class="desktop-only" data-nav="achievements">成就</a>
+    <button type="button" class="desktop-only topbar-guide-btn" id="openOnboardingBtn" title="重新查看小墨猫新手引导">? 引导</button>
   </nav>
   <div class="topbar-stats" id="topStats" aria-label="学习概览"></div>
 </header>
@@ -85,6 +88,18 @@
             <p class="hub-theme-note hidden" id="hubPlanThemeNote"></p>
             <label class="hub-book-label" for="desktopTodayBookSelect">当前学习词库</label>
             <select id="desktopTodayBookSelect" aria-label="切换首页学习词库"></select>
+            <div class="hub-world-picker desktop-only" id="desktopWorldBindBox">
+              <div class="hub-world-picker-row">
+                <label class="hub-book-label" for="desktopTodayWorldSelect">同行闯关世界</label>
+                <a class="hub-world-enter-link" id="desktopWorldEnterLink" href="/adventure/world1.html">进入世界 →</a>
+              </div>
+              <select id="desktopTodayWorldSelect" aria-label="为当前词库选择同行世界">
+                <option value="world1">世界 01 · 山河补墨（已开放 · 水墨长卷与小墨猫）</option>
+                <option value="world2" disabled>世界 02 · 敬请期待（全新画风与桌宠筹备中）</option>
+                <option value="world3" disabled>更多世界 · 敬请期待（后续陆续开放）</option>
+              </select>
+              <p class="hub-world-adapt-note" id="desktopWorldAdaptNote">正在匹配当前词书的专属关数与书世界成就…</p>
+            </div>
             <div class="hub-plan-description">
               <h3 id="hubPlanTitle">为学习定一个方向</h3>
               <p id="hubPlanSubtitle">为词库设定日期，墨词会结合剩余新词自动分配每天的学习量。</p>
@@ -178,6 +193,14 @@
       <form class="new-book-form hidden" id="newBookForm">
         <input type="text" id="newBookName" placeholder="词库名称，如：我的生词本" maxlength="30" required>
         <input type="text" id="newBookDesc" placeholder="描述（可选）" maxlength="60">
+        <label class="new-book-world-field desktop-only">
+          <span>同行世界（按词量自动适配专属关数与成就）</span>
+          <select id="newBookWorldSelect">
+            <option value="world1">世界 01 · 山河补墨（已开放）</option>
+            <option value="world2" disabled>世界 02 · 敬请期待</option>
+            <option value="world3" disabled>更多世界 · 敬请期待</option>
+          </select>
+        </label>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">创建</button>
           <button type="button" class="btn btn-ghost" id="newBookCancel">取消</button>
@@ -438,6 +461,17 @@
 
   <!-- ============ 视图：卡牌收藏 ============ -->
   <section id="view-cards" class="view hidden">
+    <div id="worldCardsSwitcher" class="world-cards-switcher desktop-only" hidden>
+      <div class="world-switcher-tabs" role="group" aria-label="选择卡牌世界">
+        <button type="button" class="world-switcher-tab" data-world-mode="world1" aria-pressed="true">第一世界 · 山河补墨（33 张）</button>
+        <button type="button" class="world-switcher-tab" data-world-mode="legacy" aria-pressed="false">经典墨藏（62 张）</button>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <a class="world-switcher-link" href="/adventure/world1.html">进入山河闯关长卷 ↗</a>
+        <a class="world-switcher-link" href="#/achievements">查看成就墙 ↗</a>
+      </div>
+    </div>
+    <div id="world1CardsSection" class="desktop-only" hidden></div>
     <div class="cards-hero" id="cardsNormalHero">
       <div class="cards-hero-copy">
         <p class="hero-kicker"><span>COLLECTION</span><span>每日学习，收藏一张风景</span></p>
@@ -473,6 +507,42 @@
   </section>
 
 <section id="view-adventure" class="view hidden"><div class="portal-main">
+ <div class="worlds-hall-head">
+   <p class="portal-kicker">MOCI MULTIVERSE · 万千词境</p>
+   <h1 style="margin:4px 0 6px;font-family:'Noto Serif SC',serif;font-size:28px">选择一个世界，携词书启程</h1>
+   <p style="margin:0;color:#625c53;font-size:14px">每个世界拥有独立画风、动态伴行桌宠与专属卡池；不同词书进入同一世界时，会自动适配不同的闯关关数与专属成就。</p>
+ </div>
+ <section class="departure" aria-labelledby="world1DepartureTitle" style="margin-bottom:18px;border:1.5px solid rgba(30,29,26,0.2)">
+  <img class="departure-art" src="/adventure/assets/world1-scroll-map.webp" alt="山河补墨纯黑白水墨闯关大地图" decoding="async" style="filter:contrast(1.06)">
+  <div class="departure-shade" style="background:linear-gradient(90deg,rgba(24,22,19,0.84) 0%,rgba(24,22,19,0.5) 54%,rgba(24,22,19,0.14) 100%)"></div>
+  <div class="departure-copy">
+   <p class="portal-kicker">WORLD 01 · 第一世界 · 毒舌小墨猫伴行</p>
+   <h1 id="world1DepartureTitle">山河补墨</h1>
+   <p class="departure-line">不是战斗，是落墨闯关。<br>纯黑白水墨长卷，小墨猫一路嘴毒催学。</p>
+   <p class="departure-description" id="world1PortalAdaptDesc">按词书词量自动适配 6 / 10 / 14 / 28 关，每本书进度独立保存，通关解锁专属「词书 × 世界」成就。</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <a class="depart-button" id="world1PortalEnterBtn" href="/adventure/world1.html">展开《山河补墨》世界 <span>→</span></a>
+    <a class="depart-button" href="#/cards" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35)">第一世界抽卡图鉴 <span>↗</span></a>
+   </div>
+   <span class="departure-footnote" id="world1PortalFoot">纯黑白水墨世界 · 弹性关数适配 · 毒舌小墨猫桌宠</span>
+  </div>
+  <div class="map-caption" style="display:flex;align-items:center;gap:8px"><img src="/adventure/assets/little-ink-cat.png" alt="小墨猫" style="width:42px;height:42px;object-fit:contain"><div><span>WORLD 01</span>山河补墨</div></div>
+ </section>
+
+ <section class="coming-worlds-grid" aria-label="更多世界敬请期待">
+  <article class="coming-world-card">
+   <span class="coming-world-badge">WORLD 02 · 敬请期待</span>
+   <h2>第二世界正在酝酿中</h2>
+   <p>全新美术世界观、全新性格动态桌宠、独立稀有卡池与词书专属适配关数正在筹备中。敬请期待！</p>
+   <small>未来支持携任意词书跨界闯关，进度独立保存</small>
+  </article>
+  <article class="coming-world-card">
+   <span class="coming-world-badge">WORLD 03+ · 更多世界</span>
+   <h2>更多平行词境 · 敬请期待</h2>
+   <p>不止一个世界——背词也能在不同美学与故事里穿行。每一本词书在不同世界都有独特的路线与勋章。</p>
+   <small>敬请期待后续更新</small>
+  </article>
+ </section>
  <section class="departure" aria-labelledby="departureTitle">
   <img class="departure-art" data-src="/adventure/assets/mist-campaign-map-v4-dusk.webp" alt="夕照下的村庄通向古林、雪山与遥远的雾桥" decoding="async">
   <div class="departure-shade"></div>
@@ -500,6 +570,9 @@
       <p role="status">正在打开放映室…</p>
       <a href="/practice/?view=cinema">在独立页打开</a>
     </div>
+  </section>
+  <section id="view-achievements" class="view hidden" aria-label="累加成就墙">
+    <div id="achievementsMount"></div>
   </section>
 </main>
 
@@ -662,6 +735,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="app.js?v=20261126-study"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261201-v3"></script>
+<script src="world-onboarding.js?v=20261201-v3"></script><script src="app.js?v=20261126-study"></script>
 </body>
 </html>

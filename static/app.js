@@ -188,7 +188,7 @@ function choiceMeaningMarkup(choice, word) {
 /* ============================================================
    路由
    ============================================================ */
-const views = { adventure: $('#view-adventure'), home: $('#view-home'), study: $('#view-study'), manage: $('#view-manage'), mistakes: $('#view-mistakes'), stats: $('#view-stats'), cards: $('#view-cards'), practice: $('#view-practice'), cinema: $('#view-cinema') };
+const views = { adventure: $('#view-adventure'), home: $('#view-home'), study: $('#view-study'), manage: $('#view-manage'), mistakes: $('#view-mistakes'), stats: $('#view-stats'), cards: $('#view-cards'), practice: $('#view-practice'), cinema: $('#view-cinema'), achievements: $('#view-achievements') };
 let trainingFrame;
 let trainingLoadTimeout;
 let cinemaFrame;
@@ -332,6 +332,7 @@ function route() {
     window.scrollTo(0, 0);
   }
   else if (hash === '#/stats') Stats.render();
+  else if (!IS_ANDROID_APP && hash === '#/achievements') { show('achievements'); window.MociAchievementsView?.render(); }
   else if (hash === '#/cards') Cards.render();
   else if (hash === '#/cards-preview') Cards.render(true);
   else if (hash === '#/cards-samples') Cards.render(true, true);
@@ -3977,6 +3978,7 @@ const Cards = {
     if (!IS_ANDROID_APP) Journal.renderAlbum(data);
     else $('#cardsGrid').innerHTML = data.cards.map((c, i) => this.cardHtml(c, i)).join('');
     this.bindFoil($('#cardsGrid'));
+    if (!IS_ANDROID_APP && !sampleOnly && !preview) window.MociWorldCards?.render();
   },
 
   async loadCardCopy({ refresh = false } = {}) {
