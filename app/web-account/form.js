@@ -103,7 +103,13 @@ function setMode(register) {
   identityField.autocomplete = useEmail ? 'email' : 'username';
   identityField.maxLength = registering && !useEmail ? 24 : 254;
   identityField.minLength = registering && !useEmail ? 3 : 0;
-  document.querySelector('#identityLabel').textContent = registering ? (useEmail ? '邮箱' : '用户名') : '邮箱或用户名';
+  document.querySelector('#identityLabel').textContent = registering
+    ? (useEmail ? '邮箱' : '用户名')
+    : (emailEnabled ? '邮箱或用户名' : '用户名');
+  identityField.placeholder = registering
+    ? (useEmail ? 'name@example.com' : '例如 moci001（仅英文/数字，勿填邮箱或中文）')
+    : (emailEnabled ? '邮箱或用户名' : '请输入注册时的英文/数字用户名');
+  password.placeholder = registering ? '至少 10 位字符' : '请输入密码';
   document.querySelector('#verificationFields').hidden = !useEmail;
   code.required = useEmail;
   code.disabled = !useEmail;
@@ -111,7 +117,7 @@ function setMode(register) {
   document.querySelector('#formTitle').textContent = registering ? '注册墨词' : '登录墨词';
   guidance.hidden = !registering;
   guidance.textContent = useEmail ? '验证码 10 分钟内有效，密码至少 10 个字符。'
-    : '用户名使用 3–24 位字母、数字、下划线或短横线。密码至少 10 个字符。';
+    : '用户名仅支持 3–24 位英文字母、数字、下划线或短横线（以字母或数字开头，不能填邮箱或中文）；密码至少 10 个字符。';
   password.autocomplete = registering ? 'new-password' : 'current-password';
   submit.textContent = registering ? '注册并开始学习' : '登录';
   toggle.textContent = registering ? '已有账号？登录' : '还没有账号？注册';

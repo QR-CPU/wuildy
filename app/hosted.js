@@ -170,7 +170,14 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
       return res.status(400).json({ error: '密码需为 10–128 个字符。' });
     }
     if (byCode ? !email : !usernamePattern.test(name) && (registering || !email)) {
-      return res.status(400).json({ error: byCode ? '请输入有效的邮箱地址。' : '请输入邮箱或有效的用户名。' });
+      const error = byCode
+        ? '请输入有效的邮箱地址。'
+        : registering
+          ? '用户名需为 3–24 位英文字母、数字、下划线或短横线，且以字母或数字开头（不能填邮箱或中文）。'
+          : verification
+            ? '请输入邮箱或有效的用户名。'
+            : '请输入有效的用户名（3–24 位英文字母、数字、下划线或短横线）。';
+      return res.status(400).json({ error });
     }
     if (registering && queries.count.get().count >= maxAccounts) return res.status(503).json({ error: '当前测试名额已满。' });
     let account = email ? queries.byEmail.get(email) : queries.account.get(name);
