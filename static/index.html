@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202">
+<link rel="stylesheet" href="ux-polish.css?v=20261202">
 </head>
 <body>
 <div class="grain"></div>
@@ -43,13 +44,14 @@
   </a>
   <nav class="topbar-nav" aria-label="主导航">
     <a href="#/" data-nav="today">今日</a>
+    <a href="#/adventure" data-nav="adventure">✦ 世界闯关</a>
+    <a href="#/cards" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
     <a href="#/books" data-nav="books">词库</a>
     <a href="#/stats" data-nav="stats">学习数据</a>
     <a href="/practice/" class="desktop-only" data-nav="practice">英语训练</a>
     <a href="#/cinema" class="desktop-only" data-nav="cinema">电影院</a>
-    <a href="#/cards" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
-    <a href="#/adventure" data-nav="adventure">世界闯关</a>
     <a href="#/achievements" class="desktop-only" data-nav="achievements">成就</a>
+    <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关水墨交互轻音效">🔊</button>
     <button type="button" class="desktop-only topbar-guide-btn" id="openOnboardingBtn" title="重新查看小墨猫新手引导">? 引导</button>
   </nav>
   <div class="topbar-stats" id="topStats" aria-label="学习概览"></div>
@@ -80,10 +82,64 @@
           </div>
           <div class="hub-date" id="desktopHubDate" aria-label="今日日期"></div>
         </div>
-        <div class="hub-primary">
+        <div class="hub-focus-stage">
+          <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="水墨世界与毒舌小墨猫快捷入口">
+            <div class="home-spot-top">
+              <span class="home-spot-kicker">✦ 核心特色 · 多世界闯关 × 毒舌桌宠</span>
+              <span class="home-spot-world-pill" id="homeSpotWorldPill">世界 01 · 山河补墨</span>
+            </div>
+            <div class="home-spot-hero">
+              <div>
+                <h2 class="home-spot-title">落墨补山河，小猫催你背</h2>
+                <p class="home-spot-cat-bubble" id="homeSpotCatBubble">
+                  <strong>小墨猫：</strong>“别光盯着屏幕发呆啦！先做完右边今日任务，或者点下方拆信进长卷，本喵陪你落墨闯关。”
+                </p>
+              </div>
+              <button type="button" class="home-spot-cat-btn" id="homeSpotCatBtn" aria-label="点一点毒舌小墨猫听今日催学台词">
+                <img src="/adventure/assets/little-ink-cat.png" alt="毒舌小墨猫">
+                <span class="home-spot-cat-hint">点我毒舌</span>
+              </button>
+            </div>
+            <div class="home-spot-metrics">
+              <div class="home-spot-metric"><span>当前携书</span><strong id="homeSpotBookName">读取中…</strong></div>
+              <div class="home-spot-metric"><span>世界适配</span><strong id="homeSpotStagePlan">自动适配关数</strong></div>
+              <div class="home-spot-metric"><span>水墨卡池</span><strong id="homeSpotDrawStat">每 10 词可抽</strong></div>
+            </div>
+            <div class="home-spot-actions">
+              <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">✉ 拆信进世界闯关 →</a>
+              <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 卡牌与抽卡 ↗</a>
+            </div>
+          </article>
+          <aside class="hub-action" aria-labelledby="hubTodayHeading">
+            <div class="hub-eyebrow" id="hubActionEyebrow">01 / 今日必做 · TODAY'S ROUTE</div>
+            <h3 id="hubTodayHeading">今天先做什么？</h3>
+            <p id="hubActionSummary">墨词会优先安排到期复习，再衔接今日新词。</p>
+            <div class="hub-tasks">
+              <div class="hub-task-row">
+                <span><i class="hub-task-icon review" aria-hidden="true">↻</i> <span id="hubReviewLabel">到期复习</span></span>
+                <strong class="numeric" id="hubDueCount">0 <small>词</small></strong>
+              </div>
+              <div class="hub-task-row">
+                <span><i class="hub-task-icon learn" aria-hidden="true">＋</i> 今日新词</span>
+                <strong class="numeric" id="hubNewProgress">0 / 15</strong>
+              </div>
+            </div>
+            <div class="hub-daily-total" id="hubDailyTotal" role="status" aria-live="polite">
+              <span>本次今日任务</span>
+              <strong class="numeric" id="hubTotalNumber">0 <small>词</small></strong>
+            </div>
+            <p class="hub-route-preview" id="hubRoutePreview">到期复习 → 新词学习 → 巩固默写</p>
+            <button type="button" class="btn btn-primary hub-start" id="hubStart">开始今日学习 <span aria-hidden="true">→</span></button>
+            <button type="button" class="hub-mistakes hidden" id="hubMistakes">错题回炉 <span aria-hidden="true">↗</span></button>
+              <nav class="hub-learning-links" aria-label="学习记录"><a id="hubLearnedWords" href="#/books">查看已学单词 ↗</a><a class="desktop-only" href="/api/desktop/mobile-export" download="墨词手机迁移.json">导出到手机版 ↗</a></nav>
+            <p class="hub-action-help" id="hubActionHelp">每天只需沿着这一条路线走下去。</p>
+            <p class="hub-resume-note hidden" id="hubResumeNote" aria-live="polite"></p>
+          </aside>
+        </div>
+        <div class="hub-plan-compact-wrap">
           <article class="hub-plan" aria-labelledby="hubPlanTitle">
             <div class="hub-plan-top">
-              <span class="hub-eyebrow" id="hubPlanEyebrow">01 / 长期方向 · STUDY PLAN</span>
+              <span class="hub-eyebrow" id="hubPlanEyebrow">02 / 词书与长期计划 · STUDY PLAN</span>
               <span class="hub-plan-status" id="hubPlanStatus">读取计划中</span>
             </div>
             <p class="hub-theme-note hidden" id="hubPlanThemeNote"></p>
@@ -92,7 +148,7 @@
             <div class="hub-world-picker desktop-only" id="desktopWorldBindBox">
               <div class="hub-world-picker-row">
                 <label class="hub-book-label" for="desktopTodayWorldSelect">同行闯关世界</label>
-                <a class="hub-world-enter-link" id="desktopWorldEnterLink" href="/adventure/world1.html">进入世界 →</a>
+                <a class="hub-world-enter-link" id="desktopWorldEnterLink" href="/adventure/world1.html">直达山河长卷 →</a>
               </div>
               <select id="desktopTodayWorldSelect" aria-label="为当前词库选择同行世界">
                 <option value="world1">世界 01 · 山河补墨（已开放 · 水墨长卷与小墨猫）</option>
@@ -122,31 +178,6 @@
               <button type="button" class="hub-plan-edit" id="hubEditPlan">设置学习计划 <span aria-hidden="true">↗</span></button>
             </div>
           </article>
-          <aside class="hub-action" aria-labelledby="hubTodayHeading">
-            <div class="hub-eyebrow" id="hubActionEyebrow">02 / 当下任务 · TODAY'S ROUTE</div>
-            <h3 id="hubTodayHeading">今天先做什么？</h3>
-            <p id="hubActionSummary">墨词会优先安排到期复习，再衔接今日新词。</p>
-            <div class="hub-tasks">
-              <div class="hub-task-row">
-                <span><i class="hub-task-icon review" aria-hidden="true">↻</i> <span id="hubReviewLabel">到期复习</span></span>
-                <strong class="numeric" id="hubDueCount">0 <small>词</small></strong>
-              </div>
-              <div class="hub-task-row">
-                <span><i class="hub-task-icon learn" aria-hidden="true">＋</i> 今日新词</span>
-                <strong class="numeric" id="hubNewProgress">0 / 15</strong>
-              </div>
-            </div>
-            <div class="hub-daily-total" id="hubDailyTotal" role="status" aria-live="polite">
-              <span>本次今日任务</span>
-              <strong class="numeric" id="hubTotalNumber">0 <small>词</small></strong>
-            </div>
-            <p class="hub-route-preview" id="hubRoutePreview">到期复习 → 新词学习 → 巩固默写</p>
-            <button type="button" class="btn btn-primary hub-start" id="hubStart">开始今日学习 <span aria-hidden="true">→</span></button>
-            <button type="button" class="hub-mistakes hidden" id="hubMistakes">错题回炉 <span aria-hidden="true">↗</span></button>
-              <nav class="hub-learning-links" aria-label="学习记录"><a id="hubLearnedWords" href="#/books">查看已学单词 ↗</a><a class="desktop-only" href="/api/desktop/mobile-export" download="墨词手机迁移.json">导出到手机版 ↗</a></nav>
-            <p class="hub-action-help" id="hubActionHelp">每天只需沿着这一条路线走下去。</p>
-            <p class="hub-resume-note hidden" id="hubResumeNote" aria-live="polite"></p>
-          </aside>
         </div>
         <section id="journalShelf" class="journal-shelf" aria-label="我的旅行收藏"></section>
       </section>
@@ -742,7 +773,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261202"></script>
-<script src="world-onboarding.js?v=20261201-v3"></script><script src="app.js?v=20261202"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202"></script><script src="world-gallery.js?v=20261202"></script>
+<script src="world-onboarding.js?v=20261202"></script><script src="app.js?v=20261202"></script>
 </body>
 </html>

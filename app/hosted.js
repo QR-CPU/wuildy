@@ -129,9 +129,33 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
     }
     next();
   });
-  app.get('/account/style.css', (_req, res) => res.sendFile(path.join(__dirname, 'web-account/style.css')));
-  app.get('/account/form.js', (_req, res) => res.sendFile(path.join(__dirname, 'web-account/form.js')));
-  app.get('/account/mark.png', (_req, res) => res.sendFile(path.join(staticDir, 'logo.png')));
+  const staticCacheOpts = {
+    index: false,
+    redirect: false,
+    maxAge: '7d',
+    setHeaders: (res, filePath) => {
+      const ext = path.extname(filePath).toLowerCase();
+      if (ext === '.html') {
+        res.setHeader('Cache-Control', 'private, no-store');
+      } else if (['.webp', '.png', '.jpg', '.jpeg', '.svg', '.woff2', '.mp3', '.wav', '.mp4'].includes(ext)) {
+        res.setHeader('Cache-Control', 'private, max-age=604800, immutable');
+      } else {
+        res.setHeader('Cache-Control', 'private, max-age=3600, must-revalidate');
+      }
+    }
+  };
+  app.get('/account/style.css', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.sendFile(path.join(__dirname, 'web-account/style.css'));
+  });
+  app.get('/account/form.js', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.sendFile(path.join(__dirname, 'web-account/form.js'));
+  });
+  app.get('/account/mark.png', (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.sendFile(path.join(staticDir, 'logo.png'));
+  });
   app.use('/account/gallery', express.static(path.join(__dirname, 'web-account/gallery'), {
     index: false,
     redirect: false,
@@ -254,8 +278,8 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
       res.type('html').send(html.replace(/<head[^>]*>/i, '$&<script src="/account/context.js"></script>'));
     });
   });
-  app.use('/shared', express.static(path.resolve(__dirname, '../shared'), { index: false }));
-  app.use(express.static(staticDir, { index: false, redirect: false }));
+  app.use('/shared', express.static(path.resolve(__dirname, '../shared'), staticCacheOpts));
+  app.use(express.static(staticDir, staticCacheOpts));
   app.use((req, res, next) => {
     if (!req.path.startsWith('/api/')) return next();
     const account = appFor(req.account.id);

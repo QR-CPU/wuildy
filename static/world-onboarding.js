@@ -323,23 +323,66 @@
       if (portalFoot) {
         portalFoot.textContent = `当前进度：${book.clearedStages}/${p.stages} 关 · 卡册 ${w1.cardsOwned}/${w1.totalCards} 张 · 余 ${w1.availableDraws} 抽`;
       }
+
+      // 同步首屏王牌焦点卡（小墨猫 × 山河补墨 × 抽卡）
+      const spotBook = document.getElementById('homeSpotBookName');
+      const spotPlan = document.getElementById('homeSpotStagePlan');
+      const spotDraw = document.getElementById('homeSpotDrawStat');
+      const spotBubble = document.getElementById('homeSpotCatBubble');
+      const spotCardBtn = document.getElementById('homeSpotCardBtn');
+      if (spotBook) spotBook.textContent = book.name;
+      if (spotPlan) spotPlan.textContent = `${book.clearedStages}/${p.stages} 关 · ${p.stages} 关制`;
+      if (spotDraw) spotDraw.textContent = w1.availableDraws > 0 ? `可抽 ${w1.availableDraws} 次！` : `${w1.cardsOwned}/${w1.totalCards} 张`;
+      if (spotCardBtn) {
+        spotCardBtn.textContent = w1.availableDraws > 0
+          ? `✦ 去抽卡（余 ${w1.availableDraws} 抽）↗`
+          : '✦ 卡牌合集 ↗';
+      }
+      if (spotBubble && book.easterEgg?.catLine && !spotBubble.dataset.userClicked) {
+        spotBubble.innerHTML = `<strong>小墨猫：</strong>“${book.easterEgg.catLine}”`;
+      }
     } catch {
       // Non-blocking decorative enhancement
     }
   }
 
+  const HOME_CAT_ROASTS = [
+    '戳我没用，单词不会自己长进脑子里的！快点右边开始今日学习～',
+    '每背对 10 个词就能免费抽一张水墨卡，你确定还要发呆吗？',
+    '点「拆信进世界闯关」挑封信吧，山河长卷都快干成白纸啦！',
+    '今天背完这一轮，本喵破例夸你一句聪明。',
+    '再摸鱼我就把你上次背错的词贴满整幅山水画哦！',
+  ];
+
   function initHomeBridge() {
     const bookSelect = document.getElementById('desktopTodayBookSelect');
     const worldSelect = document.getElementById('desktopTodayWorldSelect');
     const guideBtn = document.getElementById('openOnboardingBtn');
+    const spotCatBtn = document.getElementById('homeSpotCatBtn');
+    const spotBubble = document.getElementById('homeSpotCatBubble');
+
+    if (spotCatBtn && spotBubble) {
+      let roastIdx = 0;
+      spotCatBtn.addEventListener('click', () => {
+        spotBubble.dataset.userClicked = '1';
+        const line = HOME_CAT_ROASTS[roastIdx % HOME_CAT_ROASTS.length];
+        roastIdx++;
+        spotBubble.innerHTML = `<strong>小墨猫：</strong>“${line}”`;
+        window.MociUX?.playTone?.('tap');
+      });
+    }
 
     if (bookSelect) {
       bookSelect.addEventListener('change', () => {
         setTimeout(() => syncBookWorldSummary(Number(bookSelect.value)), 60);
       });
+      const mo = new MutationObserver(() => {
+        if (bookSelect.options.length > 0) syncBookWorldSummary(Number(bookSelect.value));
+      });
+      mo.observe(bookSelect, { childList: true });
       // Initial sync after app.js populates options
-      setTimeout(() => syncBookWorldSummary(), 380);
-      setTimeout(() => syncBookWorldSummary(), 1100);
+      setTimeout(() => syncBookWorldSummary(), 180);
+      setTimeout(() => syncBookWorldSummary(), 900);
     }
 
     if (worldSelect) {

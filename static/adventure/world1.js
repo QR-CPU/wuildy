@@ -429,9 +429,12 @@
     const q = quiz.queue[0];
     if (!q) return;
 
-    const progressLine = `<p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-muted)">
-      本关补墨进度：<strong>${quiz.clearedIds.size} / ${quiz.totalUnique}</strong> 词
-      ${q.retry ? ' · <span style="color:var(--vermilion)">错词回炉，这次稳稳写进纸里</span>' : ''}
+    const streakBadge = (quiz.streak || 0) >= 2
+      ? `<span class="w1-streak-pill">🔥 ${quiz.streak} 连对</span>`
+      : '';
+    const progressLine = `<p class="w1-quiz-progress-row">
+      <span>本关补墨进度：<strong>${quiz.clearedIds.size} / ${quiz.totalUnique}</strong> 词${q.retry ? ' · <span style="color:var(--vermilion)">错词回炉，这次稳稳写进纸里</span>' : ''}</span>
+      ${streakBadge}
     </p>`;
 
     if (quiz.feedback) {
@@ -444,7 +447,7 @@
           <div style="margin-top:3px">${esc(fb.meaning)}</div>
           ${fb.catTip ? `<div style="margin-top:6px;font-size:12.5px;opacity:0.9">🐱 小墨猫：${esc(fb.catTip)}</div>` : ''}
         </div>
-        <button type="button" class="w1-btn w1-btn-primary" id="w1NextQBtn" style="margin-top:14px">下一词 →</button>`;
+        <button type="button" class="w1-btn w1-btn-primary" id="w1NextQBtn" style="margin-top:14px">下一词 (Enter) →</button>`;
       const nextBtn = document.getElementById('w1NextQBtn');
       nextBtn.onclick = advanceQuiz;
       nextBtn.focus();
@@ -454,11 +457,15 @@
     if (q.mode === 'meaning') {
       body.innerHTML = `
         ${progressLine}
-        <div class="w1-quiz-word">${esc(q.answer)}</div>
-        <p class="w1-quiz-phonetic">${esc(q.phonetic || q.pos || '请选择最贴合的中文释义')}</p>
+        <div class="w1-quiz-word-row">
+          <div class="w1-quiz-word">${esc(q.answer)}</div>
+          <button type="button" class="w1-speak-btn" id="w1SpeakWordBtn" title="重听发音（Space）">🔊</button>
+        </div>
+        <p class="w1-quiz-phonetic">${esc(q.phonetic || q.pos || '请选择最贴合的中文释义')} <span class="w1-kbd-tip">键盘 1–4 快选 · Space 听发音</span></p>
         <div class="w1-choices">
-          ${q.choices.map((ch, idx) => `<button type="button" class="w1-choice-btn" data-choice="${idx}">${esc(ch)}</button>`).join('')}
+          ${q.choices.map((ch, idx) => `<button type="button" class="w1-choice-btn" data-choice="${idx}"><kbd class="w1-choice-kbd">${idx + 1}</kbd><span>${esc(ch)}</span></button>`).join('')}
         </div>`;
+      document.getElementById('w1SpeakWordBtn')?.addEventListener('click', () => speakQuizWord(q.answer));
       body.querySelectorAll('[data-choice]').forEach(btn => {
         btn.onclick = () => submitAnswer(q.choices[Number(btn.dataset.choice)]);
       });
@@ -493,20 +500,26 @@
 
     quiz.answered++;
     if (ok) {
-      playChime('ok');
       quiz.streak = (quiz.streak || 0) + 1;
+      if (window.MociUX?.playTone) {
+        window.MociUX.playTone(quiz.streak >= 3 && quiz.streak % 3 === 0 ? 'streak' : 'correct');
+      } else {
+        playChime('ok');
+      }
       catPet?.onQuizAnswer({ ok: true, streak: quiz.streak, repeatWrongCount: 0, word: q.answer });
       if (!q.retry && !quiz.wrongWordIds.has(q.id)) quiz.firstCorrect++;
       quiz.clearedIds.add(q.id);
       quiz.queue.shift();
       if (quiz.queue.length === 0) {
+        window.MociUX?.playTone?.('victory');
         finishQuiz();
         return;
       }
       quiz.feedback = null;
       renderQuiz();
     } else {
-      playChime('miss');
+      if (window.MociUX?.playTone) window.MociUX.playTone('wrong');
+      else playChime('miss');
       quiz.streak = 0;
       quiz.wrongCount++;
       quiz.wrongWordIds.add(q.id);
@@ -671,12 +684,66 @@
     window.MociOnboarding?.openWorldGuide?.();
   });
 
+  function speakQuizWord(word) {
+    if (!word || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(word));
+      u.lang = 'en-GB';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function centerMobileMapOnStage(stage) {
+    if (!stage || window.innerWidth > 760) return;
+    const viewport = document.getElementById('w1MapStage');
+    if (!viewport || viewport.scrollWidth <= viewport.clientWidth + 10) return;
+    const targetX = (stage.x / 100) * viewport.scrollWidth - viewport.clientWidth / 2;
+    viewport.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
+  }
+
+  // Keyboard shortcuts inside World 1 quiz modal (1–4 pick, Space speak, Enter next)
+  document.addEventListener('keydown', e => {
+    const modal = document.getElementById('w1QuizModal');
+    if (!quiz || !modal || modal.hidden) return;
+    const activeTag = document.activeElement?.tagName;
+    if (quiz.finished) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('w1QuizDoneClose')?.click();
+      }
+      return;
+    }
+    if (quiz.feedback) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advanceQuiz();
+      }
+      return;
+    }
+    const q = quiz.queue[0];
+    if (!q || q.mode !== 'meaning') return;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      if (q.choices[idx] !== undefined) {
+        e.preventDefault();
+        submitAnswer(q.choices[idx]);
+      }
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      speakQuizWord(q.answer);
+    }
+  });
+
   document.getElementById('w1LocateBtn').addEventListener('click', () => {
     const total = worldState?.totalStages || 14;
     selectedStage = Math.min(total, effectiveCleared() + 1);
     const stObj = worldState?.stages?.find(s => s.id === selectedStage);
     if (stObj?.chapter) activeChapter = stObj.chapter;
     renderMap();
+    centerMobileMapOnStage(stObj);
   });
 
   document.getElementById('w1ToggleMist').addEventListener('click', e => {
@@ -707,7 +774,10 @@
     renderMap();
   });
 
-  loadWorld().catch(err => {
+  loadWorld().then(() => {
+    const cur = worldState?.stages?.find(s => s.id === selectedStage);
+    setTimeout(() => centerMobileMapOnStage(cur), 380);
+  }).catch(err => {
     document.getElementById('w1CatSpeech').textContent = `加载出错啦：${err.message}`;
   });
 })();

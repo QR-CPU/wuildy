@@ -1,0 +1,568 @@
+/* =====================================================================
+   墨词 · 视觉焦点重塑 + 丝滑交互动效 + 手机端精修 (ux-polish.css)
+   仅作用于桌面与 Web 托管版，完整保留 Android 原生布局与功能
+   ===================================================================== */
+
+/* 1. 顶部极细朱砂加载进度条 */
+.moci-top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.moci-top-progress.is-active { opacity: 1; }
+.moci-top-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, #b43a2f 45%, #d6a44e 85%, transparent);
+  animation: mociTopLoad 1s ease-in-out infinite;
+}
+@keyframes mociTopLoad {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+/* 2. 顶部导航：保留全部文字，通过视觉层级突出「今日 / 世界闯关 / 卡牌」 */
+html:not(.is-android-app) .topbar-nav {
+  align-items: center;
+  gap: 4px;
+}
+
+html:not(.is-android-app) .topbar-nav a {
+  padding: 7px 11px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(45, 41, 35, 0.68);
+  border-radius: 999px;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+html:not(.is-android-app) .topbar-nav a:hover {
+  color: #1f1c17;
+  background: rgba(31, 28, 23, 0.06);
+}
+
+/* 核心三巨头高亮：今日 / 卡牌 / 世界闯关 */
+html:not(.is-android-app) .topbar-nav a[data-nav="today"],
+html:not(.is-android-app) .topbar-nav a[data-nav="cards"],
+html:not(.is-android-app) .topbar-nav a[data-nav="adventure"] {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1d1a;
+  padding: 7px 14px;
+}
+
+html:not(.is-android-app) .topbar-nav a[data-nav="adventure"] {
+  background: linear-gradient(135deg, rgba(180, 58, 47, 0.13), rgba(197, 150, 56, 0.14));
+  color: #9e2a20;
+  border: 1px solid rgba(180, 58, 47, 0.28);
+}
+
+html:not(.is-android-app) .topbar-nav a[data-nav="adventure"]:hover,
+html:not(.is-android-app) .topbar-nav a[data-nav="adventure"].active {
+  background: #b43a2f;
+  color: #fffdf8;
+  border-color: #b43a2f;
+  box-shadow: 0 6px 16px rgba(180, 58, 47, 0.25);
+}
+
+html:not(.is-android-app) .topbar-nav a[data-nav="cards"] {
+  background: rgba(197, 150, 56, 0.12);
+  color: #7c5612;
+  border: 1px solid rgba(197, 150, 56, 0.28);
+}
+
+html:not(.is-android-app) .topbar-nav a[data-nav="cards"]:hover,
+html:not(.is-android-app) .topbar-nav a[data-nav="cards"].active {
+  background: #1e1d1a;
+  color: #f6e7c4;
+  border-color: #1e1d1a;
+}
+
+html:not(.is-android-app) .topbar-nav a[data-nav="today"].active {
+  background: rgba(47, 79, 64, 0.13);
+  color: #244536;
+}
+
+html:not(.is-android-app) .topbar-nav a.active::after {
+  display: none;
+}
+
+.topbar-sound-btn {
+  border: 1px solid rgba(30, 29, 26, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: #544f46;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.topbar-sound-btn:hover { background: #fff; border-color: rgba(30, 29, 26, 0.34); }
+.topbar-sound-btn[aria-pressed="true"] { opacity: 0.62; }
+
+/* 3. 收紧顶部干扰条与标语留白，确保首屏核心按钮 100% 露出 */
+html:not(.is-android-app) .content-update-notice {
+  margin: 0 0 12px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  opacity: 0.88;
+}
+html:not(.is-android-app) .content-update-notice p { font-size: 12px; line-height: 1.5; }
+html:not(.is-android-app) .content-update-notice .btn { min-height: 30px; padding: 4px 11px; font-size: 12px; }
+
+.journal-desktop:not(.has-card-theme) .hub-heading {
+  margin-bottom: 14px;
+  padding: 2px 0 12px;
+}
+.journal-desktop:not(.has-card-theme) .hub-heading h1 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  margin: 2px 0 4px;
+}
+.journal-desktop:not(.has-card-theme) .hub-heading p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* 修复词库下拉框箭头掉行的问题 */
+.journal-desktop #desktopTodayBookSelect {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 36px 8px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. 首屏「1 主 2 辅」焦点布局：左=王牌水墨世界×毒舌小墨猫，右=今日必做主卡 */
+.journal-desktop .hub-focus-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.92fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .journal-desktop .hub-focus-stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* 王牌特色焦点卡：小墨猫 × 山河补墨 × 抽卡直达 */
+.home-spotlight-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #1f1d19;
+  background: linear-gradient(145deg, #fcfaf3 0%, #f3ece0 55%, #eae1d0 100%);
+  border: 1.5px solid rgba(30, 29, 26, 0.22);
+  box-shadow: 0 12px 32px rgba(26, 23, 18, 0.1);
+}
+
+.home-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/adventure/assets/world1-scroll-map.webp') right 45% / cover no-repeat;
+  opacity: 0.16;
+  filter: grayscale(1) contrast(1.15);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-spot-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1e1d1a;
+  color: #faf7ef;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.home-spot-world-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9e2a20;
+  background: rgba(180, 58, 47, 0.11);
+  border: 1px solid rgba(180, 58, 47, 0.26);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.home-spot-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: 14px;
+  align-items: center;
+}
+
+.home-spot-title {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: 0.05em;
+  color: #191815;
+}
+
+.home-spot-cat-bubble {
+  position: relative;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3a362f;
+}
+
+.home-spot-cat-bubble strong {
+  color: #a62c22;
+}
+
+.home-spot-cat-btn {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-spot-cat-btn:hover { transform: translateY(-4px) rotate(-3deg) scale(1.05); }
+.home-spot-cat-btn:active { transform: scale(0.94); }
+
+.home-spot-cat-btn img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(24, 21, 16, 0.24));
+}
+
+.home-spot-cat-hint {
+  position: absolute;
+  bottom: -4px;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(30, 29, 26, 0.82);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.home-spot-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.home-spot-metric {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(30, 29, 26, 0.1);
+}
+
+.home-spot-metric span {
+  display: block;
+  font-size: 11px;
+  color: #706a60;
+}
+
+.home-spot-metric strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #1e1d1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-spot-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-spot-primary {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 0;
+  background: linear-gradient(135deg, #b83d32, #96291f);
+  color: #fffdf8;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(180, 58, 47, 0.26);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.16s ease;
+}
+
+.home-spot-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(180, 58, 47, 0.34);
+  filter: brightness(1.04);
+}
+
+.home-spot-secondary {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(180, 134, 42, 0.45);
+  background: rgba(255, 252, 242, 0.92);
+  color: #6f4c0c;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.home-spot-secondary:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* 右侧「今日必做」主卡紧凑提亮，确保按钮完整落在首屏 */
+.journal-desktop .hub-focus-stage .hub-action {
+  padding: 20px 22px;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(28, 48, 39, 0.22);
+}
+
+.journal-desktop .hub-focus-stage .hub-action h3 {
+  font-size: 23px;
+  margin: 6px 0 4px;
+}
+
+.journal-desktop .hub-focus-stage #hubActionSummary {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.journal-desktop .hub-focus-stage .hub-task-row {
+  min-height: 40px;
+}
+
+.journal-desktop .hub-focus-stage .hub-daily-total {
+  margin-top: 8px;
+  padding: 8px 12px;
+}
+
+.journal-desktop .hub-focus-stage .hub-route-preview {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.journal-desktop .hub-focus-stage .hub-start {
+  margin-top: 12px;
+  min-height: 48px;
+  font-size: 15.5px;
+  font-weight: 700;
+  border-radius: 11px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.journal-desktop .hub-focus-stage .hub-action-help {
+  padding-top: 6px;
+  font-size: 11.5px;
+}
+
+/* 第二排：长期方向与选书面板紧凑横排，不抢首屏主戏 */
+.journal-desktop .hub-plan-compact-wrap {
+  margin-bottom: 18px;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan {
+  padding: 18px 22px;
+  border-radius: 14px;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-description {
+  padding: 10px 0 8px;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-description h3 {
+  font-size: 18px;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-metrics {
+  margin-top: 12px;
+  padding: 12px 0;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-metrics strong {
+  font-size: 24px;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-footer {
+  margin-top: 12px;
+}
+
+/* 5. 视图淡入过渡（方案 A 无硬切闪烁） */
+.view:not(.hidden) {
+  animation: mociViewEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mociViewEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. 全局触感按压回弹（方案 B 微交互） */
+button:not(:disabled),
+a.btn,
+a.depart-button,
+a.home-spot-primary,
+a.home-spot-secondary,
+.w1-card,
+.w1-draw-primary,
+.w1-draw-secondary {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+  transition-duration: 0.16s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):active,
+a.btn:active,
+a.depart-button:active,
+a.home-spot-primary:active,
+a.home-spot-secondary:active,
+.w1-draw-primary:active,
+.w1-draw-secondary:active {
+  transform: scale(0.97);
+}
+
+/* 跨页墨雾过渡幕布 */
+.moci-ink-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: radial-gradient(circle at 50% 45%, #2b2924, #141310);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  display: grid;
+  place-items: center;
+  color: #f3ece0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  letter-spacing: 0.22em;
+  font-size: 20px;
+}
+.moci-ink-veil.is-show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* 7. 方案 C：手机推广端深度适配 */
+@media (max-width: 720px) {
+  .home-spotlight-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .home-spot-hero {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 10px;
+  }
+  .home-spot-cat-btn img {
+    width: 72px;
+    height: 72px;
+  }
+  .home-spot-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .home-spot-metric {
+    padding: 6px 8px;
+  }
+  .home-spot-metric strong {
+    font-size: 12.5px;
+  }
+  .home-spot-actions {
+    flex-direction: column;
+  }
+  .home-spot-primary,
+  .home-spot-secondary {
+    width: 100%;
+    min-height: 46px;
+  }
+  .journal-desktop .hub-focus-stage .hub-action {
+    order: -1;
+    padding: 16px;
+  }
+  /* 手机端卡牌合集切换更顺手 */
+  .world-cards-switcher {
+    padding: 10px;
+    gap: 8px;
+  }
+  .world-switcher-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .world-switcher-tabs::-webkit-scrollbar { display: none; }
+  .world-switcher-tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    font-size: 13px;
+    padding: 6px 13px;
+  }
+  .w1-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view:not(.hidden) { animation: none; }
+  .moci-top-progress::after { animation: none; }
+}

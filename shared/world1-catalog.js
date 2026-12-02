@@ -509,7 +509,7 @@
       title: '掠柳春燕',
       rarity: 'N',
       category: '生灵',
-      image: '/cards/world1/w1-n-swallow.png',
+      image: '/cards/world1/w1-n-swallow.jpg',
       flavor: '剪尾轻轻擦过柳丝，把一整个春天的风势带进卷里。',
       detail_layers: [
         '两笔浓墨写翅，一笔轻撇成尾，轻盈得仿佛随时飞出画框。',
@@ -522,7 +522,7 @@
       title: '荷叶青蛙',
       rarity: 'N',
       category: '生灵',
-      image: '/cards/world1/w1-n-frog.png',
+      image: '/cards/world1/w1-n-frog.jpg',
       flavor: '它蹲在淡墨荷叶边仰头张望，身旁只荡开一圈细涟漪。',
       detail_layers: [
         '圆眼睛里写满认真，仿佛下一秒就要扑向空中的小虫。',

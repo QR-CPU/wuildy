@@ -43,14 +43,18 @@
         return;
       }
 
-      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在展开《山河补墨》卡牌合集……</p>';
+      if (this.data) {
+        this.paint();
+      } else {
+        mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在展开《山河补墨》卡牌合集……</p>';
+      }
       try {
         const res = await fetch('/api/desktop/worlds/world1/cards', { cache: 'no-store' });
         if (!res.ok) throw new Error('世界 01 卡牌合集读取失败');
         this.data = await res.json();
-        this.paint();
+        if (this.mode === 'world1') this.paint();
       } catch (err) {
-        mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
+        if (!this.data) mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
       }
     },
 
@@ -243,6 +247,7 @@
     openCardDetail(slug) {
       const c = this.data?.cards?.find(x => x.slug === slug);
       if (!c) return;
+      this.activeDetailSlug = slug;
       const modal = document.getElementById('cardModal');
       const reveal = document.getElementById('cardReveal');
       if (!modal || !reveal) return;
@@ -274,12 +279,31 @@
                 </div>`;
               }).join('')}
             </div>
-            <button type="button" class="w1-draw-secondary" id="w1DetailClose">关闭详情</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="w1-draw-secondary" id="w1DetailPrev">← 上一张</button>
+              <button type="button" class="w1-draw-secondary" id="w1DetailNext">下一张 →</button>
+              <button type="button" class="w1-draw-secondary" id="w1DetailClose" style="margin-left:auto">关闭详情</button>
+            </div>
           </div>
         </article>`;
 
       modal.classList.remove('hidden');
-      document.getElementById('w1DetailClose').onclick = () => modal.classList.add('hidden');
+      document.getElementById('w1DetailPrev').onclick = () => this.stepCardDetail(-1);
+      document.getElementById('w1DetailNext').onclick = () => this.stepCardDetail(1);
+      document.getElementById('w1DetailClose').onclick = () => {
+        this.activeDetailSlug = null;
+        modal.classList.add('hidden');
+      };
+    },
+
+    stepCardDetail(dir) {
+      if (this.mode !== 'world1' || !this.activeDetailSlug || !this.data?.cards?.length) return;
+      const list = this.data.cards;
+      const idx = list.findIndex(x => x.slug === this.activeDetailSlug);
+      if (idx < 0) return;
+      const next = list[(idx + dir + list.length) % list.length];
+      window.MociUX?.playTone?.('tap');
+      this.openCardDetail(next.slug);
     },
   };
 
@@ -290,14 +314,18 @@
     async render() {
       const mount = document.getElementById('achievementsMount');
       if (!mount) return;
-      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在核对累加成就……</p>';
+      if (this.data) {
+        this.paint();
+      } else {
+        mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在核对累加成就……</p>';
+      }
       try {
         const res = await fetch('/api/desktop/achievements', { cache: 'no-store' });
         if (!res.ok) throw new Error('成就读取失败');
         this.data = await res.json();
         this.paint();
       } catch (err) {
-        mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
+        if (!this.data) mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
       }
     },
 

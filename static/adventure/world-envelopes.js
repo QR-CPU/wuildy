@@ -37,16 +37,18 @@
       ]);
       if (worldsRes.ok) {
         const w = await worldsRes.json();
-        if (w.selectedBook) {
-          state.bookId = String(w.selectedBook.id || bookId || '');
-          state.bookName = w.selectedBook.name || '当前词书';
-          state.wordCount = Number(w.selectedBook.wordCount) || 0;
+        const activeBook = w.activeBook || w.selectedBook;
+        if (activeBook) {
+          state.bookId = String(activeBook.id || bookId || '');
+          state.bookName = activeBook.name || '当前词书';
+          state.wordCount = Number(activeBook.totalWords || activeBook.wordCount) || 0;
         }
         const w1 = (w.worlds || []).find(x => x.id === 'world1');
-        if (w1?.adaptation) {
-          state.w1Stages = w1.adaptation.stageCount || 10;
-          state.w1Tier = w1.adaptation.tierLabel || '标准篇';
-          state.w1Chapters = w1.adaptation.chapters || 1;
+        const plan = w1?.bookPlan || activeBook?.plan || w1?.adaptation;
+        if (plan) {
+          state.w1Stages = plan.stages || plan.stageCount || w1?.stageCount || 10;
+          state.w1Tier = plan.tierLabel || '标准篇';
+          state.w1Chapters = plan.chapterCount || plan.chapters || 1;
         }
       }
       if (campRes.ok) {
