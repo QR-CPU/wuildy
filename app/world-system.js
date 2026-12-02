@@ -266,25 +266,79 @@ function createWorldSystem(db) {
     const maxDayDraws = maxDayDrawsRow ? maxDayDrawsRow.m : 0;
     const midnightEvent = triggerHour !== null && triggerHour >= 0 && triggerHour < 5;
 
+    // 负向成就（摸鱼反面榜）实时统计
+    const lastStudyRow = db.prepare(`
+      SELECT MAX(d) AS last_day FROM (
+        SELECT date(ts) AS d FROM review_log
+        UNION ALL
+        SELECT date(last_review) AS d FROM progress WHERE last_review IS NOT NULL
+      )
+    `).get();
+    let daysSinceLastStudy = 0;
+    if (lastStudyRow?.last_day) {
+      const lastDate = new Date(`${lastStudyRow.last_day}T00:00:00`);
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      if (!Number.isNaN(lastDate.getTime())) {
+        daysSinceLastStudy = Math.max(0, Math.floor((todayStart.getTime() - lastDate.getTime()) / 86400000));
+      }
+    }
+    const overdueRow = db.prepare(`
+      SELECT MAX(CAST(julianday(date('now','localtime')) - julianday(date(target_date)) AS INTEGER)) AS max_overdue
+      FROM wordbooks
+      WHERE plan_active = 1 AND target_date IS NOT NULL AND date(target_date) < date('now','localtime')
+    `).get();
+    const maxOverdueDays = Math.max(0, Number(overdueRow?.max_overdue) || 0);
+    const progressCount = Number(db.prepare('SELECT COUNT(*) AS n FROM progress').get()?.n) || 0;
+    const duePending = Number(db.prepare(`
+      SELECT COUNT(*) AS n FROM progress
+      WHERE next_due IS NOT NULL AND datetime(next_due) <= datetime('now','localtime')
+    `).get()?.n) || 0;
+    const todayReviewed = Number(db.prepare(`
+      SELECT COUNT(*) AS n FROM review_log
+      WHERE date(ts) = date('now','localtime')
+    `).get()?.n) || 0;
+    const hasUnfinishedTask = progressCount > 0 && duePending > 0 && (todayReviewed === 0 || duePending >= 5);
+    const logTotals = db.prepare(`
+      SELECT
+        COALESCE(SUM(CASE WHEN correct = 1 THEN 1 ELSE 0 END), 0) AS ok_cnt,
+        COALESCE(SUM(CASE WHEN correct = 0 THEN 1 ELSE 0 END), 0) AS err_cnt
+      FROM review_log
+    `).get();
+    const progWrong = Number(db.prepare('SELECT COALESCE(SUM(wrong), 0) AS w FROM progress').get()?.w) || 0;
+    const totalWrong = Math.max(Number(logTotals?.err_cnt) || 0, progWrong);
+    const totalAttempted = (Number(logTotals?.ok_cnt) || 0) + (Number(logTotals?.err_cnt) || 0);
+    const accuracyPct = totalAttempted > 0 ? Math.round(((Number(logTotals?.ok_cnt) || 0) / totalAttempted) * 100) : 100;
+    const isTeflonBrain = totalAttempted >= 10 && accuracyPct < 65;
+    const availableDraws = Math.max(0, Math.floor(totalCorrect / Catalog.DRAW_RULES.wordsPerDraw) - totalDraws);
+
     const checks = {
-      learn_first_word:   { ok: totalCorrect >= 1, progress: Math.min(1, totalCorrect) },
-      learn_10_words:     { ok: totalCorrect >= 10, progress: Math.min(10, totalCorrect) },
-      learn_100_words:    { ok: totalCorrect >= 100, progress: Math.min(100, totalCorrect) },
-      learn_500_words:    { ok: totalCorrect >= 500, progress: Math.min(500, totalCorrect) },
-      stage_flawless:     { ok: hasFlawless, progress: hasFlawless ? 1 : 0 },
-      stage_perseverance: { ok: hasPerseverance, progress: hasPerseverance ? 1 : 0 },
-      card_first_draw:    { ok: totalDraws >= 1, progress: Math.min(1, totalDraws) },
-      card_first_r:       { ok: hasR, progress: hasR ? 1 : 0 },
-      card_first_sr:      { ok: hasSR, progress: hasSR ? 1 : 0 },
-      card_first_ur:      { ok: hasUR, progress: hasUR ? 1 : 0 },
-      card_deep_layer:    { ok: hasDeep, progress: hasDeep ? 1 : 0 },
-      card_wuyue_set:     { ok: wuyueCount >= 5, progress: wuyueCount },
-      card_world1_all:    { ok: ownedMap.size >= Catalog.CARDS.length, progress: ownedMap.size },
-      world1_stage_1:     { ok: clearedSet.has(1), progress: clearedSet.has(1) ? 1 : 0 },
-      world1_stage_7:     { ok: clearedSet.size >= 7 || clearedSet.has(7), progress: Math.min(7, clearedSet.size) },
-      world1_stage_14:    { ok: clearedSet.size >= 14, progress: Math.min(14, clearedSet.size) },
-      hidden_cat_treats:  { ok: maxDayDraws >= 3, progress: Math.min(3, maxDayDraws) },
-      hidden_midnight:    { ok: existing.has('hidden_midnight') || midnightEvent, progress: (existing.has('hidden_midnight') || midnightEvent) ? 1 : 0 },
+      learn_first_word:      { ok: totalCorrect >= 1, progress: Math.min(1, totalCorrect) },
+      learn_10_words:        { ok: totalCorrect >= 10, progress: Math.min(10, totalCorrect) },
+      learn_100_words:       { ok: totalCorrect >= 100, progress: Math.min(100, totalCorrect) },
+      learn_500_words:       { ok: totalCorrect >= 500, progress: Math.min(500, totalCorrect) },
+      stage_flawless:        { ok: hasFlawless, progress: hasFlawless ? 1 : 0 },
+      stage_perseverance:    { ok: hasPerseverance, progress: hasPerseverance ? 1 : 0 },
+      card_first_draw:       { ok: totalDraws >= 1, progress: Math.min(1, totalDraws) },
+      card_first_r:          { ok: hasR, progress: hasR ? 1 : 0 },
+      card_first_sr:         { ok: hasSR, progress: hasSR ? 1 : 0 },
+      card_first_ur:         { ok: hasUR, progress: hasUR ? 1 : 0 },
+      card_deep_layer:       { ok: hasDeep, progress: hasDeep ? 1 : 0 },
+      card_wuyue_set:        { ok: wuyueCount >= 5, progress: wuyueCount },
+      card_world1_all:       { ok: ownedMap.size >= Catalog.CARDS.length, progress: ownedMap.size },
+      world1_stage_1:        { ok: clearedSet.has(1), progress: clearedSet.has(1) ? 1 : 0 },
+      world1_stage_7:        { ok: clearedSet.size >= 7 || clearedSet.has(7), progress: Math.min(7, clearedSet.size) },
+      world1_stage_14:       { ok: clearedSet.size >= 14, progress: Math.min(14, clearedSet.size) },
+      hidden_cat_treats:     { ok: maxDayDraws >= 3, progress: Math.min(3, maxDayDraws) },
+      hidden_midnight:       { ok: existing.has('hidden_midnight') || midnightEvent, progress: (existing.has('hidden_midnight') || midnightEvent) ? 1 : 0 },
+      neg_idle_3d:           { ok: daysSinceLastStudy >= 3, progress: Math.min(3, daysSinceLastStudy) },
+      neg_idle_7d:           { ok: daysSinceLastStudy >= 7, progress: Math.min(7, daysSinceLastStudy) },
+      neg_unfinished_task:   { ok: hasUnfinishedTask, progress: hasUnfinishedTask ? 1 : 0 },
+      neg_plan_overdue_1d:   { ok: maxOverdueDays >= 1, progress: Math.min(1, maxOverdueDays) },
+      neg_plan_overdue_7d:   { ok: maxOverdueDays >= 7, progress: Math.min(7, maxOverdueDays) },
+      neg_mistake_collector: { ok: totalWrong >= 10, progress: Math.min(10, totalWrong) },
+      neg_teflon_brain:      { ok: isTeflonBrain, progress: isTeflonBrain ? 1 : 0 },
+      neg_hoard_draws:       { ok: availableDraws >= 3, progress: Math.min(3, availableDraws) },
     };
 
     // Dynamic Book × World achievements for all active wordbooks
@@ -337,6 +391,8 @@ function createWorldSystem(db) {
         bookId: def.bookId || null,
         bookName: def.bookName || null,
         category: def.category,
+        negative: Boolean(def.negative),
+        roastTag: def.roastTag || null,
         name: def.hidden && !unlocked ? '？？？' : def.name,
         desc: def.hidden && !unlocked ? '隐藏成就 · 达成条件后自动点亮' : def.desc,
         hidden: def.hidden,
@@ -350,9 +406,16 @@ function createWorldSystem(db) {
       };
     });
 
+    const negativeItems = items.filter(i => i.negative);
+    const positiveItems = items.filter(i => !i.negative);
+
     return {
       total: items.length,
       unlocked: items.filter(i => i.unlocked).length,
+      positiveTotal: positiveItems.length,
+      positiveUnlocked: positiveItems.filter(i => i.unlocked).length,
+      negativeTotal: negativeItems.length,
+      negativeUnlocked: negativeItems.filter(i => i.unlocked).length,
       worlds: Catalog.WORLDS,
       items,
     };

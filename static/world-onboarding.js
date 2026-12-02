@@ -13,52 +13,52 @@
   const HOME_STEPS = [
     {
       target: null,
-      kicker: '引导 1 / 5',
-      title: '30 秒认识墨词',
-      catLine: '“跟着高亮逛一圈，马上上手！”',
-      body: '每天只需两件事：左边背今日词，右边进世界闯关抽卡。',
+      kicker: '引导 1 / 5 · 全站速览',
+      title: '30 秒看懂墨词怎么用',
+      catLine: '“4 个高亮一步步指给你看，看完立刻上手！”',
+      body: '墨词集「今日背词」「世界闯关 & 抽卡」「英语训练（真题卷）」「电影院」于一体，常用按钮都在眼前。',
       highlights: [
-        '按 Esc 可随时跳过，之后可在「更多」重看',
+        '按 Esc 可随时跳过，之后可在「更多」里重看',
       ],
     },
     {
       target: '.hub-action',
-      kicker: '引导 2 / 5 · 今日任务',
-      title: '点这里开始今日学习',
-      catLine: '“系统已排好复习和新词，直接点开始就行。”',
-      body: '优先复习到期词，再学今日新词；需要查看路线或已学记录时，点底部「详情与更多」。',
+      kicker: '引导 2 / 5 · 今日背词',
+      title: '每天先点「开始今日学习」',
+      catLine: '“系统已按遗忘曲线算好复习和新词，直接点开始！”',
+      body: '先复习到期词，再学今日新词；答错会自动出现「错题回炉」，详细路线与已学记录藏在底部「详情与更多」。',
       highlights: [
-        '有错题时会自动出现「错题回炉」按钮',
-      ],
-    },
-    {
-      target: '.hub-plan',
-      kicker: '引导 3 / 5 · 词库与计划',
-      title: '切换词库、设置目标日期',
-      catLine: '“每本词书进度分开存，放心切！”',
-      body: '下拉直接换词书，点右侧「调整计划」按考试日期自动排每日词量。',
-      highlights: [
-        '新建或导入词库请点顶栏「词库」',
+        '不用自己挑词，每天顺着这一张卡背完即可',
       ],
     },
     {
       target: '#homeWorldSpotlight',
-      kicker: '引导 4 / 5 · 世界闯关',
-      title: '选世界闯关、满 10 词抽卡',
-      catLine: '“点我头像可以互动哦～”',
-      body: '点「选世界闯关」拆信挑世界，每答对 10 词可免费抽一张卡。',
+      kicker: '引导 3 / 5 · 世界闯关 × 卡牌图鉴',
+      title: '边闯关边攒卡，卡牌入口就在这',
+      catLine: '“点我头像会互动！每答对 10 词点右边「卡牌图鉴」免费抽卡～”',
+      body: '点「选世界闯关」拆信进入主题世界地图背词；点旁边的「卡牌图鉴」查看经典与世界卡册并免费抽卡。',
       highlights: [
-        '词书不同会自动匹配关数',
+        '换不同词书，世界会自动匹配对应的关卡数量',
       ],
     },
     {
-      target: '.topbar-nav',
-      kicker: '引导 5 / 5 · 顶栏导航',
-      title: '常用在顶栏，其余在「更多」',
-      catLine: '“看完我就收起引导按钮啦，加油！”',
-      body: '学习数据、英语训练、电影院、成就墙与重看引导都收在「更多 ▾」里。',
+      target: '.hub-plan',
+      kicker: '引导 4 / 5 · 当前词库与计划',
+      title: '在这里换词书、定计划、管词库',
+      catLine: '“想导入自己的生词本？直接点右侧「管理词库」！”',
+      body: '下拉直接切换正在背的词书；点「调整计划」按考试日期自动分配每日词量；点「管理词库」浏览或新建词书。',
       highlights: [
-        '点 🔊 可随时开关轻音效',
+        '每本词书的复习进度与世界关数都独立保存',
+      ],
+    },
+    {
+      target: '.topbar-nav, .bottom-nav',
+      kicker: '引导 5 / 5 · 主导航栏',
+      title: '直达真题卷与电影院',
+      catLine: '“看完引导按钮会自动收起，去「更多」还能看欠欠的负向成就哦！”',
+      body: '顶栏固定「今日 / 世界闯关 / 英语训练（真题卷）/ 电影院」四大功能；学习数据、正负成就墙与重看引导都在「更多 ▾」里。',
+      highlights: [
+        '手机端底部导航同样一键直达，点 🔊 可开关轻音效',
       ],
     },
   ];
@@ -175,11 +175,11 @@
 
   function findVisibleTarget(selector) {
     if (!selector) return null;
-    const el = document.querySelector(selector);
-    if (!el) return null;
-    const rect = el.getBoundingClientRect();
-    if (rect.width < 8 || rect.height < 8) return null;
-    return el;
+    for (const el of document.querySelectorAll(selector)) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width >= 8 && rect.height >= 8) return el;
+    }
+    return null;
   }
 
   function startSpotlightTour(steps, storageKey, { isHome = false, returnFocusTo = null } = {}) {
@@ -498,8 +498,8 @@
       if (spotDraw) spotDraw.textContent = w1.availableDraws > 0 ? `余 ${w1.availableDraws} 抽` : `${w1.cardsOwned}/${w1.totalCards} 张`;
       if (spotCardBtn) {
         spotCardBtn.textContent = w1.availableDraws > 0
-          ? `✦ 抽卡 (${w1.availableDraws}) ↗`
-          : '✦ 抽卡 ↗';
+          ? `✦ 卡牌图鉴 (${w1.availableDraws}抽) ↗`
+          : '✦ 卡牌图鉴 ↗';
       }
       if (spotBubble && book.easterEgg?.catLine && !spotBubble.dataset.userClicked) {
         spotBubble.textContent = `“${book.easterEgg.catLine}”`;
@@ -578,6 +578,16 @@
         try { panel?.hidePopover?.(); } catch {}
         panel?.classList.remove('is-open');
         openHomeTour(document.getElementById('mociMoreNavBtn'));
+      });
+    }
+
+    const mobileReplayBtn = document.getElementById('mociMobileReplayGuideBtn');
+    if (mobileReplayBtn) {
+      mobileReplayBtn.addEventListener('click', () => {
+        const sheet = document.getElementById('mociMobileMoreSheet');
+        try { sheet?.hidePopover?.(); } catch {}
+        sheet?.classList.remove('is-open');
+        openHomeTour(document.getElementById('mociMobileMoreBtn'));
       });
     }
 

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="theme-layout.css?v=20261126-study">
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
-<link rel="stylesheet" href="world-gallery.css?v=20261202d">
-<link rel="stylesheet" href="ux-polish.css?v=20261202e">
+<link rel="stylesheet" href="world-gallery.css?v=20261202f">
+<link rel="stylesheet" href="ux-polish.css?v=20261202g">
 </head>
 <body>
 <div class="grain"></div>
@@ -44,22 +44,24 @@
   </a>
   <nav class="topbar-nav" aria-label="主导航">
     <a href="#/" data-nav="today">今日</a>
-    <a href="#/adventure" data-nav="adventure">✦ 世界闯关</a>
-    <a href="#/cards" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
-    <a href="#/books" data-nav="books">词库</a>
+    <a href="#/adventure" data-nav="adventure">世界闯关</a>
+    <a href="/practice/" class="desktop-only" data-nav="practice" title="英语真题卷与听力读写">英语训练</a>
+    <a href="#/cinema" class="desktop-only" data-nav="cinema" title="看片积累地道表达">电影院</a>
+    <a href="#/cards" class="android-only-nav" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
+    <a href="#/books" class="android-only-nav" data-nav="books">词库</a>
     <a href="#/stats" class="android-only-nav" data-nav="stats">学习数据</a>
     <div class="topbar-more-wrap desktop-only">
       <button type="button" class="topbar-more-btn" id="mociMoreNavBtn" popovertarget="mociMoreNavPanel" aria-controls="mociMoreNavPanel" aria-expanded="false">更多 <span class="topbar-more-caret" aria-hidden="true">▾</span></button>
       <div id="mociMoreNavPanel" class="topbar-more-panel" popover="auto" aria-label="更多功能">
         <a href="#/stats" data-nav="stats"><span class="more-nav-ico" aria-hidden="true">📊</span><span><strong>学习数据</strong><small>7 天曲线</small></span></a>
-        <a href="/practice/" class="desktop-only" data-nav="practice"><span class="more-nav-ico" aria-hidden="true">🎧</span><span><strong>英语训练</strong><small>听力读写</small></span></a>
-        <a href="#/cinema" class="desktop-only" data-nav="cinema"><span class="more-nav-ico" aria-hidden="true">🎬</span><span><strong>电影院</strong><small>看片学词</small></span></a>
-        <a href="#/achievements" class="desktop-only" data-nav="achievements"><span class="more-nav-ico" aria-hidden="true">🏆</span><span><strong>成就墙</strong><small>勋章称号</small></span></a>
+        <a href="#/achievements" class="desktop-only" data-nav="achievements"><span class="more-nav-ico" aria-hidden="true">🏆</span><span><strong>成就墙</strong><small>正负双榜</small></span></a>
+        <a href="#/books" data-nav="books"><span class="more-nav-ico" aria-hidden="true">📚</span><span><strong>词库管理</strong><small>换书导入</small></span></a>
+        <a href="#/cards" data-nav="cards"><span class="more-nav-ico" aria-hidden="true">🃏</span><span><strong>卡牌图鉴</strong><small>抽卡收藏</small></span></a>
         <hr class="more-nav-sep">
         <button type="button" class="more-nav-action" id="mociReplayGuideBtn"><span class="more-nav-ico" aria-hidden="true">🐾</span><span><strong>重看引导</strong><small>5 步导览</small></span></button>
       </div>
     </div>
-    <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关水墨古琴轻音效">🔊</button>
+    <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关古琴水墨轻音效">🔊</button>
     <button type="button" class="desktop-only topbar-guide-btn" id="openOnboardingBtn" title="开始新手分步引导">? 引导</button>
   </nav>
   <div class="topbar-stats" id="topStats" aria-label="学习概览"></div>
@@ -143,7 +145,7 @@
             </div>
             <div class="home-spot-actions">
               <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">✉ 选世界闯关 →</a>
-              <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 抽卡 ↗</a>
+              <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 卡牌图鉴 ↗</a>
             </div>
           </article>
         </div>
@@ -190,7 +192,10 @@
               </div>
               <div class="hub-plan-footer">
                 <p id="hubPlanFootnote">已有学习记录和复习计划都会保留。</p>
-                <button type="button" class="hub-plan-edit" id="hubEditPlan">学习计划 <span aria-hidden="true">↗</span></button>
+                <div class="hub-plan-actions">
+                  <button type="button" class="hub-plan-edit" id="hubEditPlan">调整计划 <span aria-hidden="true">↗</span></button>
+                  <a class="hub-plan-books-btn" id="hubManageBooksBtn" href="#/books">管理词库 <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </div>
           </article>
@@ -640,20 +645,43 @@
   <a href="#/" data-nav="today" aria-label="今日">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M9 20v-6h6v6"/></svg><span>今日</span>
   </a>
-  <a href="#/books" data-nav="books" aria-label="词库">
+  <a href="#/books" class="android-only-bottom" data-nav="books" aria-label="词库">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 8h6M9 11h6"/></svg><span>词库</span>
+  </a>
+  <a href="#/adventure" data-nav="adventure" aria-label="世界闯关">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg><span>闯关</span>
   </a>
   <a href="/practice/?open=shelf" class="web-training-tab" data-nav="practice" aria-label="英语训练">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8.5 10.5 1.5 1.5 3-3M8.5 15.5h7"/></svg><span>训练</span>
   </a>
-  <a href="#/adventure" data-nav="adventure" aria-label="旅行与咒语"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg><span>旅行</span></a>
-  <a href="#/cards" data-nav="cards" aria-label="卡册">
+  <a href="#/cinema" class="mobile-web-tab" data-nav="cinema" aria-label="电影院">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>电影院</span>
+  </a>
+  <a href="#/cards" class="android-only-bottom" data-nav="cards" aria-label="卡册">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8 4V2.5h8V4M9 9h6M9 13h6M9 17h3"/></svg><span>卡册</span><i class="bottom-card-dot hidden" id="bottomCardDot"></i>
   </a>
-  <a href="#/stats" data-nav="stats" aria-label="我的学习数据">
+  <a href="#/stats" class="android-only-bottom" data-nav="stats" aria-label="我的学习数据">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V10M12 16V5M17.5 16v-3"/><path d="m5 7 5-3 4 4 5-3"/></svg><span>我的</span>
   </a>
+  <button type="button" class="mobile-web-tab mobile-more-tab" id="mociMobileMoreBtn" popovertarget="mociMobileMoreSheet" aria-controls="mociMobileMoreSheet" aria-expanded="false" aria-label="更多功能">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><span>更多</span>
+  </button>
 </nav>
+
+<div id="mociMobileMoreSheet" class="moci-mobile-sheet" popover="auto" aria-label="更多功能菜单">
+  <div class="moci-mobile-sheet-head">
+    <strong>更多功能</strong>
+    <button type="button" class="moci-mobile-sheet-close" popovertarget="mociMobileMoreSheet" popovertargetaction="hide" aria-label="关闭">✕</button>
+  </div>
+  <div class="moci-mobile-sheet-grid">
+    <a href="#/books" data-nav="books"><span>📚</span><strong>词库管理</strong></a>
+    <a href="#/cards" data-nav="cards"><span>🃏</span><strong>卡牌图鉴</strong></a>
+    <a href="#/stats" data-nav="stats"><span>📊</span><strong>学习数据</strong></a>
+    <a href="#/achievements" data-nav="achievements"><span>🏆</span><strong>成就墙</strong></a>
+    <button type="button" data-moci-sound-toggle aria-pressed="false"><span>🔊</span><strong>音效开关</strong></button>
+    <button type="button" id="mociMobileReplayGuideBtn"><span>🐾</span><strong>重看引导</strong></button>
+  </div>
+</div>
 
 <!-- 抽卡结果弹窗 -->
 <div class="modal-mask hidden" id="cardModal" role="dialog" aria-modal="true" aria-label="卡牌详情">
@@ -795,7 +823,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202c"></script><script src="world-gallery.js?v=20261202d"></script>
-<script src="world-onboarding.js?v=20261202e"></script><script src="app.js?v=20261202e"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202f"></script><script src="world-gallery.js?v=20261202f"></script>
+<script src="world-onboarding.js?v=20261202f"></script><script src="app.js?v=20261202f"></script>
 </body>
 </html>

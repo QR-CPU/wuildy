@@ -154,3 +154,32 @@ test('adaptive book-world stage counts (6/10/14/28), isolated per-book progress,
   assert.ok(list.worlds.some(w => w.id === 'world1' && w.status === 'available'));
   assert.ok(list.worlds.some(w => w.id === 'world2' && w.status === 'coming_soon'));
 });
+
+test('cheeky negative achievements track idle days, overdue plans, unfinished tasks, mistakes, and hoarded draws', (t) => {
+  const { db, bookId, ws } = createIsolatedStore(t);
+
+  // Fresh account should not falsely unlock negative achievements
+  const initial = ws.getAchievementsState();
+  assert.equal(initial.negativeTotal, 8);
+  assert.equal(initial.negativeUnlocked, 0);
+
+  // Simulate 10 days idle, overdue plan by 10 days, unfinished due word, 12 wrong answers, 35 correct (3 hoarded draws)
+  db.prepare("UPDATE wordbooks SET plan_active = 1, target_date = date('now', 'localtime', '-10 days') WHERE id = ?").run(bookId);
+  const wordId = db.prepare('SELECT id FROM words LIMIT 1').get().id;
+  db.prepare("INSERT INTO progress (word_id, correct, wrong, streak, last_review, next_due) VALUES (?, 3, 12, 0, datetime('now', 'localtime', '-10 days'), datetime('now', 'localtime', '-2 days'))").run(wordId);
+  const logStmt = db.prepare("INSERT INTO review_log (word_id, correct, outcome, ts) VALUES (?, ?, ?, datetime('now', 'localtime', '-10 days'))");
+  for (let i = 0; i < 30; i++) logStmt.run(wordId, 1, 'first_correct');
+  for (let i = 0; i < 20; i++) logStmt.run(wordId, 0, 'wrong');
+
+  const after = ws.getAchievementsState();
+  const unlockedIds = new Set(after.items.filter(i => i.unlocked).map(i => i.id));
+  assert.ok(unlockedIds.has('neg_idle_3d'));
+  assert.ok(unlockedIds.has('neg_idle_7d'));
+  assert.ok(unlockedIds.has('neg_unfinished_task'));
+  assert.ok(unlockedIds.has('neg_plan_overdue_1d'));
+  assert.ok(unlockedIds.has('neg_plan_overdue_7d'));
+  assert.ok(unlockedIds.has('neg_mistake_collector'));
+  assert.ok(unlockedIds.has('neg_teflon_brain'));
+  assert.ok(unlockedIds.has('neg_hoard_draws'));
+  assert.equal(after.negativeUnlocked, 8);
+});

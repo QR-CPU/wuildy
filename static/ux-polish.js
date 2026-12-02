@@ -236,7 +236,12 @@
   function syncMuteButtons() {
     document.querySelectorAll('#mociSoundToggle, [data-moci-sound-toggle]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(muted));
-      btn.textContent = muted ? '🔇' : '🔊';
+      const iconSpan = btn.querySelector('span');
+      if (iconSpan && btn.querySelector('strong')) {
+        iconSpan.textContent = muted ? '🔇' : '🔊';
+      } else {
+        btn.textContent = muted ? '🔇' : '🔊';
+      }
       btn.title = muted ? '已静音（点击开启古琴水墨轻音效）' : '古琴水墨轻音效已开启（点击静音）';
     });
   }
@@ -271,8 +276,14 @@
 
     const syncMoreActive = () => {
       const hash = location.hash || '#/';
-      const inMore = /^#\/(stats|cinema|achievements)\b/.test(hash) || location.pathname.startsWith('/practice');
+      const inMore = /^#\/(stats|achievements|books|book|cards)\b/.test(hash);
       btn.classList.toggle('is-active', inMore);
+      const mobileMoreBtn = document.getElementById('mociMobileMoreBtn');
+      if (mobileMoreBtn) mobileMoreBtn.classList.toggle('is-active', inMore);
+      document.querySelectorAll('.topbar-nav > a[data-nav]').forEach(a => {
+        if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
     };
 
     if (supportsPopover) {
@@ -311,7 +322,35 @@
     });
 
     window.addEventListener('hashchange', syncMoreActive);
+    setTimeout(syncMoreActive, 60);
     syncMoreActive();
+
+    // 手机底部「更多」原生 Popover 面板
+    const mobileBtn = document.getElementById('mociMobileMoreBtn');
+    const mobileSheet = document.getElementById('mociMobileMoreSheet');
+    if (mobileBtn && mobileSheet) {
+      if (supportsPopover) {
+        mobileSheet.addEventListener('toggle', e => {
+          const isOpen = e.newState === 'open';
+          mobileBtn.setAttribute('aria-expanded', String(isOpen));
+          if (isOpen) playTone('menu');
+        });
+      } else {
+        mobileBtn.addEventListener('click', () => {
+          const open = !mobileSheet.classList.contains('is-open');
+          mobileSheet.classList.toggle('is-open', open);
+          mobileBtn.setAttribute('aria-expanded', String(open));
+          if (open) playTone('menu');
+        });
+      }
+      mobileSheet.addEventListener('click', e => {
+        if (e.target.closest('a, #mociMobileReplayGuideBtn')) {
+          playTone('tap');
+          try { if (supportsPopover && mobileSheet.matches(':popover-open')) mobileSheet.hidePopover(); } catch {}
+          mobileSheet.classList.remove('is-open');
+        }
+      });
+    }
   }
 
   // ---- 顶部极细朱砂加载条 ----

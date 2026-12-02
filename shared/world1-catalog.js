@@ -617,6 +617,15 @@
     // 隐藏型
     { id: 'hidden_cat_treats',  scope: 'world1', category: '隐藏', name: '猫主子的认可', desc: '单日在《山河补墨》抽卡达到 3 次。',     hidden: true,  estRate: 14,  target: 3 },
     { id: 'hidden_midnight',    scope: 'global', category: '隐藏', name: '深夜研墨',     desc: '在凌晨 0:00–4:59 期间完成一次闯关或抽卡。', hidden: true, estRate: 4.2, target: 1 },
+    // 欠欠负向成就（摸鱼反面榜）
+    { id: 'neg_idle_3d',           scope: 'negative', category: '负向', negative: true, roastTag: '轻度摸鱼', name: '三天打鱼',       desc: '距上次背单词已经躺平满 3 天，生词本正在角落里默默积灰。',           hidden: false, estRate: 64, target: 3 },
+    { id: 'neg_idle_7d',           scope: 'negative', category: '负向', negative: true, roastTag: '查无此人', name: '词海失联',       desc: '整整 7 天没碰过单词！词典都要长蘑菇了，小墨猫已发寻人启事。',       hidden: false, estRate: 39, target: 7 },
+    { id: 'neg_unfinished_task',   scope: 'negative', category: '负向', negative: true, roastTag: '拖延选手', name: '半途而废大师',   desc: '今日背词任务还悬在半空没清完——今天先欠着，明天利息翻倍哦～',        hidden: false, estRate: 72, target: 1 },
+    { id: 'neg_plan_overdue_1d',   scope: 'negative', category: '负向', negative: true, roastTag: '鸽王初阶', name: '明天一定背',     desc: '学习计划已逾期 1 天以上，恭喜荣获「拖延症荣誉校友」称号。',           hidden: false, estRate: 53, target: 1 },
+    { id: 'neg_plan_overdue_7d',   scope: 'negative', category: '负向', negative: true, roastTag: '资深鸽王', name: '逾期考古学家',   desc: '计划逾期满 7 天，当初定下的目标日期已经成功晋升为历史文物。',         hidden: false, estRate: 28, target: 7 },
+    { id: 'neg_mistake_collector', scope: 'negative', category: '负向', negative: true, roastTag: '避正就错', name: '错题收藏家',     desc: '累计答错 10 次以上——精准避开所有正确答案，也算一种稀有天赋。',       hidden: false, estRate: 61, target: 10 },
+    { id: 'neg_teflon_brain',      scope: 'negative', category: '负向', negative: true, roastTag: '防粘涂层', name: '脑子自带防粘锅', desc: '作答 10 题以上但正确率不足 65%，单词进脑子滑得比煎蛋还快。',         hidden: false, estRate: 33, target: 1 },
+    { id: 'neg_hoard_draws',       scope: 'negative', category: '负向', negative: true, roastTag: '憋卡忍者', name: '有抽不抽忍者',   desc: '手里攒了 3 次以上免费抽卡却忍着不去点，欧气放久了可是会过期的！',    hidden: false, estRate: 41, target: 3 },
   ]);
 
   const WUYUE_SLUGS = Object.freeze([

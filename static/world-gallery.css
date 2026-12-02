@@ -678,3 +678,72 @@
   font-size: 13.5px;
   color: rgba(244, 239, 230, 0.78);
 }
+
+/* 欠欠负向成就（摸鱼反面榜）专属俏皮视觉 */
+.ach-hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ach-stat-neg strong {
+  color: #8a4b08;
+}
+
+.w1-filter-pill.is-neg-tab {
+  border-color: rgba(180, 108, 22, 0.34);
+  color: #7c440a;
+  background: #fff9ee;
+}
+
+.w1-filter-pill.is-neg-tab[aria-pressed="true"] {
+  background: #7c440a;
+  border-color: #7c440a;
+  color: #fffdf8;
+}
+
+.ach-card.is-negative {
+  border-style: dashed;
+  border-color: rgba(154, 92, 24, 0.28);
+  background: #fdfaf3;
+}
+
+.ach-card.is-negative.is-unlocked {
+  border-style: solid;
+  border-color: rgba(180, 108, 22, 0.52);
+  background: linear-gradient(155deg, #fffaf0, #f9eed9);
+  box-shadow: 0 8px 20px rgba(154, 92, 24, 0.1);
+}
+
+.ach-card.is-negative .ach-progress-track span {
+  background: linear-gradient(90deg, #d9822b, #a8481b);
+}
+
+.ach-tier[data-tier="negative"] {
+  background: rgba(180, 108, 22, 0.14);
+  color: #7c440a;
+  border: 1px solid rgba(180, 108, 22, 0.28);
+}
+
+@media (max-width: 720px) {
+  .ach-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+  .ach-hero-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .w1-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .w1-filter-pills::-webkit-scrollbar { display: none; }
+  .w1-filter-pill { flex: 0 0 auto; min-height: 36px; }
+  .ach-grid { grid-template-columns: 1fr; gap: 10px; }
+}

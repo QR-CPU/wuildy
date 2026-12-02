@@ -349,61 +349,81 @@
         if (this.category === 'global') return i.scope === 'global';
         if (this.category === 'world1') return i.scope === 'world1';
         if (this.category === 'book_world') return i.scope === 'book_world';
+        if (this.category === 'negative') return Boolean(i.negative || i.scope === 'negative');
         if (this.category === 'coming_soon') return false;
         return i.category === this.category;
       });
+      const negUnlocked = d.negativeUnlocked ?? d.items.filter(i => i.negative && i.unlocked).length;
+      const negTotal = d.negativeTotal ?? d.items.filter(i => i.negative).length;
       const filterTabs = [
         { key: 'all', label: `全部 (${d.total})` },
+        { key: 'negative', label: `😈 摸鱼负向榜 (${negUnlocked}/${negTotal})` },
         { key: 'global', label: '通用成长' },
-        { key: 'world1', label: '世界 01 · 山河补墨' },
-        { key: 'book_world', label: '词书 × 世界联动' },
+        { key: 'world1', label: '世界 01' },
+        { key: 'book_world', label: '词书联动' },
         { key: '隐藏', label: '隐藏彩蛋' },
-        { key: 'coming_soon', label: '更多世界 · 敬请期待' },
+        { key: 'coming_soon', label: '更多世界' },
       ];
       mount.innerHTML = `
         <section class="ach-hero">
           <div>
-            <p class="w1-gallery-kicker">MULTI-WORLD CUMULATIVE ACHIEVEMENTS</p>
+            <p class="w1-gallery-kicker">ACHIEVEMENTS · 正负双榜</p>
             <h1>墨词成就墙</h1>
-            <p style="margin:0;color:#5b564e;font-size:13.5px">三层累加成就：通用学习 + 世界专属 + 每本「词书 × 世界」定制勋章（不同词书适配不同关数与专属成就）</p>
+            <p style="margin:0;color:#5b564e;font-size:13px">认真背词点亮正经勋章，摸鱼拖延解锁欠欠负向成就。</p>
           </div>
-          <div class="w1-stat-box">
-            <span>已点亮成就</span>
-            <strong style="color:#b43a2f">${d.unlocked} / ${d.total}</strong>
+          <div class="ach-hero-stats">
+            <div class="w1-stat-box">
+              <span>已点亮</span>
+              <strong style="color:#b43a2f">${d.unlocked} / ${d.total}</strong>
+            </div>
+            <div class="w1-stat-box ach-stat-neg">
+              <span>😈 负向踩雷</span>
+              <strong>${negUnlocked} / ${negTotal}</strong>
+            </div>
           </div>
         </section>
 
         <div class="w1-filter-pills" style="margin-bottom:16px">
           ${filterTabs.map(tab =>
-            `<button type="button" class="w1-filter-pill" data-ach-cat="${tab.key}" aria-pressed="${this.category === tab.key}">${tab.label}</button>`
+            `<button type="button" class="w1-filter-pill${tab.key === 'negative' ? ' is-neg-tab' : ''}" data-ach-cat="${tab.key}" aria-pressed="${this.category === tab.key}">${tab.label}</button>`
           ).join('')}
         </div>
 
         ${this.category === 'coming_soon' ? `
           <div class="ach-coming-soon">
-            <strong>WORLD 02 / WORLD 03+ · 更多世界成就筹备中</strong>
-            <p>未来开放新世界后，每个世界都会拥有独立的世界探索成就与全新的「词书 × 世界」专属联动勋章，敬请期待！</p>
+            <strong>WORLD 02+ · 更多世界成就筹备中</strong>
+            <p>未来开放新世界后，每个世界都会拥有独立探索勋章与词书联动成就。</p>
           </div>
         ` : `
         <div class="ach-grid">
           ${list.map(item => {
             const pct = Math.min(100, Math.round((item.progress / Math.max(1, item.target)) * 100));
-            const scopeTag = item.scope === 'book_world'
-              ? `词书联动 · ${item.bookName || '自选词书'}`
-              : item.scope === 'world1'
-                ? '世界 01 · 山河补墨'
-                : '通用成长';
+            const isNeg = Boolean(item.negative || item.scope === 'negative');
+            const scopeTag = isNeg
+              ? '😈 摸鱼反面榜'
+              : item.scope === 'book_world'
+                ? `词书联动 · ${item.bookName || '自选词书'}`
+                : item.scope === 'world1'
+                  ? '世界 01'
+                  : '通用成长';
+            const icon = isNeg
+              ? (item.unlocked ? '😈 ' : '🫣 ')
+              : (item.unlocked ? '🏅 ' : '🔒 ');
+            const badgeText = isNeg
+              ? (item.roastTag || '欠欠认证')
+              : item.rarityTier.label;
+            const badgeTier = isNeg ? 'negative' : item.rarityTier.key;
             return `
-              <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}">
+              <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}${isNeg ? ' is-negative' : ''}">
                 <div class="ach-card-top">
-                  <strong style="font-size:15.5px">${item.unlocked ? '🏅 ' : '🔒 '}${esc(item.name)}</strong>
-                  <span class="ach-tier" data-tier="${esc(item.rarityTier.key)}">${esc(item.rarityTier.label)}</span>
+                  <strong style="font-size:15px">${icon}${esc(item.name)}</strong>
+                  <span class="ach-tier" data-tier="${esc(badgeTier)}">${esc(badgeText)}</span>
                 </div>
-                <p style="margin:0;font-size:13px;color:#5b564e">${esc(item.desc)}</p>
+                <p style="margin:0;font-size:12.5px;color:#5b564e">${esc(item.desc)}</p>
                 <div class="ach-progress-track"><span style="width:${pct}%"></span></div>
-                <small style="display:flex;justify-content:space-between;color:#7c776d;font-size:11.5px;gap:8px;flex-wrap:wrap">
-                  <span>${esc(scopeTag)} · 进度 ${item.progress} / ${item.target}</span>
-                  <span>${item.unlocked ? `已解锁 ${String(item.unlockedAt || '').slice(0, 10)}` : `参考解锁率 ${item.estRate}%`}</span>
+                <small style="display:flex;justify-content:space-between;color:#7c776d;font-size:11px;gap:8px;flex-wrap:wrap">
+                  <span>${esc(scopeTag)} · ${item.progress} / ${item.target}</span>
+                  <span>${item.unlocked ? `${isNeg ? '踩雷于' : '已解锁'} ${String(item.unlockedAt || '').slice(0, 10)}` : `参考率 ${item.estRate}%`}</span>
                 </small>
               </article>`;
           }).join('')}

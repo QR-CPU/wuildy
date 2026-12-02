@@ -29,23 +29,29 @@
   100% { transform: translateX(310%); }
 }
 
-/* 2. 顶部导航：极简单行布局（今日 / 世界闯关 / 卡牌 / 词库 / 更多 ▾），杜绝双行拥挤 */
-html:not(.is-android-app) .android-only-nav {
+/* 2. 顶部导航：极简统一风格（今日 / 世界闯关 / 英语训练 / 电影院 / 更多 ▾），去除五颜六色的杂乱区分 */
+html:not(.is-android-app) .android-only-nav,
+html:not(.is-android-app) .android-only-bottom {
+  display: none !important;
+}
+
+html.is-android-app .mobile-web-tab,
+html.is-android-app .moci-mobile-sheet {
   display: none !important;
 }
 
 :root:not(.is-android-app) .moci-desktop-shell {
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 16px;
-  min-height: 62px;
-  padding: 9px 28px;
+  min-height: 60px;
+  padding: 8px 28px;
 }
 
 @media (max-width: 1120px) and (min-width: 721px) {
   :root:not(.is-android-app) .moci-desktop-shell {
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 12px;
-    padding: 8px 20px;
+    padding: 8px 18px;
   }
   :root:not(.is-android-app) .moci-desktop-shell .topbar-nav {
     grid-column: auto;
@@ -76,7 +82,7 @@ html:not(.is-android-app) .android-only-nav {
   line-height: 1.15;
 }
 
-@media (max-width: 900px) and (min-width: 721px) {
+@media (max-width: 920px) and (min-width: 721px) {
   :root:not(.is-android-app) .moci-desktop-shell .topbar-stats .stat:nth-child(2) {
     display: none;
   }
@@ -85,12 +91,14 @@ html:not(.is-android-app) .android-only-nav {
 html:not(.is-android-app) .topbar-nav {
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: nowrap;
 }
 
+/* 所有顶栏入口采用同一套克制温润的样式，仅用选中态指示当前页（Modern Web Guidance: navbar） */
 html:not(.is-android-app) .topbar-nav > a,
 html:not(.is-android-app) .topbar-more-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -98,65 +106,51 @@ html:not(.is-android-app) .topbar-more-btn {
   min-height: 36px;
   padding: 6px 13px;
   font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #3a352e;
-  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #4a443b;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
   white-space: nowrap;
   font-family: inherit;
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 html:not(.is-android-app) .topbar-nav > a:hover,
 html:not(.is-android-app) .topbar-more-btn:hover {
-  color: #1f1c17;
-  background: rgba(31, 28, 23, 0.06);
+  color: #1c1915;
+  background: rgba(30, 29, 26, 0.055);
 }
 
-/* 核心入口视觉层级：今日 / 世界闯关 / 卡牌 */
-html:not(.is-android-app) .topbar-nav > a[data-nav="today"].active {
-  background: rgba(47, 79, 64, 0.13);
-  color: #244536;
-  border-color: rgba(47, 79, 64, 0.22);
+html:not(.is-android-app) .topbar-nav > a:focus-visible,
+html:not(.is-android-app) .topbar-more-btn:focus-visible {
+  outline: 2px solid #2f4f40;
+  outline-offset: 2px;
 }
 
-html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"] {
-  background: linear-gradient(135deg, rgba(180, 58, 47, 0.12), rgba(197, 150, 56, 0.13));
-  color: #9e2a20;
-  border-color: rgba(180, 58, 47, 0.26);
+html:not(.is-android-app) .topbar-nav > a.active,
+html:not(.is-android-app) .topbar-nav > a[aria-current="page"],
+html:not(.is-android-app) .topbar-more-btn.is-active,
+html:not(.is-android-app) .topbar-more-btn[aria-expanded="true"] {
+  color: #1a1713;
+  font-weight: 700;
+  background: rgba(30, 29, 26, 0.08);
+  border-color: rgba(30, 29, 26, 0.12);
 }
 
-html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"]:hover,
-html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"].active {
-  background: #b43a2f;
-  color: #fffdf8;
-  border-color: #b43a2f;
-  box-shadow: 0 6px 16px rgba(180, 58, 47, 0.24);
-}
-
-html:not(.is-android-app) .topbar-nav > a[data-nav="cards"] {
-  background: rgba(197, 150, 56, 0.11);
-  color: #7c5612;
-  border-color: rgba(197, 150, 56, 0.26);
-}
-
-html:not(.is-android-app) .topbar-nav > a[data-nav="cards"]:hover,
-html:not(.is-android-app) .topbar-nav > a[data-nav="cards"].active {
-  background: #1e1d1a;
-  color: #f6e7c4;
-  border-color: #1e1d1a;
-}
-
-html:not(.is-android-app) .topbar-nav > a[data-nav="books"].active {
-  background: rgba(31, 28, 23, 0.09);
-  color: #1e1d1a;
-}
-
-html:not(.is-android-app) .topbar-nav a.active::after {
-  display: none;
+html:not(.is-android-app) .topbar-nav > a.active::after,
+html:not(.is-android-app) .topbar-nav > a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: #1f1c17;
+  display: block;
 }
 
 /* 「更多 ▾」原生 Popover 悬浮菜单（Modern Web Guidance: navbar + viewport-aware-dropdowns） */
@@ -164,13 +158,6 @@ html:not(.is-android-app) .topbar-nav a.active::after {
   position: relative;
   display: inline-flex;
   align-items: center;
-}
-
-.topbar-more-btn.is-active,
-.topbar-more-btn[aria-expanded="true"] {
-  background: rgba(31, 28, 23, 0.09);
-  color: #1e1d1a;
-  border-color: rgba(31, 28, 23, 0.16);
 }
 
 .topbar-more-caret {
@@ -371,18 +358,16 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   opacity: 0.72;
 }
 
-/* 修复词库下拉框箭头掉行的问题：使用右侧自定义箭头确保单行对齐 */
+/* 修复词库下拉框箭头掉行的问题：固定单行高度并使用右侧自定义箭头 */
 .journal-desktop #desktopTodayBookSelect {
-  display: inline-block;
+  display: block;
   width: 100%;
+  height: 38px;
   min-height: 38px;
-  padding: 6px 34px 6px 12px;
+  padding: 0 34px 0 12px;
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 36px;
   appearance: none;
   -webkit-appearance: none;
   background-color: #fffdf8;
@@ -848,10 +833,40 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   flex: 0 0 auto;
 }
 
-.journal-desktop .hub-plan-compact-wrap .hub-plan-edit {
+.hub-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.journal-desktop .hub-plan-compact-wrap .hub-plan-edit,
+.hub-plan-books-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   white-space: nowrap;
+  min-height: 36px;
   padding: 7px 12px;
   font-size: 12px;
+  font-weight: 600;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hub-plan-books-btn {
+  border: 1px solid rgba(30, 29, 26, 0.18);
+  background: #fffdf8;
+  color: #2c2720;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+.hub-plan-books-btn:hover {
+  background: #f4eee1;
+  border-color: rgba(30, 29, 26, 0.34);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 960px) {
@@ -1298,42 +1313,318 @@ a.home-spot-secondary:active,
   pointer-events: all;
 }
 
-/* 7. 方案 C：手机推广端深度适配 */
-@media (max-width: 720px) {
-  .home-spotlight-card {
-    padding: 16px;
-    border-radius: 14px;
+/* 7. 移动端深度适配（覆盖全部手机 Web 浏览器，遵循 Modern Web Guidance 触控目标与安全区规范） */
+.moci-mobile-sheet {
+  padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  border: 1px solid rgba(30, 29, 26, 0.16);
+  border-bottom: 0;
+  background: linear-gradient(180deg, #fdfbf6, #f4eee1);
+  box-shadow: 0 -14px 40px rgba(18, 16, 12, 0.22);
+  color: #1f1c17;
+  width: 100%;
+  max-width: 100dvw;
+  inset: auto 0 0 0;
+  margin: 0;
+}
+
+.moci-mobile-sheet:not(:is(:popover-open, .\:popover-open, .is-open)) {
+  display: none;
+}
+
+.moci-mobile-sheet:is(:popover-open, .\:popover-open, .is-open) {
+  display: block;
+  position: fixed;
+}
+
+.moci-mobile-sheet::backdrop {
+  background: rgba(18, 16, 12, 0.42);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moci-mobile-sheet {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity 0.18s ease, translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), display 0.18s, overlay 0.18s;
+    transition-behavior: allow-discrete;
   }
-  .home-spot-hero {
-    grid-template-columns: minmax(0, 1fr) 76px;
+  .moci-mobile-sheet:is(:popover-open, .\:popover-open, .is-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .moci-mobile-sheet:is(:popover-open, .\:popover-open, .is-open) {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+}
+
+.moci-mobile-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.moci-mobile-sheet-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  background: #fff;
+  color: #4a443b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.moci-mobile-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.moci-mobile-sheet-grid a,
+.moci-mobile-sheet-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 66px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 29, 26, 0.1);
+  background: rgba(255, 255, 255, 0.86);
+  color: #211d18;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.moci-mobile-sheet-grid span { font-size: 19px; line-height: 1; }
+.moci-mobile-sheet-grid strong { font-size: 12px; font-weight: 600; }
+
+@media (max-width: 720px) {
+  html:not(.is-android-app),
+  html:not(.is-android-app) body {
+    overflow-x: clip;
+  }
+
+  /* 手机顶部极简紧凑栏（52px），彻底告别导航换行挤占 */
+  :root:not(.is-android-app) .moci-desktop-shell {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 52px;
+    padding: max(6px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left));
     gap: 10px;
   }
-  .home-spot-cat-btn img {
-    width: 72px;
-    height: 72px;
+
+  :root:not(.is-android-app) .moci-desktop-shell .topbar-nav,
+  :root:not(.is-android-app) .moci-desktop-shell .topbar-stats,
+  :root:not(.is-android-app) .moci-desktop-shell .brand-text em {
+    display: none !important;
   }
+
+  :root:not(.is-android-app) .moci-desktop-shell .brand-mark {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  :root:not(.is-android-app) .moci-desktop-shell .brand-text {
+    font-size: 18px;
+  }
+
+  html:not(.is-android-app) #app {
+    padding: 10px max(12px, env(safe-area-inset-right)) calc(74px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  /* 手机底部统一弹性底栏（4~5 项自动均分，云端隐藏电影院也不留空位） */
+  html:not(.is-android-app) .bottom-nav {
+    display: flex !important;
+    align-items: stretch;
+    justify-content: space-around;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 180;
+    background: rgba(252, 249, 241, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(30, 29, 26, 0.12);
+    padding: 4px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    gap: 2px;
+  }
+
+  html:not(.is-android-app) body.is-studying .bottom-nav {
+    display: none !important;
+  }
+
+  html:not(.is-android-app) .bottom-nav .web-training-tab,
+  html:not(.is-android-app) .bottom-nav .mobile-web-tab {
+    display: flex;
+  }
+
+  html:not(.is-android-app) .bottom-nav > a,
+  html:not(.is-android-app) .bottom-nav > button.mobile-more-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #5c564c;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  html:not(.is-android-app) .bottom-nav > a svg,
+  html:not(.is-android-app) .bottom-nav > button.mobile-more-tab svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  html:not(.is-android-app) .bottom-nav > a.active,
+  html:not(.is-android-app) .bottom-nav > button.mobile-more-tab.is-active {
+    color: #1c1915;
+    font-weight: 700;
+    background: rgba(30, 29, 26, 0.075);
+  }
+
+  .journal-desktop .hub-heading {
+    margin-bottom: 8px;
+  }
+
+  .journal-desktop .hub-heading h1 {
+    font-size: 18px !important;
+  }
+
+  .home-spotlight-card {
+    padding: 14px 15px;
+    border-radius: 14px;
+    gap: 9px;
+  }
+
+  .home-spot-hero {
+    grid-template-columns: minmax(0, 1fr) 68px;
+    gap: 10px;
+  }
+
+  .home-spot-cat-btn img {
+    width: 64px;
+    height: 64px;
+  }
+
   .home-spot-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
+
   .home-spot-metric {
     padding: 6px 8px;
   }
+
   .home-spot-metric strong {
-    font-size: 12.5px;
+    font-size: 12px;
   }
+
   .home-spot-actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 8px;
   }
+
   .home-spot-primary,
   .home-spot-secondary {
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 13px;
   }
+
   .journal-desktop .hub-focus-stage .hub-action {
     order: -1;
-    padding: 16px;
+    padding: 15px;
   }
+
+  .journal-desktop .hub-tasks {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .journal-desktop .hub-task-row {
+    padding: 7px 0;
+    min-height: 38px;
+  }
+
+  .journal-desktop .hub-task-row + .hub-task-row {
+    border-top: 1px solid rgba(252, 248, 235, 0.16);
+  }
+
+  html:not(.is-android-app) .content-update-notice {
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  html:not(.is-android-app) .content-update-notice .btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .journal-desktop .hub-plan-compact-wrap .hub-plan {
+    padding: 13px 14px;
+    gap: 10px;
+  }
+
+  .journal-desktop .hub-plan-compact-wrap .hub-plan-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .journal-desktop .hub-plan-compact-wrap .hub-plan-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: center;
+  }
+
+  .journal-desktop .hub-plan-compact-wrap .hub-plan-metrics > div {
+    padding-inline: 4px;
+  }
+
+  .hub-plan-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .journal-desktop .hub-plan-compact-wrap .hub-plan-edit,
+  .hub-plan-books-btn {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
   /* 手机端卡牌合集切换更顺手 */
   .world-cards-switcher {
     padding: 10px;
