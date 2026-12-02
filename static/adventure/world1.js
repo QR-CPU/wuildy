@@ -502,7 +502,7 @@
     if (ok) {
       quiz.streak = (quiz.streak || 0) + 1;
       if (window.MociUX?.playTone) {
-        window.MociUX.playTone(quiz.streak >= 3 && quiz.streak % 3 === 0 ? 'streak' : 'correct');
+        window.MociUX.playTone(quiz.streak >= 2 ? 'streak' : 'correct', quiz.streak);
       } else {
         playChime('ok');
       }

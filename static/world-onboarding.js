@@ -58,14 +58,14 @@
     },
     {
       target: '.topbar-nav',
-      kicker: '新手引导 5 / 5 · 顶栏全站导航',
-      title: '顶栏一眼直达全站所有功能',
-      catLine: '“逛完啦！以后想干嘛，抬头看顶栏就行——现在就点按钮开始你的第一轮吧！”',
-      body: '顶栏把所有板块都明明白白摆在眼前，高亮的三个（今日 / 世界闯关 / 卡牌）是你每天最常用的核心入口，其余功能按需随时切换：',
+      kicker: '新手引导 5 / 5 · 极简顶栏导航',
+      title: '核心 4 项一眼直达，其余收进「更多」',
+      catLine: '“逛完啦！这份引导看完后顶栏的「? 引导」就会自动隐身，以后想重看去「更多」里找我～”',
+      body: '顶栏只保留你每天最常用的核心入口（今日 / 世界闯关 / 卡牌 / 词库），其余功能都整齐收纳在「更多 ▾」菜单里：',
       highlights: [
-        '卡牌：保留原版「经典墨藏 62 张」，外加每个世界的专属抽卡合集',
-        '词库 / 学习数据 / 成就：管理生词本、看 7 天记忆曲线与三层勋章墙',
-        '英语训练 / 🔊 / ? 引导：听力读写专项、轻音效开关、随时重看本导览',
+        '卡牌 / 词库：抽取经典 62 张与世界专属卡、新建或批量导入词库',
+        '更多 ▾：一键打开「学习数据」「英语训练」「成就墙」或「重看新手引导」',
+        '🔊 开关：随时切换古琴水墨交互音效，祝你越背越顺手！',
       ],
     },
   ];
@@ -163,6 +163,21 @@
     document.head.appendChild(style);
   }
 
+  function syncGuideButtonVisibility() {
+    const homeBtn = document.getElementById('openOnboardingBtn');
+    if (homeBtn) {
+      let seen = false;
+      try { seen = localStorage.getItem(HOME_GUIDE_KEY) === '1'; } catch {}
+      homeBtn.hidden = seen;
+    }
+    const worldBtn = document.getElementById('w1WorldGuideBtn');
+    if (worldBtn) {
+      let seen = false;
+      try { seen = localStorage.getItem(WORLD_GUIDE_KEY) === '1'; } catch {}
+      worldBtn.hidden = seen;
+    }
+  }
+
   let activeTourCleanup = null;
 
   function findVisibleTarget(selector) {
@@ -204,6 +219,7 @@
     const cleanup = (markDone = true) => {
       if (markDone) {
         try { localStorage.setItem(storageKey, '1'); } catch {}
+        syncGuideButtonVisibility();
       }
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', schedulePosition);
@@ -217,7 +233,7 @@
       spotlight.remove();
       backdrop.remove();
       activeTourCleanup = null;
-      if (returnFocusTo && typeof returnFocusTo.focus === 'function' && document.contains(returnFocusTo)) {
+      if (returnFocusTo && !returnFocusTo.hidden && typeof returnFocusTo.focus === 'function' && document.contains(returnFocusTo)) {
         returnFocusTo.focus({ preventScroll: true });
       }
     };
@@ -378,19 +394,22 @@
       dialog.querySelector('[data-tour-prev]')?.addEventListener('click', () => {
         if (idx > 0) {
           idx--;
-          window.MociUX?.playTone?.('tap');
+          window.MociUX?.playTone?.('step');
           renderStep();
         }
       });
       dialog.querySelector('[data-tour-next]')?.addEventListener('click', () => {
-        window.MociUX?.playTone?.('tap');
-        if (isLast) cleanup(true);
-        else {
+        if (isLast) {
+          window.MociUX?.playTone?.('victory');
+          cleanup(true);
+        } else {
+          window.MociUX?.playTone?.('step');
           idx++;
           renderStep();
         }
       });
       dialog.querySelector('[data-tour-world]')?.addEventListener('click', () => {
+        window.MociUX?.playTone?.('unseal');
         cleanup(true);
       });
       dialog.querySelectorAll('[data-tour-step]').forEach(dot => {
@@ -398,7 +417,7 @@
           const targetIdx = Number(dot.dataset.tourStep);
           if (Number.isInteger(targetIdx) && targetIdx !== idx) {
             idx = targetIdx;
-            window.MociUX?.playTone?.('tap');
+            window.MociUX?.playTone?.('step');
             renderStep();
           }
         });
@@ -519,7 +538,7 @@
         const line = HOME_CAT_ROASTS[roastIdx % HOME_CAT_ROASTS.length];
         roastIdx++;
         spotBubble.innerHTML = `<strong>小墨猫：</strong>“${line}”`;
-        window.MociUX?.playTone?.('tap');
+        window.MociUX?.playTone?.('cat');
       });
     }
 
@@ -551,9 +570,21 @@
       }
     });
 
+    syncGuideButtonVisibility();
+
     if (guideBtn) {
       guideBtn.addEventListener('click', () => {
         openHomeTour(guideBtn);
+      });
+    }
+
+    const replayBtn = document.getElementById('mociReplayGuideBtn');
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        const panel = document.getElementById('mociMoreNavPanel');
+        try { panel?.hidePopover?.(); } catch {}
+        panel?.classList.remove('is-open');
+        openHomeTour(document.getElementById('mociMoreNavBtn'));
       });
     }
 

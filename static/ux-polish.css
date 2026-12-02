@@ -29,84 +29,314 @@
   100% { transform: translateX(310%); }
 }
 
-/* 2. 顶部导航：保留全部文字，通过视觉层级突出「今日 / 世界闯关 / 卡牌」 */
+/* 2. 顶部导航：极简单行布局（今日 / 世界闯关 / 卡牌 / 词库 / 更多 ▾），杜绝双行拥挤 */
+html:not(.is-android-app) .android-only-nav {
+  display: none !important;
+}
+
+:root:not(.is-android-app) .moci-desktop-shell {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  min-height: 62px;
+  padding: 9px 28px;
+}
+
+@media (max-width: 1120px) and (min-width: 721px) {
+  :root:not(.is-android-app) .moci-desktop-shell {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 8px 20px;
+  }
+  :root:not(.is-android-app) .moci-desktop-shell .topbar-nav {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  :root:not(.is-android-app) .moci-desktop-shell .brand-text em {
+    display: none;
+  }
+}
+
+:root:not(.is-android-app) .moci-desktop-shell .brand-mark {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+}
+
+:root:not(.is-android-app) .moci-desktop-shell .brand-text {
+  font-size: 20px;
+}
+
+:root:not(.is-android-app) .moci-desktop-shell .topbar-stats {
+  gap: 14px;
+  font-size: 11px;
+}
+
+:root:not(.is-android-app) .moci-desktop-shell .topbar-stats b {
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+@media (max-width: 900px) and (min-width: 721px) {
+  :root:not(.is-android-app) .moci-desktop-shell .topbar-stats .stat:nth-child(2) {
+    display: none;
+  }
+}
+
 html:not(.is-android-app) .topbar-nav {
   align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+html:not(.is-android-app) .topbar-nav > a,
+html:not(.is-android-app) .topbar-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
-}
-
-html:not(.is-android-app) .topbar-nav a {
-  padding: 7px 11px;
-  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: rgba(45, 41, 35, 0.68);
+  color: #3a352e;
   border-radius: 999px;
-  transition: color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
 }
 
-html:not(.is-android-app) .topbar-nav a:hover {
+html:not(.is-android-app) .topbar-nav > a:hover,
+html:not(.is-android-app) .topbar-more-btn:hover {
   color: #1f1c17;
   background: rgba(31, 28, 23, 0.06);
 }
 
-/* 核心三巨头高亮：今日 / 卡牌 / 世界闯关 */
-html:not(.is-android-app) .topbar-nav a[data-nav="today"],
-html:not(.is-android-app) .topbar-nav a[data-nav="cards"],
-html:not(.is-android-app) .topbar-nav a[data-nav="adventure"] {
-  font-size: 14px;
-  font-weight: 700;
-  color: #1e1d1a;
-  padding: 7px 14px;
+/* 核心入口视觉层级：今日 / 世界闯关 / 卡牌 */
+html:not(.is-android-app) .topbar-nav > a[data-nav="today"].active {
+  background: rgba(47, 79, 64, 0.13);
+  color: #244536;
+  border-color: rgba(47, 79, 64, 0.22);
 }
 
-html:not(.is-android-app) .topbar-nav a[data-nav="adventure"] {
-  background: linear-gradient(135deg, rgba(180, 58, 47, 0.13), rgba(197, 150, 56, 0.14));
+html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"] {
+  background: linear-gradient(135deg, rgba(180, 58, 47, 0.12), rgba(197, 150, 56, 0.13));
   color: #9e2a20;
-  border: 1px solid rgba(180, 58, 47, 0.28);
+  border-color: rgba(180, 58, 47, 0.26);
 }
 
-html:not(.is-android-app) .topbar-nav a[data-nav="adventure"]:hover,
-html:not(.is-android-app) .topbar-nav a[data-nav="adventure"].active {
+html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"]:hover,
+html:not(.is-android-app) .topbar-nav > a[data-nav="adventure"].active {
   background: #b43a2f;
   color: #fffdf8;
   border-color: #b43a2f;
-  box-shadow: 0 6px 16px rgba(180, 58, 47, 0.25);
+  box-shadow: 0 6px 16px rgba(180, 58, 47, 0.24);
 }
 
-html:not(.is-android-app) .topbar-nav a[data-nav="cards"] {
-  background: rgba(197, 150, 56, 0.12);
+html:not(.is-android-app) .topbar-nav > a[data-nav="cards"] {
+  background: rgba(197, 150, 56, 0.11);
   color: #7c5612;
-  border: 1px solid rgba(197, 150, 56, 0.28);
+  border-color: rgba(197, 150, 56, 0.26);
 }
 
-html:not(.is-android-app) .topbar-nav a[data-nav="cards"]:hover,
-html:not(.is-android-app) .topbar-nav a[data-nav="cards"].active {
+html:not(.is-android-app) .topbar-nav > a[data-nav="cards"]:hover,
+html:not(.is-android-app) .topbar-nav > a[data-nav="cards"].active {
   background: #1e1d1a;
   color: #f6e7c4;
   border-color: #1e1d1a;
 }
 
-html:not(.is-android-app) .topbar-nav a[data-nav="today"].active {
-  background: rgba(47, 79, 64, 0.13);
-  color: #244536;
+html:not(.is-android-app) .topbar-nav > a[data-nav="books"].active {
+  background: rgba(31, 28, 23, 0.09);
+  color: #1e1d1a;
 }
 
 html:not(.is-android-app) .topbar-nav a.active::after {
   display: none;
 }
 
-.topbar-sound-btn {
-  border: 1px solid rgba(30, 29, 26, 0.16);
-  background: rgba(255, 255, 255, 0.72);
-  color: #544f46;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 12px;
+/* 「更多 ▾」原生 Popover 悬浮菜单（Modern Web Guidance: navbar + viewport-aware-dropdowns） */
+.topbar-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar-more-btn.is-active,
+.topbar-more-btn[aria-expanded="true"] {
+  background: rgba(31, 28, 23, 0.09);
+  color: #1e1d1a;
+  border-color: rgba(31, 28, 23, 0.16);
+}
+
+.topbar-more-caret {
+  font-size: 11px;
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.topbar-more-btn[aria-expanded="true"] .topbar-more-caret {
+  transform: rotate(180deg);
+}
+
+.topbar-more-panel {
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(30, 29, 26, 0.18);
+  background: linear-gradient(170deg, #fdfbf6, #f4eee1);
+  box-shadow: 0 18px 44px rgba(18, 16, 12, 0.2);
+  min-inline-size: 224px;
+  max-inline-size: calc(100dvw - 24px);
+  color: #1f1c17;
+  z-index: 300;
+}
+
+@supports (position-area: block-end) {
+  .topbar-more-panel[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 8px;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .topbar-more-panel[popover] {
+    position: fixed;
+    margin: 0;
+  }
+}
+
+.topbar-more-panel:not(:is(:popover-open, .\:popover-open, .is-open)) {
+  display: none;
+}
+
+.topbar-more-panel:is(:popover-open, .\:popover-open, .is-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar-more-panel {
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.16s ease, translate 0.18s cubic-bezier(0.22, 1, 0.36, 1), display 0.16s, overlay 0.16s;
+    transition-behavior: allow-discrete;
+  }
+  .topbar-more-panel:is(:popover-open, .\:popover-open, .is-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .topbar-more-panel:is(:popover-open, .\:popover-open, .is-open) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+.topbar-more-panel a,
+.topbar-more-panel .more-nav-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #211d18;
+  text-decoration: none;
+  text-align: left;
   cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.topbar-more-panel a:hover,
+.topbar-more-panel .more-nav-action:hover {
+  background: rgba(31, 28, 23, 0.065);
+}
+
+.topbar-more-panel a.active {
+  background: rgba(180, 58, 47, 0.1);
+  color: #9e2a20;
+}
+
+.more-nav-ico {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(30, 29, 26, 0.06);
+  font-size: 14px;
+}
+
+.topbar-more-panel a strong,
+.topbar-more-panel .more-nav-action strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.topbar-more-panel a small,
+.topbar-more-panel .more-nav-action small {
+  display: block;
+  font-size: 11px;
+  color: #777064;
+  margin-top: 1px;
+}
+
+.more-nav-sep {
+  border: 0;
+  border-top: 1px dashed rgba(30, 29, 26, 0.14);
+  margin: 4px 8px;
+}
+
+/* 卡片深色主题下顶栏按钮与「更多」协调适配 */
+:root:not(.is-android-app).has-card-theme .moci-desktop-shell .topbar-more-btn {
+  color: #f8f1e2;
+  text-shadow: 0 1px 4px #000b;
+}
+:root:not(.is-android-app).has-card-theme .moci-desktop-shell .topbar-more-btn:hover,
+:root:not(.is-android-app).has-card-theme .moci-desktop-shell .topbar-more-btn[aria-expanded="true"] {
+  background: rgba(255, 242, 203, 0.16);
+  color: #fff9eb;
+}
+
+.topbar-sound-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(30, 29, 26, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: #4a443b;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  flex: 0 0 auto;
   transition: all 0.15s ease;
 }
-.topbar-sound-btn:hover { background: #fff; border-color: rgba(30, 29, 26, 0.34); }
-.topbar-sound-btn[aria-pressed="true"] { opacity: 0.62; }
+.topbar-sound-btn:hover { background: #fff; border-color: rgba(30, 29, 26, 0.34); transform: translateY(-1px); }
+.topbar-sound-btn[aria-pressed="true"] { opacity: 0.56; }
+
+/* 新手引导完成后彻底隐藏顶栏引导按钮 */
+.topbar-guide-btn[hidden],
+#w1WorldGuideBtn[hidden] {
+  display: none !important;
+}
 
 /* 3. 收紧顶部干扰条与标语留白，确保首屏核心按钮 100% 露出 */
 html:not(.is-android-app) .content-update-notice {

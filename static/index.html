@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202">
-<link rel="stylesheet" href="ux-polish.css?v=20261202b">
+<link rel="stylesheet" href="ux-polish.css?v=20261202c">
 </head>
 <body>
 <div class="grain"></div>
@@ -47,12 +47,20 @@
     <a href="#/adventure" data-nav="adventure">✦ 世界闯关</a>
     <a href="#/cards" data-nav="cards">卡牌 <span class="card-dot hidden" id="cardDot"></span></a>
     <a href="#/books" data-nav="books">词库</a>
-    <a href="#/stats" data-nav="stats">学习数据</a>
-    <a href="/practice/" class="desktop-only" data-nav="practice">英语训练</a>
-    <a href="#/cinema" class="desktop-only" data-nav="cinema">电影院</a>
-    <a href="#/achievements" class="desktop-only" data-nav="achievements">成就</a>
-    <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关水墨交互轻音效">🔊</button>
-    <button type="button" class="desktop-only topbar-guide-btn" id="openOnboardingBtn" title="重新查看小墨猫新手引导">? 引导</button>
+    <a href="#/stats" class="android-only-nav" data-nav="stats">学习数据</a>
+    <div class="topbar-more-wrap desktop-only">
+      <button type="button" class="topbar-more-btn" id="mociMoreNavBtn" popovertarget="mociMoreNavPanel" aria-controls="mociMoreNavPanel" aria-expanded="false">更多 <span class="topbar-more-caret" aria-hidden="true">▾</span></button>
+      <div id="mociMoreNavPanel" class="topbar-more-panel" popover="auto" aria-label="更多功能">
+        <a href="#/stats" data-nav="stats"><span class="more-nav-ico" aria-hidden="true">📊</span><span><strong>学习数据</strong><small>7 天轨迹与记忆曲线</small></span></a>
+        <a href="/practice/" class="desktop-only" data-nav="practice"><span class="more-nav-ico" aria-hidden="true">🎧</span><span><strong>英语训练</strong><small>四六级与专四听力读写</small></span></a>
+        <a href="#/cinema" class="desktop-only" data-nav="cinema"><span class="more-nav-ico" aria-hidden="true">🎬</span><span><strong>电影院</strong><small>看片积累地道表达</small></span></a>
+        <a href="#/achievements" class="desktop-only" data-nav="achievements"><span class="more-nav-ico" aria-hidden="true">🏆</span><span><strong>成就墙</strong><small>三层累计勋章与称号</small></span></a>
+        <hr class="more-nav-sep">
+        <button type="button" class="more-nav-action" id="mociReplayGuideBtn"><span class="more-nav-ico" aria-hidden="true">🐾</span><span><strong>重看新手引导</strong><small>5 步高光带你逛全站</small></span></button>
+      </div>
+    </div>
+    <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关水墨古琴轻音效">🔊</button>
+    <button type="button" class="desktop-only topbar-guide-btn" id="openOnboardingBtn" title="开始新手分步引导">? 引导</button>
   </nav>
   <div class="topbar-stats" id="topStats" aria-label="学习概览"></div>
 </header>
@@ -783,7 +791,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202"></script><script src="world-gallery.js?v=20261202"></script>
-<script src="world-onboarding.js?v=20261202b"></script><script src="app.js?v=20261202"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202c"></script><script src="world-gallery.js?v=20261202"></script>
+<script src="world-onboarding.js?v=20261202c"></script><script src="app.js?v=20261202"></script>
 </body>
 </html>
