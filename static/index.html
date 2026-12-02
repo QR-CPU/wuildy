@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/shared/desktop-shell.css">
 <link rel="stylesheet" href="theme-layout.css?v=20261126-study">
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
-<link rel="stylesheet" href="world-gallery.css?v=20261201">
+<link rel="stylesheet" href="world-gallery.css?v=20261202">
 </head>
 <body>
 <div class="grain"></div>
@@ -462,9 +462,10 @@
   <!-- ============ 视图：卡牌收藏 ============ -->
   <section id="view-cards" class="view hidden">
     <div id="worldCardsSwitcher" class="world-cards-switcher desktop-only" hidden>
-      <div class="world-switcher-tabs" role="group" aria-label="选择卡牌世界">
-        <button type="button" class="world-switcher-tab" data-world-mode="world1" aria-pressed="true">第一世界 · 山河补墨（33 张）</button>
-        <button type="button" class="world-switcher-tab" data-world-mode="legacy" aria-pressed="false">经典墨藏（62 张）</button>
+      <div class="world-switcher-tabs" role="group" aria-label="选择卡牌合集">
+        <button type="button" class="world-switcher-tab" data-world-mode="legacy" aria-pressed="true">经典墨藏（62 张）</button>
+        <button type="button" class="world-switcher-tab" data-world-mode="world1" aria-pressed="false">世界 01 · 山河补墨合集（33 张）</button>
+        <button type="button" class="world-switcher-tab is-soon" data-world-mode="world2" aria-pressed="false">世界 02 · 敬请期待</button>
       </div>
       <div style="display:flex;gap:14px;align-items:center">
         <a class="world-switcher-link" href="/adventure/world1.html">进入山河闯关长卷 ↗</a>
@@ -522,7 +523,7 @@
    <p class="departure-description" id="world1PortalAdaptDesc">按词书词量自动适配 6 / 10 / 14 / 28 关，每本书进度独立保存，通关解锁专属「词书 × 世界」成就。</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
     <a class="depart-button" id="world1PortalEnterBtn" href="/adventure/world1.html">展开《山河补墨》世界 <span>→</span></a>
-    <a class="depart-button" href="#/cards" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35)">第一世界抽卡图鉴 <span>↗</span></a>
+    <a class="depart-button" href="#/cards?world=world1" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35)">世界 01 卡牌合集 <span>↗</span></a>
    </div>
    <span class="departure-footnote" id="world1PortalFoot">纯黑白水墨世界 · 弹性关数适配 · 毒舌小墨猫桌宠</span>
   </div>
@@ -735,7 +736,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261201-v3"></script>
-<script src="world-onboarding.js?v=20261201-v3"></script><script src="app.js?v=20261126-study"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261202"></script>
+<script src="world-onboarding.js?v=20261201-v3"></script><script src="app.js?v=20261202"></script>
 </body>
 </html>

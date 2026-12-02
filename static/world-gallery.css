@@ -37,6 +37,27 @@
   border-color: #1e1d1a;
 }
 
+.world-switcher-tab.is-soon {
+  border-style: dashed;
+  color: #7c7468;
+}
+
+.world-switcher-tab.is-soon[aria-pressed="true"] {
+  background: #252320;
+  color: #ebd09b;
+  border-color: #c59638;
+}
+
+.world-soon-collection {
+  padding: 6px 0 18px;
+}
+
+.world-soon-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .world-switcher-link {
   font-size: 13px;
   color: #b43a2f;

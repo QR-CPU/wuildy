@@ -333,7 +333,11 @@ function route() {
   }
   else if (hash === '#/stats') Stats.render();
   else if (!IS_ANDROID_APP && hash === '#/achievements') { show('achievements'); window.MociAchievementsView?.render(); }
-  else if (hash === '#/cards') Cards.render();
+  else if (hash === '#/cards' || (!IS_ANDROID_APP && hash.startsWith('#/cards?'))) {
+    const params = new URLSearchParams(hash.split('?')[1] || '');
+    const requestedWorld = !IS_ANDROID_APP ? (params.get('world') || 'legacy') : null;
+    Cards.render(false, false, requestedWorld);
+  }
   else if (hash === '#/cards-preview') Cards.render(true);
   else if (hash === '#/cards-samples') Cards.render(true, true);
   else if (hash === '#/books') Home.render('books');
@@ -3916,10 +3920,15 @@ const Journal = {
 const Cards = {
   lastTrigger: null,
   cardCopyByPalette: null,
-  async render(preview = false, sampleOnly = false) {
+  async render(preview = false, sampleOnly = false, preferredCollection = null) {
     const version = routeVersion;
     show('cards');
     this._preview = preview;
+    const hideSwitcher = preview || sampleOnly || IS_ANDROID_APP;
+    const worldSwitcher = document.getElementById('worldCardsSwitcher');
+    const worldSection = document.getElementById('world1CardsSection');
+    if (worldSwitcher && hideSwitcher) worldSwitcher.hidden = true;
+    if (worldSection && hideSwitcher) worldSection.hidden = true;
     $('#cardsNormalHero').classList.toggle('hidden', sampleOnly);
     $('#cardsSampleHero').classList.toggle('hidden', !sampleOnly);
     $('#cardsGrid').classList.toggle('cards-grid--samples', sampleOnly);
@@ -3978,7 +3987,7 @@ const Cards = {
     if (!IS_ANDROID_APP) Journal.renderAlbum(data);
     else $('#cardsGrid').innerHTML = data.cards.map((c, i) => this.cardHtml(c, i)).join('');
     this.bindFoil($('#cardsGrid'));
-    if (!IS_ANDROID_APP && !sampleOnly && !preview) window.MociWorldCards?.render();
+    if (!IS_ANDROID_APP && !sampleOnly && !preview) window.MociWorldCards?.render(preferredCollection || 'legacy');
   },
 
   async loadCardCopy({ refresh = false } = {}) {

@@ -405,7 +405,7 @@
           ${achHtml}
           <div style="display:flex;gap:10px;margin-top:14px">
             <button type="button" class="w1-btn w1-btn-primary" id="w1QuizDoneClose">落印归卷 →</button>
-            <a class="w1-btn w1-btn-ghost" href="/#/cards">去看看卡册 ↗</a>
+            <a class="w1-btn w1-btn-ghost" href="/#/cards?world=world1">去世界 01 卡牌合集 ↗</a>
           </div>
         </div>`;
       document.getElementById('w1QuizDoneClose').onclick = () => {

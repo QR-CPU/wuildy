@@ -5,12 +5,12 @@
   const RARITY_LABEL = { N: 'N · 素宣纯墨', R: 'R · 暖宣浅绛', SR: 'SR · 细绢青绿', UR: 'UR · 洒金泥金' };
 
   const WorldCards = {
-    mode: 'world1', // 'world1' | 'legacy'
+    mode: 'legacy', // 'legacy' (原版默认) | 'world1' | 'world2'
     filter: 'all',  // 'all' | 'UR' | 'SR' | 'R' | 'N' | 'wuyue' | 'cat-chronicle'
     previewAll: false,
     data: null,
 
-    async render() {
+    async render(preferredMode) {
       const mount = document.getElementById('world1CardsSection');
       const legacyHero = document.getElementById('cardsNormalHero');
       const legacyStyle = document.querySelector('.card-gallery-style');
@@ -20,30 +20,70 @@
       const switcher = document.getElementById('worldCardsSwitcher');
 
       if (!mount || !switcher) return;
+      if (preferredMode && ['legacy', 'world1', 'world2'].includes(preferredMode)) {
+        this.mode = preferredMode;
+      }
       switcher.hidden = false;
       switcher.querySelectorAll('[data-world-mode]').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.worldMode === this.mode));
       });
 
-      const showW1 = this.mode === 'world1';
-      mount.hidden = !showW1;
-      if (legacyHero) legacyHero.classList.toggle('hidden', showW1);
-      if (legacyStyle) legacyStyle.classList.toggle('hidden', showW1);
-      if (legacyChapters) legacyChapters.classList.toggle('hidden', showW1);
-      if (legacyHeading) legacyHeading.classList.toggle('hidden', showW1);
-      if (legacyGrid) legacyGrid.classList.toggle('hidden', showW1);
+      const showLegacy = this.mode === 'legacy';
+      mount.hidden = showLegacy;
+      if (legacyHero) legacyHero.classList.toggle('hidden', !showLegacy);
+      if (legacyStyle) legacyStyle.classList.toggle('hidden', !showLegacy);
+      if (legacyChapters) legacyChapters.classList.toggle('hidden', !showLegacy);
+      if (legacyHeading) legacyHeading.classList.toggle('hidden', !showLegacy);
+      if (legacyGrid) legacyGrid.classList.toggle('hidden', !showLegacy);
 
-      if (!showW1) return;
+      if (showLegacy) return;
 
-      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在展开《山河补墨》图鉴……</p>';
+      if (this.mode === 'world2') {
+        this.paintComingSoon();
+        return;
+      }
+
+      mount.innerHTML = '<p style="padding:20px;color:#7c776d">正在展开《山河补墨》卡牌合集……</p>';
       try {
         const res = await fetch('/api/desktop/worlds/world1/cards', { cache: 'no-store' });
-        if (!res.ok) throw new Error('第一世界卡册读取失败');
+        if (!res.ok) throw new Error('世界 01 卡牌合集读取失败');
         this.data = await res.json();
         this.paint();
       } catch (err) {
         mount.innerHTML = `<p style="padding:20px;color:#b43a2f">${esc(err.message)}</p>`;
       }
+    },
+
+    paintComingSoon() {
+      const mount = document.getElementById('world1CardsSection');
+      if (!mount) return;
+      mount.innerHTML = `
+        <section class="world-soon-collection">
+          <div class="coming-worlds-grid" style="margin-bottom:18px">
+            <article class="coming-world-card">
+              <span class="coming-world-badge">WORLD 02 · 卡牌合集筹备中</span>
+              <h2>世界 02 · 专属卡牌合集（敬请期待）</h2>
+              <p>每个世界都拥有自己独立的卡池、稀有度画风与收集图鉴，不会覆盖或删改原有的「经典墨藏」和「世界 01 · 山河补墨」卡牌。</p>
+              <small>一个世界 · 一套独立卡池 · 独立抽卡与收集进度</small>
+            </article>
+            <article class="coming-world-card">
+              <span class="coming-world-badge">WORLD 03+ · 更多世界敬请期待</span>
+              <h2>更多主题世界卡牌合集</h2>
+              <p>未来每开放一个全新词境世界，都会在这里自动新增对应的专属卡牌合集标签，你可以自由切换收藏。</p>
+              <small>所有已收集卡牌永久保留，彼此完全独立</small>
+            </article>
+          </div>
+          <div class="world-soon-actions">
+            <button type="button" class="w1-draw-primary" data-jump-collection="legacy">返回经典墨藏（62 张）</button>
+            <button type="button" class="w1-draw-secondary" data-jump-collection="world1">查看世界 01 · 山河补墨合集（33 张）</button>
+          </div>
+        </section>`;
+      mount.querySelectorAll('[data-jump-collection]').forEach(btn => {
+        btn.onclick = () => {
+          this.mode = btn.dataset.jumpCollection;
+          this.render();
+        };
+      });
     },
 
     paint() {
