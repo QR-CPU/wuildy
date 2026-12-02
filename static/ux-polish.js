@@ -443,7 +443,7 @@
     bindStudyAcoustics();
 
     document.addEventListener('toggle', e => {
-      if (e.target instanceof HTMLDetailsElement && e.target.id === 'homeMoreDisclosure') {
+      if (e.target instanceof HTMLDetailsElement && (e.target.id === 'homeMoreDisclosure' || e.target.id === 'hubActionMore')) {
         playTone('menu');
       }
     }, true);

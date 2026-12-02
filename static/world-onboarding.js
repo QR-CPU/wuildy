@@ -13,59 +13,52 @@
   const HOME_STEPS = [
     {
       target: null,
-      kicker: '新手引导 1 / 5 · 欢迎来到墨词',
-      title: '1 分钟看懂墨词怎么用',
-      catLine: '“嗨！我是毒舌小墨猫，接下来 4 步指着页面带你逛一圈，包你 30 秒上手！”',
-      body: '墨词把「科学抗遗忘背词」和「水墨世界闯关 + 集卡成就」合二为一。主页已经帮你精简成 3 块清晰区域，咱们一步步看每个地方的用途。',
+      kicker: '引导 1 / 5',
+      title: '30 秒认识墨词',
+      catLine: '“跟着高亮逛一圈，马上上手！”',
+      body: '每天只需两件事：左边背今日词，右边进世界闯关抽卡。',
       highlights: [
-        '左上核心：每天点一下「开始今日学习」，艾宾浩斯自动排好复习与新词',
-        '右上特色：拆世界信封进入水墨长卷闯关，每答对 10 词免费抽卡',
-        '随时可按键盘 Esc 跳过，或点击顶栏「? 引导」再次唤出本导览',
+        '按 Esc 可随时跳过，之后可在「更多」重看',
       ],
     },
     {
       target: '.hub-action',
-      kicker: '新手引导 2 / 5 · 每日主入口',
-      title: '每天来这里，点「开始今日学习」',
-      catLine: '“别纠结先背哪个！系统已经按遗忘曲线算好了，你只管点下面这个大按钮。”',
-      body: '这张深墨绿主卡是你每天的主战场：优先巩固「到期复习」，再安排「今日新词」，最后自动衔接错题回炉。不用手动翻页找词，沿着这一条路线学完就行。',
+      kicker: '引导 2 / 5 · 今日任务',
+      title: '点这里开始今日学习',
+      catLine: '“系统已排好复习和新词，直接点开始就行。”',
+      body: '优先复习到期词，再学今日新词；需要查看路线或已学记录时，点底部「详情与更多」。',
       highlights: [
-        '「到期复习」由科学记忆曲线自动触发，防忘不白背',
-        '有错题时会自动出现「错题回炉」快捷入口',
+        '有错题时会自动出现「错题回炉」按钮',
       ],
     },
     {
       target: '.hub-plan',
-      kicker: '新手引导 3 / 5 · 词书与长期计划',
-      title: '在这里换词库、定考试目标日期',
-      catLine: '“想背四六级、考研还是专四？下拉一选秒切换，每本词书的进度都分开存！”',
-      body: '这条横栏集中管理你的学习方向：左侧一键切换词库并查看整体覆盖率，右侧实时显示剩余新词、目标天数和每日新词量，点「设置学习计划」就能按考试日期自动排量。',
+      kicker: '引导 3 / 5 · 词库与计划',
+      title: '切换词库、设置目标日期',
+      catLine: '“每本词书进度分开存，放心切！”',
+      body: '下拉直接换词书，点右侧「调整计划」按考试日期自动排每日词量。',
       highlights: [
-        '换词库不会丢失旧词书的任何复习记录与世界进度',
-        '想导入自己的生词本，可点顶栏「词库」新建或批量导入',
+        '新建或导入词库请点顶栏「词库」',
       ],
     },
     {
       target: '#homeWorldSpotlight',
-      kicker: '新手引导 4 / 5 · 世界闯关 × 桌宠',
-      title: '背累了？拆信进水墨世界闯关',
-      catLine: '“点我头像会触发毒舌催学哦！点「拆信进世界闯关」还能挑不同世界的信封！”',
-      body: '这里汇总了你的「当前携书 × 世界适配关数 × 剩余抽卡数」。点「拆信进世界闯关」会弹出各世界专属信封，进入《山河补墨》长卷用背词点亮整幅山水画；点「卡牌与抽卡」直达全部卡牌合集。',
+      kicker: '引导 4 / 5 · 世界闯关',
+      title: '选世界闯关、满 10 词抽卡',
+      catLine: '“点我头像可以互动哦～”',
+      body: '点「选世界闯关」拆信挑世界，每答对 10 词可免费抽一张卡。',
       highlights: [
-        '词书不同，进入世界后会自动适配 6 / 10 / 14 / 28 关',
-        '每累计答对 10 个词免费送 1 次抽卡，绝不打乱复习节奏',
+        '词书不同会自动匹配关数',
       ],
     },
     {
       target: '.topbar-nav',
-      kicker: '新手引导 5 / 5 · 极简顶栏导航',
-      title: '核心 4 项一眼直达，其余收进「更多」',
-      catLine: '“逛完啦！这份引导看完后顶栏的「? 引导」就会自动隐身，以后想重看去「更多」里找我～”',
-      body: '顶栏只保留你每天最常用的核心入口（今日 / 世界闯关 / 卡牌 / 词库），其余功能都整齐收纳在「更多 ▾」菜单里：',
+      kicker: '引导 5 / 5 · 顶栏导航',
+      title: '常用在顶栏，其余在「更多」',
+      catLine: '“看完我就收起引导按钮啦，加油！”',
+      body: '学习数据、英语训练、电影院、成就墙与重看引导都收在「更多 ▾」里。',
       highlights: [
-        '卡牌 / 词库：抽取经典 62 张与世界专属卡、新建或批量导入词库',
-        '更多 ▾：一键打开「学习数据」「英语训练」「成就墙」或「重看新手引导」',
-        '🔊 开关：随时切换古琴水墨交互音效，祝你越背越顺手！',
+        '点 🔊 可随时开关轻音效',
       ],
     },
   ];
@@ -501,15 +494,15 @@
       const spotBubble = document.getElementById('homeSpotCatBubble');
       const spotCardBtn = document.getElementById('homeSpotCardBtn');
       if (spotBook) spotBook.textContent = book.name;
-      if (spotPlan) spotPlan.textContent = `${book.clearedStages}/${p.stages} 关 · ${p.stages} 关制`;
-      if (spotDraw) spotDraw.textContent = w1.availableDraws > 0 ? `可抽 ${w1.availableDraws} 次！` : `${w1.cardsOwned}/${w1.totalCards} 张`;
+      if (spotPlan) spotPlan.textContent = `${book.clearedStages}/${p.stages} 关`;
+      if (spotDraw) spotDraw.textContent = w1.availableDraws > 0 ? `余 ${w1.availableDraws} 抽` : `${w1.cardsOwned}/${w1.totalCards} 张`;
       if (spotCardBtn) {
         spotCardBtn.textContent = w1.availableDraws > 0
-          ? `✦ 去抽卡（余 ${w1.availableDraws} 抽）↗`
-          : '✦ 卡牌与抽卡 ↗';
+          ? `✦ 抽卡 (${w1.availableDraws}) ↗`
+          : '✦ 抽卡 ↗';
       }
       if (spotBubble && book.easterEgg?.catLine && !spotBubble.dataset.userClicked) {
-        spotBubble.innerHTML = `<strong>小墨猫：</strong>“${book.easterEgg.catLine}”`;
+        spotBubble.textContent = `“${book.easterEgg.catLine}”`;
       }
     } catch {
       // Non-blocking decorative enhancement
@@ -517,11 +510,11 @@
   }
 
   const HOME_CAT_ROASTS = [
-    '戳我没用，单词不会自己长进脑子里的！快点左边「开始今日学习」～',
-    '每背对 10 个词就能免费抽一张水墨卡，你确定还要发呆吗？',
-    '点「拆信进世界闯关」挑封信吧，山河长卷都快干成白纸啦！',
-    '今天背完这一轮，本喵破例夸你一句聪明。',
-    '再摸鱼我就把你上次背错的词贴满整幅山水画哦！',
+    '“戳我没用，先点左边开始背词～”',
+    '“每背对 10 词就能免费抽一张卡！”',
+    '“点下方拆信，换个世界闯关吧。”',
+    '“背完这一轮，本喵夸你一句。”',
+    '“再摸鱼，错词就要找上门啦！”',
   ];
 
   function initHomeBridge() {
@@ -537,7 +530,7 @@
         spotBubble.dataset.userClicked = '1';
         const line = HOME_CAT_ROASTS[roastIdx % HOME_CAT_ROASTS.length];
         roastIdx++;
-        spotBubble.innerHTML = `<strong>小墨猫：</strong>“${line}”`;
+        spotBubble.textContent = line;
         window.MociUX?.playTone?.('cat');
       });
     }

@@ -68,7 +68,7 @@ const ContentUpdates={
     const notice=$('#contentUpdateNotice'),button=$('#contentUpdateRetry');if(!notice)return;
     const failed=update?.status==='failed';this.reviewRequired=['requires-source-review','applied-with-skips'].includes(update?.status);
     notice.hidden=!failed&&!this.reviewRequired;
-    if(!notice.hidden){$('#contentUpdateMessage').textContent=failed?'本次词库更新未完成，原有内容和学习记录已保留。你仍可继续学习。':'部分旧词库暂不能自动更新，原有内容和学习记录已保留。';button.textContent=this.reviewRequired?'查看词库':'重试更新';}
+    if(!notice.hidden){$('#contentUpdateMessage').textContent=failed?'词库更新未完成，原记录已保留。':'部分旧词库未自动更新，原记录已保留。';button.textContent=this.reviewRequired?'查看词库':'重试';}
     else if(document.activeElement===button)this.returnFocus();
   },
   async refresh(retry){
@@ -549,7 +549,7 @@ const DesktopHub = {
     $('#hubDays').textContent = remaining === 0 && total ? '已完成' : overdue ? '已逾期' : plan.active ? String(plan.days_left) : '—';
     $('#hubQuota').textContent = String(remaining ? quota : 0);
     $('#hubPlanFootnote').textContent = `共 ${total} 词 · 已开始学习 ${started} 词 · 已巩固 ${Number(book.mastered) || 0} 词（连续答对 ≥3 次，非长期掌握）`;
-    $('#hubEditPlan').innerHTML = `${plan.active ? '调整学习计划' : '制定学习计划'} <span aria-hidden="true">↗</span>`;
+    $('#hubEditPlan').innerHTML = `${plan.active ? '调整计划' : '设定计划'} <span aria-hidden="true">↗</span>`;
     this.progress(pct);
 
     $('#hubDueCount').innerHTML = `${due} <small>词</small>`;
@@ -999,7 +999,7 @@ const Home = {
     $('#topStats').innerHTML = `
       <div class="stat"><b class="numeric">${s.today_reviewed}</b>今日已学</div>
       <div class="stat"><b class="numeric">${s.mastered}</b>已巩固</div>
-      <div class="stat"><b class="numeric"><span>${acc}</span><small class="metric-percent">${acc === '—' ? '' : '%'}</small></b>${IS_ANDROID_APP ? '总正确率' : '全库累计正确率'}</div>`;
+      <div class="stat"><b class="numeric"><span>${acc}</span><small class="metric-percent">${acc === '—' ? '' : '%'}</small></b>${IS_ANDROID_APP ? '总正确率' : '正确率'}</div>`;
   },
 
   renderBooks(books, mistakeCount) {
