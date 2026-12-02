@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/shared/desktop-shell.css">
 <link rel="stylesheet" href="theme-layout.css?v=20261126-study">
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
+<link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202">
 </head>
 <body>
@@ -509,8 +510,13 @@
 
 <section id="view-adventure" class="view hidden"><div class="portal-main">
  <div class="worlds-hall-head">
-   <p class="portal-kicker">MOCI MULTIVERSE · 万千词境</p>
-   <h1 style="margin:4px 0 6px;font-family:'Noto Serif SC',serif;font-size:28px">选择一个世界，携词书启程</h1>
+   <div class="worlds-hall-head-row">
+     <div>
+       <p class="portal-kicker">MOCI MULTIVERSE · 万千词境</p>
+       <h1 style="margin:4px 0 6px;font-family:'Noto Serif SC',serif;font-size:28px">选择一个世界，携词书启程</h1>
+     </div>
+     <button type="button" class="we-reopen-btn desktop-only" id="openWorldEnvelopesBtn">✉ 拆信选世界</button>
+   </div>
    <p style="margin:0;color:#625c53;font-size:14px">每个世界拥有独立画风、动态伴行桌宠与专属卡池；不同词书进入同一世界时，会自动适配不同的闯关关数与专属成就。</p>
  </div>
  <section class="departure" aria-labelledby="world1DepartureTitle" style="margin-bottom:18px;border:1.5px solid rgba(30,29,26,0.2)">
@@ -736,7 +742,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/portal.js"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261202"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="world-gallery.js?v=20261202"></script>
 <script src="world-onboarding.js?v=20261201-v3"></script><script src="app.js?v=20261202"></script>
 </body>
 </html>

@@ -1,0 +1,756 @@
+/* 万千词境 · 世界来信选封弹窗（一个信封一个世界，各具世界美学特色） */
+.we-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(28, 26, 22, 0.72), rgba(12, 13, 16, 0.86));
+  backdrop-filter: blur(8px);
+  animation: weFadeIn 0.24s ease;
+}
+
+.we-mask[hidden] { display: none !important; }
+
+@keyframes weFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.we-dialog {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: min(90dvh, 840px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-radius: 22px;
+  padding: 26px 28px 24px;
+  background: linear-gradient(160deg, #faf6ec 0%, #f1eadb 55%, #ebe2cf 100%);
+  color: #1f1d19;
+  border: 1.5px solid rgba(154, 131, 90, 0.42);
+  box-shadow: 0 34px 96px rgba(6, 7, 10, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  animation: wePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wePopIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.we-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.we-kicker {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #9b382e;
+  font-weight: 700;
+}
+
+.we-title {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  color: #1c1a16;
+}
+
+.we-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f594f;
+  line-height: 1.6;
+}
+
+.we-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 29, 26, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  color: #4f4a41;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.we-close:hover {
+  background: #fff;
+  transform: rotate(90deg);
+}
+
+.we-book-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px dashed rgba(30, 29, 26, 0.18);
+  font-size: 12.5px;
+  color: #575249;
+}
+
+.we-book-strip strong {
+  color: #1e1d1a;
+}
+
+/* 2x2 Themed Envelope Grid */
+.we-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .we-dialog { padding: 20px 16px 18px; border-radius: 16px; }
+  .we-title { font-size: 21px; }
+  .we-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* Base Tactile Envelope Card */
+.we-env {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 252px;
+  padding: 0;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 900px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.we-env:hover {
+  transform: translateY(-6px);
+}
+
+.we-env:focus-visible {
+  outline: 2.5px solid #b43a2f;
+  outline-offset: 4px;
+}
+
+/* Envelope Top Triangular Flap (3D lift on hover / unseal) */
+.we-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.we-env:hover .we-env-flap {
+  transform: rotateX(22deg);
+}
+
+.we-env.is-unsealing .we-env-flap {
+  transform: rotateX(148deg);
+}
+
+/* Envelope Bottom Pocket Lines */
+.we-env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.we-env-pocket::before,
+.we-env-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.we-env-pocket::before {
+  clip-path: polygon(0 100%, 0 0, 50% 45%, 100% 0, 100% 100%, 50% 41%);
+  opacity: 0.22;
+}
+
+.we-env-pocket::after {
+  clip-path: polygon(0 100%, 50% 41%, 100% 100%);
+  opacity: 0.48;
+}
+
+/* Center Seal */
+.we-env-seal {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  transition: transform 0.32s ease, opacity 0.28s ease, box-shadow 0.28s ease;
+  pointer-events: none;
+}
+
+.we-env:hover .we-env-seal {
+  transform: translate(-50%, -52%) rotate(0deg) scale(1.07);
+}
+
+.we-env.is-unsealing .we-env-seal {
+  transform: translate(-50%, -50%) scale(1.38);
+  opacity: 0;
+}
+
+/* Envelope Inner Content Overlay */
+.we-env-top {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 15px 0;
+}
+
+.we-env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.we-env-status {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.we-env-bottom {
+  position: relative;
+  z-index: 6;
+  padding: 12px 16px 14px;
+  margin-top: auto;
+}
+
+.we-env-name {
+  margin: 0 0 3px;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.we-env-tagline {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.we-env-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding-top: 7px;
+  border-top: 1px dashed currentColor;
+  opacity: 0.88;
+}
+
+.we-env-cta {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   THEME 1: 世界 01 《山河补墨》 — 生宣水墨 × 朱砂方印 × 墨猫
+   ========================================================= */
+.we-env--world1 {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(28, 27, 24, 0.11), transparent 34%),
+    linear-gradient(150deg, #fcfaf3 0%, #f3eee1 56%, #e7dfd0 100%);
+  border: 1.5px solid rgba(30, 29, 26, 0.34);
+  color: #1f1d19;
+  box-shadow: 0 14px 30px rgba(24, 22, 18, 0.16), inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+}
+
+.we-env--world1:hover {
+  box-shadow: 0 22px 42px rgba(24, 22, 18, 0.25), 0 0 0 2px rgba(180, 58, 47, 0.32);
+}
+
+.we-env--world1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/adventure/assets/world1-scroll-map.webp') center 62% / cover no-repeat;
+  opacity: 0.14;
+  filter: grayscale(1) contrast(1.2);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.we-env--world1 .we-env-flap {
+  background: linear-gradient(180deg, #faf7ee 0%, #ebe3d2 100%);
+  filter: drop-shadow(0 3px 3px rgba(28, 26, 22, 0.16));
+}
+
+.we-env--world1 .we-env-pocket::before { background: #2c2924; }
+.we-env--world1 .we-env-pocket::after { background: linear-gradient(180deg, #f6f1e4, #e6ddcb); }
+
+/* Square Vermilion Chinese Seal for World 1 */
+.we-env--world1 .we-env-seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  border: 2.5px solid #96261d;
+  background: linear-gradient(145deg, #c74135, #a32b21);
+  color: #fff7ee;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(163, 43, 33, 0.34), inset 0 0 0 2px rgba(255, 236, 224, 0.35);
+}
+
+.we-env--world1 .we-env-badge {
+  background: rgba(30, 29, 26, 0.88);
+  color: #faf7ef;
+}
+
+.we-env--world1 .we-env-status {
+  background: rgba(180, 58, 47, 0.14);
+  color: #9e2a20;
+  border: 1px solid rgba(180, 58, 47, 0.35);
+}
+
+.we-env--world1 .we-env-cat {
+  position: absolute;
+  right: 12px;
+  top: 40px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  z-index: 5;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+.we-env--world1:hover .we-env-cat {
+  transform: translateY(-4px) rotate(6deg) scale(1.06);
+}
+
+.we-env--world1 .we-env-tagline { color: #544f46; }
+.we-env--world1 .we-env-meta { border-color: rgba(30, 29, 26, 0.2); color: #3a362f; }
+.we-env--world1 .we-env-cta { color: #b43a2f; }
+
+/* =========================================================
+   THEME 2: 经典旅程 《雾桥来信》 — 旧羊皮牛皮纸 × 暗红圆火漆 M
+   ========================================================= */
+.we-env--fog {
+  background: linear-gradient(145deg, #ead8b2 0%, #f4e8ca 52%, #dcc292 100%);
+  border: 1.5px solid #b5996b;
+  color: #463723;
+  box-shadow: 0 14px 30px rgba(84, 62, 32, 0.18), inset 0 0 36px rgba(173, 134, 72, 0.22);
+}
+
+.we-env--fog:hover {
+  box-shadow: 0 22px 42px rgba(84, 62, 32, 0.28), 0 0 0 2px rgba(143, 57, 42, 0.3);
+}
+
+.we-env--fog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/adventure/assets/mist-campaign-map-v4-dusk.webp') center / cover no-repeat;
+  opacity: 0.14;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.we-env--fog .we-env-flap {
+  background: linear-gradient(180deg, #f5e8ca 0%, #d8be8f 100%);
+  filter: drop-shadow(0 3px 2px rgba(96, 69, 36, 0.24));
+}
+
+.we-env--fog .we-env-pocket::before { background: #8f6b39; }
+.we-env--fog .we-env-pocket::after { background: linear-gradient(180deg, #efe0be, #dfca9f); }
+
+/* Round Vintage Wax Seal M */
+.we-env--fog .we-env-seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 48% 52% 49% 51%;
+  border: 4px solid #7d3627;
+  background: radial-gradient(circle at 35% 30%, #b55c42, #8d3829 65%, #612921);
+  color: #ebd09b;
+  font: italic 700 24px Georgia, serif;
+  box-shadow: 0 6px 12px rgba(82, 42, 24, 0.38), inset 0 0 0 1px rgba(235, 198, 138, 0.4);
+}
+
+.we-env--fog .we-env-postmark {
+  position: absolute;
+  right: 14px;
+  top: 42px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(112, 84, 47, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 10px/1.25 "Noto Serif SC", serif;
+  color: rgba(101, 74, 39, 0.72);
+  transform: rotate(12deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.we-env--fog .we-env-badge {
+  background: rgba(65, 86, 67, 0.9);
+  color: #f4ebd2;
+}
+
+.we-env--fog .we-env-status {
+  background: rgba(65, 86, 67, 0.14);
+  color: #36503d;
+  border: 1px solid rgba(65, 86, 67, 0.32);
+}
+
+.we-env--fog .we-env-tagline { color: #675237; }
+.we-env--fog .we-env-meta { border-color: rgba(114, 86, 48, 0.32); color: #5b472d; }
+.we-env--fog .we-env-cta { color: #7e3324; }
+
+/* =========================================================
+   THEME 3: 世界 02 《星海新境 · 敬请期待》 — 深靛星夜 × 鎏金星月印
+   ========================================================= */
+.we-env--world2 {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(232, 195, 114, 0.2), transparent 36%),
+    radial-gradient(circle at 82% 76%, rgba(104, 152, 224, 0.22), transparent 44%),
+    linear-gradient(145deg, #161d34 0%, #1d2848 54%, #101628 100%);
+  border: 1.5px dashed rgba(226, 189, 112, 0.56);
+  color: #f2ead8;
+  box-shadow: 0 14px 30px rgba(10, 14, 28, 0.28), inset 0 0 0 4px rgba(226, 189, 112, 0.08);
+}
+
+.we-env--world2:hover {
+  box-shadow: 0 22px 42px rgba(10, 14, 28, 0.38), 0 0 0 2px rgba(226, 189, 112, 0.42);
+}
+
+.we-env--world2 .we-env-flap {
+  background: linear-gradient(180deg, #223056 0%, #16203a 100%);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+}
+
+.we-env--world2 .we-env-pocket::before { background: #6f94d6; }
+.we-env--world2 .we-env-pocket::after { background: linear-gradient(180deg, #192442, #121a30); }
+
+.we-env--world2 .we-env-seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #e6c276;
+  background: radial-gradient(circle at 35% 30%, #f1d38c, #be8f36 70%, #835f1a);
+  color: #161d34;
+  font-size: 23px;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(230, 194, 118, 0.36);
+}
+
+.we-env--world2 .we-env-badge {
+  background: rgba(230, 194, 118, 0.18);
+  color: #f3d796;
+  border: 1px solid rgba(230, 194, 118, 0.35);
+}
+
+.we-env--world2 .we-env-status {
+  background: rgba(255, 255, 255, 0.1);
+  color: #d6dff5;
+}
+
+.we-env--world2 .we-env-tagline { color: rgba(232, 237, 250, 0.78); }
+.we-env--world2 .we-env-meta { border-color: rgba(230, 194, 118, 0.28); color: rgba(243, 215, 150, 0.85); }
+.we-env--world2 .we-env-cta { color: #f3d796; }
+
+/* =========================================================
+   THEME 4: 更多世界 《平行词境 · 敬请期待》 — 幽翠秘境 × 银箔封印
+   ========================================================= */
+.we-env--world3 {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(160, 214, 198, 0.2), transparent 36%),
+    radial-gradient(circle at 20% 80%, rgba(169, 134, 206, 0.18), transparent 44%),
+    linear-gradient(145deg, #162925 0%, #1d3530 52%, #142224 100%);
+  border: 1.5px dashed rgba(173, 216, 204, 0.45);
+  color: #ecf4f1;
+  box-shadow: 0 14px 30px rgba(10, 22, 20, 0.26), inset 0 0 0 4px rgba(186, 226, 214, 0.06);
+}
+
+.we-env--world3:hover {
+  box-shadow: 0 22px 42px rgba(10, 22, 20, 0.36), 0 0 0 2px rgba(173, 216, 204, 0.38);
+}
+
+.we-env--world3 .we-env-flap {
+  background: linear-gradient(180deg, #223f39 0%, #172d29 100%);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.38));
+}
+
+.we-env--world3 .we-env-pocket::before { background: #7ab8a8; }
+.we-env--world3 .we-env-pocket::after { background: linear-gradient(180deg, #1a312c, #132320); }
+
+.we-env--world3 .we-env-seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid #cbe4dc;
+  background: linear-gradient(135deg, #dbeee8, #8fb2a8 65%, #5b7c74);
+  color: #142420;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 0 16px rgba(180, 224, 212, 0.32);
+}
+
+.we-env--world3 .we-env-seal span {
+  transform: rotate(-45deg);
+}
+
+.we-env--world3:hover .we-env-seal {
+  transform: translate(-50%, -52%) rotate(45deg) scale(1.07);
+}
+
+.we-env--world3 .we-env-badge {
+  background: rgba(182, 226, 214, 0.16);
+  color: #cbece2;
+  border: 1px solid rgba(182, 226, 214, 0.32);
+}
+
+.we-env--world3 .we-env-status {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbece2;
+}
+
+.we-env--world3 .we-env-tagline { color: rgba(226, 240, 236, 0.78); }
+.we-env--world3 .we-env-meta { border-color: rgba(182, 226, 214, 0.26); color: rgba(203, 236, 226, 0.86); }
+.we-env--world3 .we-env-cta { color: #cbece2; }
+
+/* =========================================================
+   UNSEALED WORLD LETTER PREVIEW VIEW (Inside Modal)
+   ========================================================= */
+.we-opened {
+  animation: weLetterRise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 16px;
+  padding: 24px 26px;
+  border: 1.5px solid rgba(30, 29, 26, 0.18);
+  background: #fffdf8;
+}
+
+.we-opened--world2 {
+  background: linear-gradient(155deg, #172038, #11172a);
+  color: #f2ead8;
+  border-color: rgba(230, 194, 118, 0.45);
+}
+
+.we-opened--world3 {
+  background: linear-gradient(155deg, #172b27, #11201f);
+  color: #ecf4f1;
+  border-color: rgba(182, 226, 214, 0.4);
+}
+
+@keyframes weLetterRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.we-opened-back {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.78;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.we-opened-back:hover { opacity: 1; }
+
+.we-opened-body {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .we-opened-body { grid-template-columns: 1fr; }
+}
+
+.we-opened-visual {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 29, 26, 0.05);
+}
+
+.we-opened-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.we-opened-title {
+  margin: 4px 0 8px;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 24px;
+}
+
+.we-opened-copy {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  opacity: 0.88;
+}
+
+.we-opened-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.we-opened-pills span {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(180, 58, 47, 0.1);
+  color: #9e2a20;
+  font-weight: 600;
+}
+
+.we-opened--world2 .we-opened-pills span,
+.we-opened--world3 .we-opened-pills span {
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.we-opened-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.we-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 0;
+  background: #b43a2f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(180, 58, 47, 0.25);
+}
+
+.we-btn-primary:hover { background: #8c281f; }
+
+.we-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(30, 29, 26, 0.22);
+  background: #fff;
+  color: #25221d;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.we-opened--world2 .we-btn-secondary,
+.we-opened--world3 .we-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+/* Modal Footer */
+.we-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(30, 29, 26, 0.1);
+  font-size: 12px;
+  color: #706a60;
+}
+
+.we-foot-close {
+  border: 0;
+  background: none;
+  color: #6b655c;
+  font-size: 12.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Re-open envelope button inside #view-adventure header */
+.worlds-hall-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.we-reopen-btn {
+  border: 1.5px solid rgba(180, 58, 47, 0.42);
+  background: linear-gradient(135deg, #fffdf8, #f5ecdc);
+  color: #8c281f;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(180, 58, 47, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.we-reopen-btn:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}

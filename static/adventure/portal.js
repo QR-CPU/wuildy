@@ -8,11 +8,21 @@
  document.querySelectorAll('[data-nav="adventure"]').forEach(link=>{
   link.addEventListener('pointerenter',warmArt,{once:true});
   link.addEventListener('focus',warmArt,{once:true});
+  link.addEventListener('click',()=>{
+   if(location.hash==='#/adventure'&&!document.documentElement.classList.contains('is-android-app')&&window.MociWorldEnvelopes){
+    window.MociWorldEnvelopes.open();
+   }
+  });
  });
  let run=0;
  async function enter(){
   const token=++run;
-  window.MociArrivalLetter.enter();
+  if(!document.documentElement.classList.contains('is-android-app')&&window.MociWorldEnvelopes){
+   document.body.classList.remove('intro-pending');
+   window.MociWorldEnvelopes.open();
+  }else{
+   window.MociArrivalLetter.enter();
+  }
   warmArt();
  try{
   const response=await fetch('/api/adventure/campaign',{cache:'no-store'});
