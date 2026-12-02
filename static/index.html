@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/adventure/adventure-polish.css">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202">
-<link rel="stylesheet" href="ux-polish.css?v=20261202">
+<link rel="stylesheet" href="ux-polish.css?v=20261202b">
 </head>
 <body>
 <div class="grain"></div>
@@ -83,33 +83,6 @@
           <div class="hub-date" id="desktopHubDate" aria-label="今日日期"></div>
         </div>
         <div class="hub-focus-stage">
-          <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="水墨世界与毒舌小墨猫快捷入口">
-            <div class="home-spot-top">
-              <span class="home-spot-kicker">✦ 核心特色 · 多世界闯关 × 毒舌桌宠</span>
-              <span class="home-spot-world-pill" id="homeSpotWorldPill">世界 01 · 山河补墨</span>
-            </div>
-            <div class="home-spot-hero">
-              <div>
-                <h2 class="home-spot-title">落墨补山河，小猫催你背</h2>
-                <p class="home-spot-cat-bubble" id="homeSpotCatBubble">
-                  <strong>小墨猫：</strong>“别光盯着屏幕发呆啦！先做完右边今日任务，或者点下方拆信进长卷，本喵陪你落墨闯关。”
-                </p>
-              </div>
-              <button type="button" class="home-spot-cat-btn" id="homeSpotCatBtn" aria-label="点一点毒舌小墨猫听今日催学台词">
-                <img src="/adventure/assets/little-ink-cat.png" alt="毒舌小墨猫">
-                <span class="home-spot-cat-hint">点我毒舌</span>
-              </button>
-            </div>
-            <div class="home-spot-metrics">
-              <div class="home-spot-metric"><span>当前携书</span><strong id="homeSpotBookName">读取中…</strong></div>
-              <div class="home-spot-metric"><span>世界适配</span><strong id="homeSpotStagePlan">自动适配关数</strong></div>
-              <div class="home-spot-metric"><span>水墨卡池</span><strong id="homeSpotDrawStat">每 10 词可抽</strong></div>
-            </div>
-            <div class="home-spot-actions">
-              <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">✉ 拆信进世界闯关 →</a>
-              <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 卡牌与抽卡 ↗</a>
-            </div>
-          </article>
           <aside class="hub-action" aria-labelledby="hubTodayHeading">
             <div class="hub-eyebrow" id="hubActionEyebrow">01 / 今日必做 · TODAY'S ROUTE</div>
             <h3 id="hubTodayHeading">今天先做什么？</h3>
@@ -135,51 +108,92 @@
             <p class="hub-action-help" id="hubActionHelp">每天只需沿着这一条路线走下去。</p>
             <p class="hub-resume-note hidden" id="hubResumeNote" aria-live="polite"></p>
           </aside>
-        </div>
-        <div class="hub-plan-compact-wrap">
-          <article class="hub-plan" aria-labelledby="hubPlanTitle">
-            <div class="hub-plan-top">
-              <span class="hub-eyebrow" id="hubPlanEyebrow">02 / 词书与长期计划 · STUDY PLAN</span>
-              <span class="hub-plan-status" id="hubPlanStatus">读取计划中</span>
+          <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="水墨世界与毒舌小墨猫快捷入口">
+            <div class="home-spot-top">
+              <span class="home-spot-kicker">✦ 核心玩法 · 世界闯关 × 毒舌桌宠</span>
+              <span class="home-spot-world-pill" id="homeSpotWorldPill">世界 01 · 山河补墨</span>
             </div>
-            <p class="hub-theme-note hidden" id="hubPlanThemeNote"></p>
-            <label class="hub-book-label" for="desktopTodayBookSelect">当前学习词库</label>
-            <select id="desktopTodayBookSelect" aria-label="切换首页学习词库"></select>
-            <div class="hub-world-picker desktop-only" id="desktopWorldBindBox">
-              <div class="hub-world-picker-row">
-                <label class="hub-book-label" for="desktopTodayWorldSelect">同行闯关世界</label>
-                <a class="hub-world-enter-link" id="desktopWorldEnterLink" href="/adventure/world1.html">直达山河长卷 →</a>
+            <div class="home-spot-hero">
+              <div>
+                <h2 class="home-spot-title">落墨补山河，小猫催你背</h2>
+                <p class="home-spot-cat-bubble" id="homeSpotCatBubble">
+                  <strong>小墨猫：</strong>“别光盯着屏幕发呆啦！先点左边开始今日任务，或者点下方拆信进长卷，本喵陪你落墨闯关。”
+                </p>
               </div>
-              <select id="desktopTodayWorldSelect" aria-label="为当前词库选择同行世界">
-                <option value="world1">世界 01 · 山河补墨（已开放 · 水墨长卷与小墨猫）</option>
-                <option value="world2" disabled>世界 02 · 敬请期待（全新画风与桌宠筹备中）</option>
-                <option value="world3" disabled>更多世界 · 敬请期待（后续陆续开放）</option>
-              </select>
-              <p class="hub-world-adapt-note" id="desktopWorldAdaptNote">正在匹配当前词书的专属关数与书世界成就…</p>
+              <button type="button" class="home-spot-cat-btn" id="homeSpotCatBtn" aria-label="点一点毒舌小墨猫听今日催学台词">
+                <img src="/adventure/assets/little-ink-cat.png" alt="毒舌小墨猫">
+                <span class="home-spot-cat-hint">点我毒舌</span>
+              </button>
             </div>
-            <div class="hub-plan-description">
-              <h3 id="hubPlanTitle">为学习定一个方向</h3>
-              <p id="hubPlanSubtitle">为词库设定日期，墨词会结合剩余新词自动分配每天的学习量。</p>
+            <div class="home-spot-metrics">
+              <div class="home-spot-metric"><span>当前携书</span><strong id="homeSpotBookName">读取中…</strong></div>
+              <div class="home-spot-metric"><span>世界适配</span><strong id="homeSpotStagePlan">自动适配关数</strong></div>
+              <div class="home-spot-metric"><span>水墨卡池</span><strong id="homeSpotDrawStat">每 10 词可抽</strong></div>
             </div>
-            <div class="hub-progress-label">
-              <span>新词学习覆盖</span>
-              <strong id="hubPlanPercent" class="numeric">0%</strong>
-            </div>
-            <div class="hub-progress-track" role="progressbar" aria-label="当前词库新词学习覆盖率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hubPlanProgress">
-              <span id="hubPlanProgressFill"></span>
-            </div>
-            <div class="hub-plan-metrics" id="hubPlanMetrics" aria-label="学习计划指标">
-              <div><strong class="numeric" id="hubRemaining">0</strong><span>尚未学习新词</span></div>
-              <div><strong class="numeric" id="hubDays">—</strong><span>目标剩余天数</span></div>
-              <div><strong class="numeric" id="hubQuota">15</strong><span>每日新词安排</span></div>
-            </div>
-            <div class="hub-plan-footer">
-              <p id="hubPlanFootnote">已有学习记录和复习计划都会保留。</p>
-              <button type="button" class="hub-plan-edit" id="hubEditPlan">设置学习计划 <span aria-hidden="true">↗</span></button>
+            <div class="home-spot-actions">
+              <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">✉ 拆信进世界闯关 →</a>
+              <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 卡牌与抽卡 ↗</a>
             </div>
           </article>
         </div>
-        <section id="journalShelf" class="journal-shelf" aria-label="我的旅行收藏"></section>
+        <div class="hub-plan-compact-wrap">
+          <article class="hub-plan" aria-labelledby="hubPlanTitle">
+            <div class="hub-plan-left">
+              <div class="hub-plan-top">
+                <span class="hub-eyebrow" id="hubPlanEyebrow">03 / 当前词库与学习计划 · STUDY PLAN</span>
+                <span class="hub-plan-status" id="hubPlanStatus">读取计划中</span>
+              </div>
+              <p class="hub-theme-note hidden" id="hubPlanThemeNote"></p>
+              <label class="hub-book-label" for="desktopTodayBookSelect">当前学习词库</label>
+              <select id="desktopTodayBookSelect" aria-label="切换首页学习词库"></select>
+              <div class="hub-world-picker desktop-only" id="desktopWorldBindBox" hidden>
+                <div class="hub-world-picker-row">
+                  <label class="hub-book-label" for="desktopTodayWorldSelect">同行闯关世界</label>
+                  <a class="hub-world-enter-link" id="desktopWorldEnterLink" href="/adventure/world1.html">直达山河长卷 →</a>
+                </div>
+                <select id="desktopTodayWorldSelect" aria-label="为当前词库选择同行世界">
+                  <option value="world1">世界 01 · 山河补墨（已开放 · 水墨长卷与小墨猫）</option>
+                  <option value="world2" disabled>世界 02 · 敬请期待（全新画风与桌宠筹备中）</option>
+                  <option value="world3" disabled>更多世界 · 敬请期待（后续陆续开放）</option>
+                </select>
+                <p class="hub-world-adapt-note" id="desktopWorldAdaptNote">正在匹配当前词书的专属关数与书世界成就…</p>
+              </div>
+              <div class="hub-plan-description">
+                <h3 id="hubPlanTitle">为学习定一个方向</h3>
+                <p id="hubPlanSubtitle">为词库设定日期，墨词会结合剩余新词自动分配每天的学习量。</p>
+              </div>
+              <div class="hub-progress-label">
+                <span>新词学习覆盖</span>
+                <strong id="hubPlanPercent" class="numeric">0%</strong>
+              </div>
+              <div class="hub-progress-track" role="progressbar" aria-label="当前词库新词学习覆盖率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hubPlanProgress">
+                <span id="hubPlanProgressFill"></span>
+              </div>
+            </div>
+            <div class="hub-plan-right">
+              <div class="hub-plan-metrics" id="hubPlanMetrics" aria-label="学习计划指标">
+                <div><strong class="numeric" id="hubRemaining">0</strong><span>尚未学习新词</span></div>
+                <div><strong class="numeric" id="hubDays">—</strong><span>目标剩余天数</span></div>
+                <div><strong class="numeric" id="hubQuota">15</strong><span>每日新词安排</span></div>
+              </div>
+              <div class="hub-plan-footer">
+                <p id="hubPlanFootnote">已有学习记录和复习计划都会保留。</p>
+                <button type="button" class="hub-plan-edit" id="hubEditPlan">设置学习计划 <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <details class="home-more-disclosure desktop-only" id="homeMoreDisclosure">
+          <summary class="home-more-summary">
+            <span class="home-more-title">展开更多 · 旅途留影与成长印记</span>
+            <span class="home-more-hint">收藏明信片 · 墨阶等级 · 成长印记（完整版在顶栏「卡牌 / 成就」）</span>
+          </summary>
+          <div class="home-more-body">
+            <section id="journalShelf" class="journal-shelf" aria-label="我的旅行收藏"></section>
+            <!-- Desktop learning journey: kept collapsed by default to eliminate homepage clutter. -->
+            <section id="desktopJourney" class="desktop-journey hidden" aria-label="学习旅程与成长成就"></section>
+          </div>
+        </details>
       </section>
       <div class="today-panel">
         <div class="today-task-list" id="todayTaskSummary" aria-live="polite"></div>
@@ -207,10 +221,6 @@
           <p>先看词卡，再默写 1 个词。今天的小目标完成后，明天再接着学。</p>
         </div>
       </aside>
-      <!-- Desktop learning journey: Android intentionally keeps its current home screen
-           until the mobile implementation and native store are separately reviewed. -->
-      <section id="desktopJourney" class="desktop-journey hidden" aria-label="学习旅程与成长成就">
-      </section>
     </section>
 
     <section id="booksSection" class="books-section hidden" aria-labelledby="booksTitle">
@@ -774,6 +784,6 @@ ambitious 有雄心的</pre>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
 <script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202"></script><script src="world-gallery.js?v=20261202"></script>
-<script src="world-onboarding.js?v=20261202"></script><script src="app.js?v=20261202"></script>
+<script src="world-onboarding.js?v=20261202b"></script><script src="app.js?v=20261202"></script>
 </body>
 </html>
