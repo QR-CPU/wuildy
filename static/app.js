@@ -200,7 +200,7 @@ function prepareCinema() {
   cinemaFrame.id = 'cinemaFrame';
   cinemaFrame.title = '电影院';
   cinemaFrame.dataset.active = 'false';
-  cinemaFrame.src = '/practice/?view=cinema&embedded=1';
+  cinemaFrame.src = '/practice/cinema.html?view=cinema&embedded=1';
   views.cinema.append(cinemaFrame);
   cinemaLoadTimeout = setTimeout(() => {
     $('#cinemaLoading p').textContent = '放映室暂未打开，可以从独立页进入。';

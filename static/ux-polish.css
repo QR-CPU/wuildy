@@ -392,32 +392,42 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 30px; paddin
   }
 }
 
-/* 王牌特色焦点卡：小墨猫 × 山河补墨 × 抽卡直达 */
+/* 多世界通用焦点卡（中立温润手账风格，不绑定任何单一世界画风，适配后续不同风格新世界） */
 .home-spotlight-card {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
-  padding: 18px 22px;
+  gap: 13px;
+  padding: 20px 24px;
   border-radius: 16px;
   overflow: hidden;
   isolation: isolate;
-  color: #1f1d19;
-  background: linear-gradient(145deg, #fcfaf3 0%, #f3ece0 55%, #eae1d0 100%);
-  border: 1.5px solid rgba(30, 29, 26, 0.22);
-  box-shadow: 0 12px 32px rgba(26, 23, 18, 0.1);
+  color: #211d18;
+  background: linear-gradient(155deg, #fffdf8 0%, #f7f2e6 62%, #efe8d8 100%);
+  border: 1px solid #ddd3bf;
+  box-shadow: 0 8px 26px rgba(33, 29, 24, 0.06);
 }
 
 .home-spotlight-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('/adventure/assets/world1-scroll-map.webp') right 45% / cover no-repeat;
-  opacity: 0.16;
-  filter: grayscale(1) contrast(1.15);
+  background:
+    radial-gradient(circle at 92% 14%, rgba(197, 150, 56, 0.12), transparent 44%),
+    radial-gradient(circle at 8% 92%, rgba(47, 79, 64, 0.08), transparent 48%);
   z-index: -1;
   pointer-events: none;
+}
+
+.home-spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 165, 138, 0.24);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .home-spot-top {

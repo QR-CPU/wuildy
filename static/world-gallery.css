@@ -247,8 +247,65 @@
   box-shadow: 0 6px 20px rgba(197, 150, 56, 0.25), inset 0 0 0 1px rgba(255, 250, 232, 0.85);
 }
 
-.w1-card.is-locked .w1-card-art img {
-  filter: grayscale(1) opacity(0.22) blur(1px);
+/* 未解锁卡牌：不显示任何原画残影，采用与经典墨藏一致的清爽封缄样式 */
+.w1-card.is-locked {
+  background: #f8f4eb;
+  border-color: rgba(120, 111, 96, 0.24);
+  box-shadow: 0 2px 8px rgba(36, 31, 25, 0.06);
+}
+
+.w1-card.is-locked[data-rarity="R"] { border-color: rgba(164, 121, 67, 0.36); }
+.w1-card.is-locked[data-rarity="SR"] { border-color: rgba(56, 122, 126, 0.42); }
+.w1-card.is-locked[data-rarity="UR"] { border-color: rgba(197, 150, 56, 0.56); }
+
+.w1-locked-art {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 253, 248, 0.9), rgba(235, 227, 211, 0.92)),
+    #efe8da;
+  color: #786f60;
+  box-shadow: inset 0 0 0 1px rgba(33, 29, 24, 0.08), inset 0 0 0 8px rgba(255, 252, 244, 0.42);
+}
+
+.w1-lock-icon {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.w1-locked-label {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #5b5346;
+  padding-left: 0.24em;
+}
+
+.w1-locked-sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #938978;
+}
+
+.w1-modal-detail-art.is-locked {
+  aspect-ratio: 3 / 4;
+  min-height: 300px;
+}
+
+.w1-card.is-locked .w1-card-meta strong {
+  color: #6b6355;
 }
 
 .w1-card-art {

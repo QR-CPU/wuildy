@@ -3,6 +3,16 @@
 (function initWorldGallery() {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RARITY_LABEL = { N: 'N · 素宣纯墨', R: 'R · 暖宣浅绛', SR: 'SR · 细绢青绿', UR: 'UR · 洒金泥金' };
+  const lockedArtHtml = (rarity = 'N') => `
+    <div class="w1-locked-art" data-rarity="${esc(rarity)}" aria-hidden="true">
+      <svg viewBox="0 0 64 64" class="w1-lock-icon" focusable="false">
+        <rect x="13" y="8" width="38" height="48" rx="5" />
+        <path d="M23 8V5.5A9 9 0 0 1 41 5.5V8M25 30v-3a7 7 0 0 1 14 0v3M21 30h22v15H21z" />
+        <path d="M32 36v4" />
+      </svg>
+      <span class="w1-locked-label">未解锁</span>
+      <small class="w1-locked-sub">落墨抽卡解锁</small>
+    </div>`;
 
   const WorldCards = {
     mode: 'legacy', // 'legacy' (原版默认) | 'world1' | 'world2'
@@ -150,14 +160,14 @@
             return `
               <button type="button" class="w1-card${shownOwned ? '' : ' is-locked'}" data-rarity="${esc(c.rarity)}" data-w1-slug="${esc(c.slug)}">
                 <div class="w1-card-art">
-                  <img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">
+                  ${shownOwned ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : lockedArtHtml(c.rarity)}
                   <span class="w1-rarity-badge" data-rarity="${esc(c.rarity)}">${esc(c.rarity)}</span>
                   ${c.count > 0 ? `<span class="w1-count-badge">×${c.count}</span>` : ''}
                 </div>
                 <div class="w1-card-meta">
-                  <strong>${shownOwned ? esc(c.title) : '未收集 · ' + esc(c.title)}</strong>
+                  <strong>${shownOwned ? esc(c.title) : '未解锁'}</strong>
                   <small>
-                    <span>${esc(c.category)}${c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</span>
+                    <span>${esc(c.category)}${shownOwned && c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</span>
                     <span class="w1-layer-dots" title="重复抽到解锁更深描述">${dots}</span>
                   </small>
                 </div>
@@ -256,14 +266,14 @@
 
       reveal.innerHTML = `
         <article class="w1-modal-detail">
-          <div class="w1-modal-detail-art">
-            <img src="${esc(c.image)}" alt="${esc(c.title)}" style="${shownOwned ? '' : 'filter:grayscale(1) opacity(0.35)'}">
+          <div class="w1-modal-detail-art${shownOwned ? '' : ' is-locked'}">
+            ${shownOwned ? `<img src="${esc(c.image)}" alt="${esc(c.title)}">` : lockedArtHtml(c.rarity)}
           </div>
           <div>
-            <p style="margin:0 0 4px;font-size:12px;color:#8c281f">${esc(RARITY_LABEL[c.rarity] || c.rarity)} · ${esc(c.category)}${c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</p>
-            <h2 style="margin:4px 0 8px;font-family:'Noto Serif SC',serif;font-size:24px">${esc(c.title)}</h2>
+            <p style="margin:0 0 4px;font-size:12px;color:#8c281f">${esc(RARITY_LABEL[c.rarity] || c.rarity)} · ${esc(c.category)}${shownOwned && c.narrative_role ? ' · ' + esc(c.narrative_role) : ''}</p>
+            <h2 style="margin:4px 0 8px;font-family:'Noto Serif SC',serif;font-size:24px">${shownOwned ? esc(c.title) : '未解锁'}</h2>
             <p style="margin:0 0 12px;font-size:13px;color:#6b655c">
-              ${c.owned ? `已收集 ×${c.count} 张 · 解锁 ${c.unlockedLayers}/${c.totalLayers} 层深读` : (this.previewAll ? '预览模式 · 尚未真实收集' : '尚未收集 · 每学 10 词可抽一次')}
+              ${c.owned ? `已收集 ×${c.count} 张 · 解锁 ${c.unlockedLayers}/${c.totalLayers} 层深读` : (this.previewAll ? '预览模式 · 尚未真实收集' : '未解锁 · 每答对 10 词可免费抽卡一次')}
             </p>
             <blockquote style="margin:0 0 12px;padding:12px 14px;background:#fff;border-left:3px solid #1e1d1a;border-radius:8px;font-size:14.5px">
               ${shownOwned ? esc(c.flavor) : '收进图鉴后显现题句。'}
