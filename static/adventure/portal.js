@@ -3,8 +3,7 @@
  const status=document.getElementById('travelStatus');
  const clues=document.getElementById('clueJournal'),toggle=document.getElementById('openClues');
  toggle.addEventListener('click',()=>{clues.hidden=!clues.hidden;toggle.setAttribute('aria-expanded',String(!clues.hidden));if(!clues.hidden)clues.scrollIntoView({block:'nearest',behavior:'smooth'});});
- const art=document.querySelector('.departure-art');
- const warmArt=()=>{if(!art.getAttribute('src'))art.src=art.dataset.src;};
+ const warmArt=()=>{document.querySelectorAll('.departure-art[data-src]').forEach(img=>{if(!img.getAttribute('src'))img.src=img.dataset.src;});};
  document.querySelectorAll('[data-nav="adventure"]').forEach(link=>{
   link.addEventListener('pointerenter',warmArt,{once:true});
   link.addEventListener('focus',warmArt,{once:true});
@@ -38,7 +37,11 @@
   document.getElementById('travelCount').innerHTML=`${completed} <small>/ 14 关</small>`;
   const progress=document.getElementById('travelProgress');progress.setAttribute('aria-valuenow',String(completed));progress.firstElementChild.style.width=(completed/14*100)+'%';
   const link=document.getElementById('continueJourney');link.href=`/adventure/journey.html?stage=${stage.id}`;
-  link.firstChild.textContent=state.chapterCleared?'重读雾桥来信 ':completed?'继续我的旅程 ':'从旧邮亭出发 ';if(state.chapterCleared)link.href='/adventure/ending.html';
+  link.firstChild.textContent=state.chapterCleared?'重读雾桥来信 ':completed?'继续旅程 ':'展开《旅行与咒语》 ';if(state.chapterCleared)link.href='/adventure/ending.html';
+  const fogProg=document.getElementById('fogCardProgress');
+  if(fogProg)fogProg.textContent=`当前进度：${completed}/14 关 · 第 ${stage.id} 关 ${stage.name}`;
+  const fogStatus=document.getElementById('fogCardStatus');
+  if(fogStatus)fogStatus.textContent=state.chapterCleared?'第一章已落款，渡雾者之印已收入手账。':state.todayCleared?'今日这一程已抵达，明天继续前行。':`下一站：${stage.name} · 完成每日计划即可启程。`;
  }catch{
   toggle.disabled=true;
   document.getElementById('clueCount').textContent='线索暂未读取';
