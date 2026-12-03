@@ -49,6 +49,24 @@ function create(db){
  }
  return {summary,collect};
 }
+const audioMimeCache=new Map();
+function detectAudioContentType(filePath){
+ if(!filePath||path.extname(filePath).toLowerCase()!=='.mp3')return null;
+ try{
+  const stat=fs.statSync(filePath);
+  const cached=audioMimeCache.get(filePath);
+  if(cached&&cached.mtimeMs===stat.mtimeMs&&cached.size===stat.size)return cached.type;
+  const fd=fs.openSync(filePath,'r');
+  let type=null;
+  try{
+   const buf=Buffer.alloc(12);
+   const n=fs.readSync(fd,buf,0,12,0);
+   if(n>=8&&buf.toString('ascii',4,8)==='ftyp')type='audio/mp4';
+  }finally{fs.closeSync(fd);}
+  audioMimeCache.set(filePath,{mtimeMs:stat.mtimeMs,size:stat.size,type});
+  return type;
+ }catch{return null;}
+}
 function install(app,db,{directory=path.join(__dirname,'../static/practice'),checkOrigin=true}={}){
  const store=create(db),available=()=>fs.existsSync(path.join(directory,'index.html'));
  app.get('/api/desktop/training',(_req,res)=>res.set('Cache-Control','no-store').json({available:available(),url:'/practice/',vocabulary:store.summary()}));
@@ -68,7 +86,7 @@ function install(app,db,{directory=path.join(__dirname,'../static/practice'),che
  app.use('/practice',(req,res,next)=>{
   if(available())return next();
   res.status(503).type('html').send('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>墨词 · 英语训练</title><body style="font:18px/1.8 Georgia,serif;background:#f5f1e8;color:#304e40;padding:10vh 10vw"><h1>训练书房，正在整理。</h1><p>此安装目录尚未包含英语训练资源，请先运行接入构建。</p><a href="/#/">返回墨词</a></body></html>');
- },express.static(directory,{index:'index.html',setHeaders(res,file){if(file.endsWith('index.html'))res.set('Cache-Control','no-cache');}}),(_req,res)=>res.sendStatus(404));
+ },express.static(directory,{index:'index.html',setHeaders(res,file){if(file.endsWith('index.html'))res.set('Cache-Control','no-cache');const mime=detectAudioContentType(file);if(mime)res.setHeader('Content-Type',mime);}}),(_req,res)=>res.sendStatus(404));
  return store;
 }
-module.exports={decode,create,install};
+module.exports={decode,create,install,detectAudioContentType};

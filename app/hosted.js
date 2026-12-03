@@ -8,6 +8,7 @@ const { DatabaseSync } = require('node:sqlite');
 const express = require('express');
 const { createDatabase } = require('./db');
 const { createApp } = require('./main');
+const { detectAudioContentType } = require('./english-training');
 const { createEmailVerification, normalizeEmail, smtpRegistration } = require('./registration-email');
 
 const staticDir = path.resolve(__dirname, '../static');
@@ -139,6 +140,8 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
         res.setHeader('Cache-Control', 'private, no-store');
       } else if (['.webp', '.png', '.jpg', '.jpeg', '.svg', '.woff2', '.mp3', '.wav', '.mp4'].includes(ext)) {
         res.setHeader('Cache-Control', 'private, max-age=604800, immutable');
+        const mime = detectAudioContentType(filePath);
+        if (mime) res.setHeader('Content-Type', mime);
       } else {
         res.setHeader('Cache-Control', 'private, max-age=3600, must-revalidate');
       }

@@ -56,13 +56,15 @@ test('database write errors roll back the whole vocabulary batch',()=>{
 test('subpath mount preserves assets/range requests and rejects cross-origin vocabulary writes',async t=>{
  const db=database(),dir=fs.mkdtempSync(path.join(os.tmpdir(),'moci-practice-test-'));
  fs.writeFileSync(path.join(dir,'index.html'),'<h1>English training</h1>');fs.writeFileSync(path.join(dir,'audio.mp3'),'0123456789');
+ fs.writeFileSync(path.join(dir,'cet-m4a.mp3'),Buffer.from([0,0,0,0x1c,0x66,0x74,0x79,0x70,0x4d,0x34,0x41,0x20]));
  const app=express();app.use(express.json());install(app,db,{directory:dir});
  const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
  t.after(async()=>{await new Promise(resolve=>server.close(resolve));db.close();fs.rmSync(dir,{recursive:true,force:true});});
  const origin=`http://127.0.0.1:${server.address().port}`;
  const redirect=await fetch(origin+'/practice',{redirect:'manual'});assert.equal(redirect.headers.get('location'),'/practice/');
  assert.match(await (await fetch(origin+'/practice/')).text(),/English training/);
- const audio=await fetch(origin+'/practice/audio.mp3',{headers:{Range:'bytes=2-5'}});assert.equal(audio.status,206);assert.equal(await audio.text(),'2345');
+ const audio=await fetch(origin+'/practice/audio.mp3',{headers:{Range:'bytes=2-5'}});assert.equal(audio.status,206);assert.equal(audio.headers.get('content-type'),'audio/mpeg');assert.equal(await audio.text(),'2345');
+ const m4a=await fetch(origin+'/practice/cet-m4a.mp3',{headers:{Range:'bytes=0-7'}});assert.equal(m4a.status,206);assert.equal(m4a.headers.get('content-type'),'audio/mp4');
  assert.equal((await fetch(origin+'/practice/missing.mp3')).status,404);
  const dictionary=await (await fetch(origin+'/api/desktop/training/dictionary?word=BRIDGE')).json();
  assert.equal(dictionary.entry.word,'bridge');assert.equal(dictionary.entry.translation,'桥');
