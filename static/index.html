@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/adventure/adventure-polish.css?v=20261202h">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202f">
-<link rel="stylesheet" href="ux-polish.css?v=20261202j">
+<link rel="stylesheet" href="ux-polish.css?v=20261203b">
 </head>
 <body>
 <div class="grain"></div>
@@ -58,7 +58,7 @@
         <a href="#/books" data-nav="books"><span class="more-nav-ico" aria-hidden="true">📚</span><span><strong>词库管理</strong><small>换书导入</small></span></a>
         <a href="#/cards" data-nav="cards"><span class="more-nav-ico" aria-hidden="true">🃏</span><span><strong>卡牌图鉴</strong><small>抽卡收藏</small></span></a>
         <hr class="more-nav-sep">
-        <button type="button" class="more-nav-action" id="mociReplayGuideBtn"><span class="more-nav-ico" aria-hidden="true">🐾</span><span><strong>重看引导</strong><small>5 步导览</small></span></button>
+        <button type="button" class="more-nav-action" id="mociReplayGuideBtn"><span class="more-nav-ico" aria-hidden="true">🧭</span><span><strong>重看引导</strong><small>5 步导览</small></span></button>
       </div>
     </div>
     <button type="button" class="desktop-only topbar-sound-btn" id="mociSoundToggle" aria-pressed="false" title="开关古琴水墨轻音效">🔊</button>
@@ -134,37 +134,25 @@
               <div class="hub-plan-footer">
                 <p id="hubPlanFootnote">已有学习记录和复习计划都会保留。</p>
                 <div class="hub-plan-actions">
-                  <button type="button" class="hub-plan-edit" id="hubEditPlan">调整计划 <span aria-hidden="true">↗</span></button>
-                  <a class="hub-plan-books-btn" id="hubManageBooksBtn" href="#/books">管理词库 <span aria-hidden="true">↗</span></a>
+                  <button type="button" class="hub-plan-edit" id="hubEditPlan">调整计划</button>
+                  <a class="hub-plan-books-btn" id="hubManageBooksBtn" href="#/books">管理词库</a>
                 </div>
               </div>
             </article>
 
-            <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="多世界闯关与卡牌快捷入口">
+            <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="世界闯关与卡牌图鉴">
               <div class="home-spot-head">
-                <div class="home-spot-head-left">
-                  <span class="home-spot-kicker">世界闯关</span>
-                  <span class="home-spot-world-pill" id="homeSpotWorldPill">山河补墨</span>
-                </div>
-                <div class="home-spot-inline-stats">
+                <h2 class="home-spot-title">世界与卡牌</h2>
+                <div class="home-spot-meta" aria-label="闯关与抽卡状态">
                   <span id="homeSpotBookName" hidden>读取中…</span>
-                  <span class="home-spot-stat-chip"><small>进度</small> <strong id="homeSpotStagePlan">—</strong></span>
-                  <span class="home-spot-stat-chip"><small>抽卡</small> <strong id="homeSpotDrawStat">每 10 词可抽</strong></span>
+                  <span id="homeSpotStagePlan">—</span>
+                  <span class="home-spot-dot" aria-hidden="true">·</span>
+                  <span id="homeSpotDrawStat">每 10 词可抽</span>
                 </div>
-              </div>
-              <div class="home-spot-hero">
-                <div class="home-spot-copy">
-                  <h2 class="home-spot-title">携书闯关 · 攒词抽卡</h2>
-                  <p class="home-spot-cat-bubble" id="homeSpotCatBubble">背完今日词，随时拆信闯关。</p>
-                </div>
-                <button type="button" class="home-spot-cat-btn" id="homeSpotCatBtn" aria-label="点一点同行伙伴">
-                  <img src="/adventure/assets/little-ink-cat.png" alt="同行伙伴">
-                  <span class="home-spot-cat-hint">点我</span>
-                </button>
               </div>
               <div class="home-spot-actions">
-                <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">✉ 选世界闯关 →</a>
-                <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">✦ 卡牌图鉴 ↗</a>
+                <a class="home-spot-primary" id="homeSpotWorldBtn" href="#/adventure">世界闯关 <span aria-hidden="true">→</span></a>
+                <a class="home-spot-secondary" id="homeSpotCardBtn" href="#/cards">卡牌图鉴</a>
               </div>
             </article>
           </div>
@@ -702,7 +690,7 @@
     <a href="#/stats" data-nav="stats"><span>📊</span><strong>学习数据</strong></a>
     <a href="#/achievements" data-nav="achievements"><span>🏆</span><strong>成就墙</strong></a>
     <button type="button" data-moci-sound-toggle aria-pressed="false"><span>🔊</span><strong>音效开关</strong></button>
-    <button type="button" id="mociMobileReplayGuideBtn"><span>🐾</span><strong>重看引导</strong></button>
+    <button type="button" id="mociMobileReplayGuideBtn"><span>🧭</span><strong>重看引导</strong></button>
   </div>
 </div>
 
@@ -847,6 +835,6 @@ ambitious 有雄心的</pre>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
 <script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202h"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202f"></script><script src="world-gallery.js?v=20261202f"></script>
-<script src="world-onboarding.js?v=20261202i"></script><script src="app.js?v=20261202f"></script>
+<script src="world-onboarding.js?v=20261203a"></script><script src="app.js?v=20261202f"></script>
 </body>
 </html>

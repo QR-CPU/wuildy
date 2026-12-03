@@ -14,9 +14,9 @@
     {
       target: null,
       kicker: '引导 1 / 5 · 全站速览',
-      title: '30 秒看懂墨词怎么用',
-      catLine: '“4 个高亮一步步指给你看，看完立刻上手！”',
-      body: '墨词集「今日背词」「世界闯关 & 抽卡」「英语训练（真题卷）」「电影院」于一体，常用按钮都在眼前。',
+      title: '30 秒看懂墨词',
+      catLine: '4 个高亮一步步指给你看，看完直接上手。',
+      body: '墨词集「今日背词」「世界闯关 & 卡牌」「英语训练（真题卷）」「电影院」于一体，常用入口都在眼前。',
       highlights: [
         '按 Esc 可随时跳过，之后可在「更多」里重看',
       ],
@@ -25,7 +25,7 @@
       target: '.hub-action',
       kicker: '引导 2 / 5 · 今日背词',
       title: '每天先点「开始今日学习」',
-      catLine: '“系统已按遗忘曲线算好复习和新词，直接点开始！”',
+      catLine: '系统已按遗忘曲线算好复习与新词。',
       body: '先复习到期词，再学今日新词；答错会自动出现「错题回炉」，详细路线与已学记录藏在底部「详情与更多」。',
       highlights: [
         '不用自己挑词，每天顺着这一张卡背完即可',
@@ -33,19 +33,19 @@
     },
     {
       target: '#homeWorldSpotlight',
-      kicker: '引导 3 / 5 · 世界闯关 × 卡牌图鉴',
-      title: '边闯关边攒卡，卡牌入口就在这',
-      catLine: '“点我头像会互动！每答对 10 词点右边「卡牌图鉴」免费抽卡～”',
-      body: '点「选世界闯关」拆信进入主题世界地图背词；点旁边的「卡牌图鉴」查看经典与世界卡册并免费抽卡。',
+      kicker: '引导 3 / 5 · 世界与卡牌',
+      title: '边闯关边攒卡，入口就在这里',
+      catLine: '每答对 10 词可免费抽一张收藏卡。',
+      body: '点「世界闯关」选择不同主题世界背词；点右侧「卡牌图鉴」查看经典与各世界卡册并免费抽卡。',
       highlights: [
-        '换不同词书，世界会自动匹配对应的关卡数量',
+        '换不同词书，闯关世界会自动匹配对应的关卡数量',
       ],
     },
     {
       target: '.hub-plan',
       kicker: '引导 4 / 5 · 当前词库与计划',
       title: '在这里换词书、定计划、管词库',
-      catLine: '“想导入自己的生词本？直接点右侧「管理词库」！”',
+      catLine: '导入个人生词本或切换词书，一步直达。',
       body: '下拉直接切换正在背的词书；点「调整计划」按考试日期自动分配每日词量；点「管理词库」浏览或新建词书。',
       highlights: [
         '每本词书的复习进度与世界关数都独立保存',
@@ -54,8 +54,8 @@
     {
       target: '.topbar-nav, .bottom-nav',
       kicker: '引导 5 / 5 · 主导航栏',
-      title: '直达真题卷与电影院',
-      catLine: '“看完引导按钮会自动收起，去「更多」还能看欠欠的负向成就哦！”',
+      title: '直达英语训练与电影院',
+      catLine: '看完引导后按钮会自动收起，保持页面清爽。',
       body: '顶栏固定「今日 / 世界闯关 / 英语训练（真题卷）/ 电影院」四大功能；学习数据、正负成就墙与重看引导都在「更多 ▾」里。',
       highlights: [
         '手机端底部导航同样一键直达，点 🔊 可开关轻音效',
@@ -359,8 +359,8 @@
             <span class="moci-tour-kicker">${s.kicker}</span>
             <button type="button" class="moci-tour-skip" data-tour-close>跳过引导</button>
           </div>
-          <div class="moci-tour-hero">
-            <img src="/adventure/assets/little-ink-cat.png" alt="毒舌小墨猫">
+          <div class="moci-tour-hero${isHome ? ' is-home-brand' : ''}">
+            <img src="${isHome ? '/logo.png' : '/adventure/assets/little-ink-cat.png'}" alt="${isHome ? '墨词' : '毒舌小墨猫'}">
             <div>
               <h2 id="mociTourTitle">${s.title}</h2>
               <p class="moci-tour-catline">${s.catLine}</p>
@@ -488,52 +488,27 @@
         portalFoot.textContent = `当前进度：${book.clearedStages}/${p.stages} 关 · 卡册 ${w1.cardsOwned}/${w1.totalCards} 张 · 余 ${w1.availableDraws} 抽`;
       }
 
-      // 同步首屏王牌焦点卡（小墨猫 × 山河补墨 × 抽卡）
+      // 同步首页极简「世界与卡牌」卡片状态（与具体世界解耦）
       const spotPlan = document.getElementById('homeSpotStagePlan');
       const spotDraw = document.getElementById('homeSpotDrawStat');
-      const spotBubble = document.getElementById('homeSpotCatBubble');
       const spotCardBtn = document.getElementById('homeSpotCardBtn');
       if (spotBook) spotBook.textContent = book.name;
       if (spotPlan) spotPlan.textContent = `${book.clearedStages}/${p.stages} 关`;
       if (spotDraw) spotDraw.textContent = w1.availableDraws > 0 ? `余 ${w1.availableDraws} 抽` : `${w1.cardsOwned}/${w1.totalCards} 张`;
       if (spotCardBtn) {
         spotCardBtn.textContent = w1.availableDraws > 0
-          ? `✦ 卡牌图鉴 (${w1.availableDraws}抽) ↗`
-          : '✦ 卡牌图鉴 ↗';
-      }
-      if (spotBubble && book.easterEgg?.catLine && !spotBubble.dataset.userClicked) {
-        spotBubble.textContent = `“${book.easterEgg.catLine}”`;
+          ? `卡牌图鉴 (${w1.availableDraws}抽)`
+          : '卡牌图鉴';
       }
     } catch {
       // Non-blocking decorative enhancement
     }
   }
 
-  const HOME_CAT_ROASTS = [
-    '“戳我没用，先点右边开始背词～”',
-    '“每背对 10 词就能免费抽一张卡！”',
-    '“点下方拆信，换个世界闯关吧。”',
-    '“背完这一轮，本喵夸你一句。”',
-    '“再摸鱼，错词就要找上门啦！”',
-  ];
-
   function initHomeBridge() {
     const bookSelect = document.getElementById('desktopTodayBookSelect');
     const worldSelect = document.getElementById('desktopTodayWorldSelect');
     const guideBtn = document.getElementById('openOnboardingBtn');
-    const spotCatBtn = document.getElementById('homeSpotCatBtn');
-    const spotBubble = document.getElementById('homeSpotCatBubble');
-
-    if (spotCatBtn && spotBubble) {
-      let roastIdx = 0;
-      spotCatBtn.addEventListener('click', () => {
-        spotBubble.dataset.userClicked = '1';
-        const line = HOME_CAT_ROASTS[roastIdx % HOME_CAT_ROASTS.length];
-        roastIdx++;
-        spotBubble.textContent = line;
-        window.MociUX?.playTone?.('cat');
-      });
-    }
 
     if (bookSelect) {
       bookSelect.addEventListener('change', () => {

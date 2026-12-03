@@ -75,11 +75,18 @@ html.is-android-app .moci-mobile-sheet {
 :root:not(.is-android-app) .moci-desktop-shell .topbar-stats {
   gap: 14px;
   font-size: 11px;
+  opacity: 0.78;
 }
 
 :root:not(.is-android-app) .moci-desktop-shell .topbar-stats b {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 桌面主页面保持宣纸留白清净，弱化背景漂浮装饰减少视觉噪声（Modern Web Guidance: content-first-noise-reduction） */
+html:not(.is-android-app) .bg-decor {
+  opacity: 0.16;
 }
 
 @media (max-width: 920px) and (min-width: 721px) {
@@ -339,8 +346,9 @@ html:not(.is-android-app) .content-update-notice p { font-size: 11px; line-heigh
 html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; padding: 2px 10px; font-size: 11px; border-radius: 999px; }
 
 .journal-desktop .hub-heading {
-  margin-bottom: 10px;
-  padding: 0 0 6px;
+  margin-bottom: 14px;
+  padding: 0;
+  border-bottom: 0;
   align-items: baseline;
 }
 .journal-desktop .hub-heading .hero-kicker,
@@ -349,13 +357,15 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
 }
 .journal-desktop:not(.has-card-theme) .hub-heading h1,
 .journal-desktop .hub-heading h1 {
-  font-size: clamp(18px, 1.8vw, 22px);
+  font-size: clamp(19px, 1.8vw, 23px);
   margin: 0;
   letter-spacing: 0.03em;
+  text-wrap: balance;
 }
 .journal-desktop .hub-date {
   font-size: 11.5px;
-  opacity: 0.72;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 修复词库下拉框箭头掉行的问题：使用 flex 单行排版 + 隐藏原生 picker-icon + 右侧自定义箭头 */
@@ -413,20 +423,19 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   }
 }
 
-/* 左上：当前词库与学习计划卡（温润宣纸，克制留白） */
+/* 左上：当前词库与学习计划卡（极简宣纸，无多余饰条与噪音） */
 .journal-desktop .hub-two-col .hub-plan {
   display: flex;
   flex-direction: column;
-  padding: 20px 22px 18px;
+  padding: 22px 24px 20px;
   border-radius: 16px;
-  background: #fffdf8;
-  border: 1px solid #e3dac8;
-  box-shadow: 0 6px 22px rgba(28, 25, 20, 0.045);
+  background: #fffdf9;
+  border: 1px solid rgba(30, 29, 26, 0.1);
+  box-shadow: 0 4px 18px rgba(28, 25, 20, 0.035);
 }
 
 .journal-desktop .hub-two-col .hub-plan::before {
-  top: 22px;
-  height: 24px;
+  display: none;
 }
 
 .journal-desktop .hub-two-col .hub-plan-top {
@@ -447,71 +456,73 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
 
 .hub-plan-label-tag {
   font-size: 11.5px;
-  font-weight: 700;
-  color: #777064;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: #7d7669;
+  letter-spacing: 0.04em;
 }
 
 .journal-desktop .hub-two-col .hub-plan-status {
   font-size: 11px;
   padding: 2px 9px;
   border-radius: 999px;
+  opacity: 0.88;
 }
 
 .journal-desktop .hub-two-col .hub-progress-label {
-  margin-top: 12px;
+  margin-top: 14px;
   margin-bottom: 6px;
   font-size: 11.5px;
-  color: #756e62;
+  color: #7d7669;
 }
 
 .journal-desktop .hub-two-col .hub-progress-track {
-  height: 6px;
+  height: 5px;
   border-radius: 999px;
-  background: #ece5d7;
+  background: #ede7da;
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 14px;
-  padding: 12px 0;
-  border-block: 1px solid rgba(30, 29, 26, 0.08);
+  margin-top: 16px;
+  padding: 14px 0;
+  border-block: 1px solid rgba(30, 29, 26, 0.07);
   gap: 0;
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics > div {
   min-width: 0;
-  padding-inline: 10px;
+  padding-inline: 12px;
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics > div:first-child {
-  padding-left: 2px;
+  padding-left: 0;
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics > div + div {
-  border-left: 1px solid rgba(30, 29, 26, 0.08);
+  border-left: 1px solid rgba(30, 29, 26, 0.07);
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics strong {
   display: block;
-  font-size: clamp(19px, 1.8vw, 24px);
+  font-size: clamp(20px, 1.8vw, 24px);
   font-weight: 700;
-  color: #211d18;
+  color: #1f1c17;
   white-space: nowrap;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .journal-desktop .hub-two-col .hub-plan-metrics span {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   font-size: 11px;
-  color: #827a6d;
+  color: #857e72;
   white-space: nowrap;
 }
 
 .journal-desktop .hub-two-col .hub-plan-footer {
-  margin-top: 12px;
+  margin-top: 14px;
   padding: 0;
   display: flex;
   align-items: center;
@@ -533,55 +544,64 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   justify-content: center;
   gap: 5px;
   white-space: nowrap;
-  min-height: 38px;
-  padding: 7px 14px;
-  font-size: 12.5px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
   font-weight: 600;
   border-radius: 10px;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
 }
 
 .journal-desktop .hub-two-col .hub-plan-edit {
-  border: 1px solid rgba(47, 79, 64, 0.25);
-  background: rgba(47, 79, 64, 0.07);
-  color: #264637;
+  border: 1px solid rgba(47, 79, 64, 0.2);
+  background: rgba(47, 79, 64, 0.06);
+  color: #244334;
 }
 
 .journal-desktop .hub-two-col .hub-plan-edit:hover {
-  background: rgba(47, 79, 64, 0.13);
+  background: rgba(47, 79, 64, 0.11);
   transform: translateY(-1px);
 }
 
 .hub-plan-books-btn {
-  border: 1px solid #ddd4c2;
-  background: #fffdf8;
-  color: #2c2720;
+  border: 1px solid rgba(30, 29, 26, 0.12);
+  background: #fffdf9;
+  color: #2a251f;
 }
 
 .hub-plan-books-btn:hover {
-  background: #f5efe2;
-  border-color: #c4b89f;
+  background: #f6f1e6;
+  border-color: rgba(30, 29, 26, 0.22);
   transform: translateY(-1px);
 }
 
-/* 左下：世界闯关 × 卡牌图鉴（与左上同源温润宣纸材质，克制协调不抢戏） */
+.journal-desktop .hub-two-col .hub-plan-edit:focus-visible,
+.hub-plan-books-btn:focus-visible,
+.home-spot-primary:focus-visible,
+.home-spot-secondary:focus-visible,
+.journal-desktop #desktopTodayBookSelect:focus-visible {
+  outline: 2px solid #2f4f40;
+  outline-offset: 2px;
+}
+
+/* 左下：世界与卡牌极简快捷卡（与具体世界解耦，去除世界 1 小黑猫与多余徽章） */
 .home-spotlight-card {
   position: relative;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 11px;
-  padding: 16px 22px 18px;
+  gap: 14px;
+  padding: 18px 24px 20px;
   border-radius: 16px;
   overflow: hidden;
   isolation: isolate;
   color: #211d18;
-  background: linear-gradient(165deg, #fffdf8 0%, #faf6ec 100%);
-  border: 1px solid #e3dac8;
-  box-shadow: 0 6px 22px rgba(28, 25, 20, 0.045);
+  background: #fffdf9;
+  border: 1px solid rgba(30, 29, 26, 0.1);
+  box-shadow: 0 4px 18px rgba(28, 25, 20, 0.035);
 }
 
 .home-spotlight-card::before,
@@ -591,129 +611,38 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
 
 .home-spot-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.home-spot-head-left {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.home-spot-kicker {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #23201c;
-  color: #faf7ef;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.home-spot-world-pill {
-  font-size: 11px;
-  font-weight: 600;
-  color: #6b5328;
-  background: rgba(188, 148, 72, 0.13);
-  border: 1px solid rgba(188, 148, 72, 0.25);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-.home-spot-inline-stats {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.home-spot-stat-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 11.5px;
-  color: #4a443b;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(30, 29, 26, 0.045);
-}
-
-.home-spot-stat-chip small {
-  font-size: 10px;
-  color: #847c6f;
-}
-
-.home-spot-stat-chip strong {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #211d18;
-}
-
-.home-spot-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 68px;
-  gap: 12px;
-  align-items: center;
-}
-
 .home-spot-title {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #1f1c17;
+  text-wrap: balance;
 }
 
-.home-spot-cat-bubble {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+.home-spot-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
-  line-height: 1.5;
-  color: #6a6357;
+  color: #7d7669;
+  font-variant-numeric: tabular-nums;
 }
 
-.home-spot-cat-btn {
-  position: relative;
-  border: 0;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-spot-cat-btn:hover { transform: translateY(-3px) rotate(-3deg) scale(1.06); }
-.home-spot-cat-btn:active { transform: scale(0.94); }
-
-.home-spot-cat-btn img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 10px rgba(24, 21, 16, 0.18));
-}
-
-.home-spot-cat-hint {
-  position: absolute;
-  bottom: -4px;
-  font-size: 9px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(30, 29, 26, 0.76);
-  color: #fff;
-  white-space: nowrap;
+.home-spot-dot {
+  opacity: 0.5;
 }
 
 .home-spot-actions {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -722,24 +651,23 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 42px;
   padding: 8px 14px;
   border-radius: 10px;
   border: 0;
   background: #23201c;
-  color: #fffdf8;
-  font-size: 13px;
-  font-weight: 700;
+  color: #fffdf9;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(30, 27, 22, 0.16);
   transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.15s ease;
 }
 
 .home-spot-primary:hover {
-  background: #332e28;
+  background: #353029;
   transform: translateY(-1px);
-  box-shadow: 0 10px 18px rgba(30, 27, 22, 0.22);
+  box-shadow: 0 6px 14px rgba(30, 27, 22, 0.15);
 }
 
 .home-spot-secondary {
@@ -747,36 +675,36 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 40px;
+  min-height: 42px;
   padding: 8px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(176, 134, 58, 0.42);
-  background: #fffcf3;
-  color: #6f4e12;
-  font-size: 13px;
-  font-weight: 700;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  background: #faf6ed;
+  color: #2c2720;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .home-spot-secondary:hover {
-  background: #fbf3de;
-  border-color: rgba(176, 134, 58, 0.65);
+  background: #f2ead9;
+  border-color: rgba(30, 29, 26, 0.24);
   transform: translateY(-1px);
 }
 
 /* 右列：标志性深松绿「今日任务」主卡（视觉主焦点） */
 .journal-desktop .hub-two-col .hub-action {
-  padding: 24px 24px 20px;
+  padding: 24px 26px 22px;
   border-radius: 16px;
-  background: linear-gradient(160deg, #2f4f40 0%, #233c30 100%);
+  background: linear-gradient(160deg, #2f4f40 0%, #243d31 100%);
   border: 1px solid rgba(255, 250, 236, 0.08);
-  box-shadow: 0 16px 36px rgba(24, 44, 35, 0.22);
+  box-shadow: 0 12px 30px rgba(24, 44, 35, 0.16);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
 }
 
 .journal-desktop .hub-two-col .hub-action .hub-eyebrow {
@@ -785,11 +713,12 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
 
 .journal-desktop .hub-two-col .hub-action h3 {
   font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.03em;
   margin: 0 0 14px;
   color: #fbf7ec;
+  text-wrap: balance;
 }
 
 .journal-desktop .hub-two-col .hub-tasks {
@@ -797,36 +726,44 @@ html:not(.is-android-app) .content-update-notice .btn { min-height: 24px; paddin
 }
 
 .journal-desktop .hub-two-col .hub-task-row {
-  min-height: 46px;
+  min-height: 44px;
   font-size: 14px;
 }
 
 .journal-desktop .hub-two-col .hub-task-row strong {
-  font-size: 20px;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
 }
 
 .journal-desktop .hub-two-col .hub-daily-total {
   margin-top: 12px;
   padding: 11px 14px;
-  border-radius: 11px;
-  background: rgba(255, 250, 238, 0.09);
-  border: 1px solid rgba(255, 250, 238, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 250, 238, 0.08);
+  border: 1px solid rgba(255, 250, 238, 0.12);
 }
 
 .journal-desktop .hub-two-col .hub-start {
   margin-top: 0;
-  min-height: 50px;
-  font-size: 15.5px;
+  min-height: 48px;
+  font-size: 15px;
   font-weight: 700;
-  border-radius: 12px;
-  background: #f5eddc;
+  border-radius: 11px;
+  background: #f6efe0;
   color: #1e362b;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
 }
 
 .journal-desktop .hub-two-col .hub-start:hover:not(:disabled) {
-  background: #fff9eb;
+  background: #fffaf0;
   transform: translateY(-1px);
+}
+
+.journal-desktop .hub-two-col .hub-start:focus-visible,
+.journal-desktop .hub-two-col .hub-mistakes:focus-visible,
+.hub-action-more-summary:focus-visible {
+  outline: 2px solid #f6efe0;
+  outline-offset: 2px;
 }
 
 .journal-desktop .hub-two-col .hub-mistakes {
@@ -928,32 +865,34 @@ html:not(.is-android-app) #firstRunGuide {
   display: none !important;
 }
 
-/* 4.5 原生 <details> 渐进披露面板（Modern Web Guidance: content-first-noise-reduction + accordion） */
+/* 4.5 原生 <details> 渐进披露面板（关闭时无多余框体重量，展开才显卡片，Modern Web Guidance: content-first-noise-reduction） */
 .home-more-disclosure {
-  border: 1px solid rgba(30, 29, 26, 0.12);
-  border-radius: 12px;
-  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
   overflow: hidden;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .home-more-disclosure[open] {
   background: rgba(255, 253, 248, 0.94);
-  border-color: rgba(30, 29, 26, 0.2);
+  border-color: rgba(30, 29, 26, 0.12);
 }
 
 .home-more-summary {
   list-style: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 9px 15px;
+  padding: 8px 10px;
+  border-radius: 10px;
   cursor: pointer;
   user-select: none;
-  color: #3a352d;
+  color: #6b6458;
   font-size: 12.5px;
   font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .home-more-summary::-webkit-details-marker {
@@ -1180,6 +1119,19 @@ dialog.moci-tour-popover.is-centered:is(:popover-open, .\:popover-open, .is-open
   height: 64px;
   object-fit: contain;
   filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.16));
+}
+
+.moci-tour-hero.is-home-brand {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+
+.moci-tour-hero.is-home-brand img {
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #1f1c17;
+  filter: none;
 }
 
 .moci-tour-hero h2 {
@@ -1560,37 +1512,14 @@ a.home-spot-secondary:active,
   }
 
   .home-spotlight-card {
-    padding: 14px 15px;
+    padding: 15px 16px;
     border-radius: 14px;
-    gap: 9px;
-  }
-
-  .home-spot-hero {
-    grid-template-columns: minmax(0, 1fr) 68px;
-    gap: 10px;
-  }
-
-  .home-spot-cat-btn img {
-    width: 64px;
-    height: 64px;
-  }
-
-  .home-spot-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .home-spot-metric {
-    padding: 6px 8px;
-  }
-
-  .home-spot-metric strong {
-    font-size: 12px;
+    gap: 11px;
   }
 
   .home-spot-actions {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -1665,6 +1594,14 @@ a.home-spot-secondary:active,
   .hub-plan-books-btn {
     min-height: 42px;
     font-size: 13px;
+  }
+
+  .journal-desktop .hub-two-col .hub-mistakes,
+  .hub-action-more-summary,
+  .home-more-summary {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
 
   /* 手机端卡牌合集切换更顺手 */
