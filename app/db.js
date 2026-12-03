@@ -428,14 +428,20 @@ function createDatabase(databasePath) {
     const { words, report } = Vocabulary.buildBook(spec);
     const examples = require('./seed/reviewed-examples.json');
     const { reviewedExample } = require('../shared/content-batch');
+    const { lookupWordEnrichment } = require('./content-enrichment');
     const Domain = require('../shared/domain');
     const insert = db.prepare(`INSERT INTO words
-      (book_id, word, phonetic, pos, meaning, headword, homograph, source_file, source_line, source_raw, example, example_translation)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      (book_id, word, phonetic, pos, meaning, headword, homograph, source_file, source_line, source_raw, example, example_translation, phrases_json, exam_example, exam_example_translation, exam_example_source)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const w of words) {
       const candidate = !w.homograph && examples[w.headword];
       const ex = w.reviewed_example || reviewedExample(w) || (candidate && Domain.normalizePartOfSpeech(w.pos) === candidate.pos ? candidate : null);
-      const result=insert.run(bookId, w.word, w.phonetic, w.pos, w.meaning, w.headword, w.homograph, w.source_file, w.source_line, w.source_raw, ex?.text || '', ex?.translation || '');
+      const enriched = lookupWordEnrichment(w.headword || w.word);
+      const result=insert.run(
+        bookId, w.word, w.phonetic, w.pos, w.meaning, w.headword, w.homograph,
+        w.source_file, w.source_line, w.source_raw, ex?.text || '', ex?.translation || '',
+        enriched.phrasesJson, enriched.examExample, enriched.examExampleTranslation, enriched.examExampleSource
+      );
       if(w.answer_policy){
         const row=db.prepare('SELECT * FROM words WHERE id=?').get(Number(result.lastInsertRowid));
         db.prepare('INSERT INTO word_answer_policies VALUES(?,?,?)').run(row.id,JSON.stringify(w.answer_policy),require('./vocabulary-history').contentHash(row));
@@ -472,14 +478,6 @@ function createDatabase(databasePath) {
       seedBook(spec);
     }
     seedCards();
-    if (!legacyAndroid) {
-      try {
-        const { enrichWordsDatabase } = require('./content-enrichment');
-        enrichWordsDatabase(db, { quiet: false });
-      } catch (err) {
-        console.warn('[enrichment] skipped:', err.message);
-      }
-    }
   }
 
   // ---- 卡牌图鉴：每日完成学习计划可得一张；集满数量解锁卡包与隐藏卡 ----

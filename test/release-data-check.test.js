@@ -2,18 +2,23 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {execFileSync}=require('node:child_process'),{DatabaseSync}=require('node:sqlite');
 const {snapshot,verifyUpgrade}=require('../scripts/release-data-check');
-test('release upgrade permits reviewed schema additions through version 14 and preserves every existing row',t=>{
+test('release upgrade permits reviewed schema additions through version 18 and preserves every existing row',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'moci-release-schema-')),file=path.join(dir,'upgrade.db');
  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const migrate=()=>execFileSync(process.execPath,['-e',"const {db}=require('./app/db');db.close();"],{cwd:path.resolve(__dirname,'..'),env:{...process.env,WORDMASTER_DB_PATH:file},stdio:'pipe'});
  migrate();const fixture=new DatabaseSync(file);
- fixture.exec("INSERT INTO wordbooks(id,name) VALUES(41,'保留词库');INSERT INTO words(id,book_id,word,meaning) VALUES(77,41,'retain','保留');INSERT INTO progress(word_id,correct,wrong,next_due) VALUES(77,4,2,'2026-11-01');INSERT INTO review_log(word_id,correct) VALUES(77,1);DROP TABLE desktop_daily_workload;DROP TABLE book_history;DROP TABLE word_answer_policies;ALTER TABLE progress DROP COLUMN familiar_mark;UPDATE schema_meta SET schema_version=11 WHERE id=1");
+ fixture.exec("INSERT INTO wordbooks(id,name) VALUES(41,'保留词库');INSERT INTO words(id,book_id,word,meaning) VALUES(77,41,'retain','保留');INSERT INTO progress(word_id,correct,wrong,next_due) VALUES(77,4,2,'2026-11-01');INSERT INTO review_log(word_id,correct) VALUES(77,1);DROP TABLE user_stat_counters;DROP TABLE world_book_stage_progress;DROP TABLE user_achievements;DROP TABLE world_pity_state;DROP TABLE world_card_draws;DROP TABLE world_card_collection;DROP TABLE world_stage_progress;DROP TABLE world_books;DROP TABLE worlds;DROP TABLE desktop_daily_workload;DROP TABLE book_history;DROP TABLE word_answer_policies;ALTER TABLE progress DROP COLUMN familiar_mark;ALTER TABLE words DROP COLUMN exam_example_source;ALTER TABLE words DROP COLUMN exam_example_translation;ALTER TABLE words DROP COLUMN exam_example;ALTER TABLE words DROP COLUMN phrases_json;UPDATE schema_meta SET schema_version=11 WHERE id=1");
  const before=snapshot(fixture);fixture.close();migrate();
  const migrated=new DatabaseSync(file,{readOnly:true}),after=snapshot(migrated);migrated.close();
- assert.deepEqual(verifyUpgrade(before,after).new_tables_empty,['book_history','word_answer_policies','desktop_daily_workload']);
+ assert.deepEqual(verifyUpgrade(before,after).new_tables_empty,[
+  'book_history','word_answer_policies','desktop_daily_workload',
+  'worlds','world_books','world_stage_progress','world_card_collection',
+  'world_card_draws','world_pity_state','user_achievements',
+  'world_book_stage_progress','user_stat_counters'
+ ]);
  assert.equal(verifyUpgrade(after,after).existing_rows_unchanged,true);
  const change=(mutate,pattern)=>{const wrong=structuredClone(after);mutate(wrong);assert.throws(()=>verifyUpgrade(before,wrong),pattern);};
- change(s=>{s.version=15;},/schema transition/);
+ change(s=>{s.version=19;},/schema transition/);
  change(s=>{s.tables.find(t=>t.name==='progress').rows[0].familiar_mark='unexpected';},/Existing rows changed: progress/);
  change(s=>{s.tables.find(t=>t.name==='progress').rows[0].wrong=0;},/Existing rows changed: progress/);
  change(s=>{s.tables.find(t=>t.name==='words').rows[0].meaning='被覆盖';},/Existing rows changed: words/);

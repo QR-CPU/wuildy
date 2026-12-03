@@ -1094,6 +1094,12 @@ function createApp(store, {databasePath = defaultDatabasePath(), hosted = false}
     try{
       const replacement=await require('./gaokao-replacement').replaceZhongkao(db,{databasePath,install:installBookContent});
       const update=await require('./content-upgrade').upgradeContent(db,{databasePath});
+      if(update.status!=='failed'){
+        const hasEnriched=db.prepare("SELECT 1 FROM words WHERE exam_example != '' LIMIT 1").get();
+        if(!hasEnriched){
+          try{require('./content-enrichment').enrichWordsDatabase(db,{quiet:true});}catch(err){console.warn('[enrichment] skipped:',err.message);}
+        }
+      }
       app.locals.contentUpgrade={status:update.status,version:update.version,counts:update.counts,editedRowsPreserved:update.edited_rows_preserved||0,skippedBooks:update.skipped?.length||0,receiptSaved:update.receipt_saved??null,gaokaoReplacement:replacement.status};
     }catch(error){
       app.locals.contentUpgrade={status:'failed',version:require('./vocabulary').VERSION,originalContentRetained:true};

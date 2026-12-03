@@ -17,7 +17,7 @@ function render({isNew=0,errors=0,stage=null,android=false}={}){
 }
 test('old recall keeps automatic speech and initial letters hidden but permits requested audio hints',()=>{
  for(const options of [{stage:'review-spelling',isNew:1},{isNew:0},{isNew:1,errors:2}]){
-  const x=render(options);assert.equal(x.spoken.length,0);assert.ok(x.markup.includes('不提供首字母提示'));assert.ok(!x.markup.includes('首字母 <b>'));
+  const x=render(options);assert.equal(x.spoken.length,0);assert.ok(x.markup.includes('共 4 个字母'));assert.ok(!x.markup.includes('首字母 <b>'));
   assert.doesNotMatch(x.markup,/hidden" id="spellSpeak"/);assert.match(x.markup,/听读音提示/);x.up();assert.equal(x.spoken.length,1);
  }
  const fresh=render({isNew:1});assert.equal(fresh.spoken.length,1);assert.ok(fresh.markup.includes('首字母 <b>t</b>'));fresh.up();assert.equal(fresh.spoken.length,2);

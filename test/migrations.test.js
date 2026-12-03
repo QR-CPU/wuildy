@@ -41,7 +41,10 @@ test('legacy database upgrades without changing saved rows or IDs', (t) => {
   }
 
   const upgraded = new DatabaseSync(dbPath, { readOnly: true });
-  assert.equal(upgraded.prepare('SELECT schema_version FROM schema_meta WHERE id = 1').get().schema_version, 16);
+  assert.equal(upgraded.prepare('SELECT schema_version FROM schema_meta WHERE id = 1').get().schema_version, 18);
+  assert.equal(upgraded.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'user_stat_counters'").get().name, 'user_stat_counters');
+  assert.equal(upgraded.prepare("SELECT name FROM pragma_table_info('words') WHERE name = 'phrases_json'").get().name, 'phrases_json');
+  assert.equal(upgraded.prepare("SELECT name FROM pragma_table_info('words') WHERE name = 'exam_example'").get().name, 'exam_example');
   assert.equal(upgraded.prepare('SELECT id FROM wordbooks').get().id, 41);
   assert.equal(upgraded.prepare('SELECT id FROM words').get().id, 77);
   assert.deepEqual({ ...upgraded.prepare('SELECT correct, wrong, streak FROM progress WHERE word_id = 77').get() }, { correct: 4, wrong: 2, streak: 1 });

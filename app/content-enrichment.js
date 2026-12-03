@@ -120,6 +120,36 @@ function loadPhraseCatalog(seedDir) {
   return map;
 }
 
+const lookupCache = new Map();
+
+function getEnrichmentLookup(seedDir = DEFAULT_SEED_DIR) {
+  let cached = lookupCache.get(seedDir);
+  if (!cached) {
+    cached = {
+      examSentences: loadExamSentences(seedDir),
+      phraseCatalog: loadPhraseCatalog(seedDir),
+    };
+    lookupCache.set(seedDir, cached);
+  }
+  return cached;
+}
+
+function lookupWordEnrichment(headwordOrWord, { seedDir = DEFAULT_SEED_DIR } = {}) {
+  const hw = normalizeKey(headwordOrWord);
+  if (!hw) {
+    return { phrasesJson: '[]', examExample: '', examExampleTranslation: '', examExampleSource: '' };
+  }
+  const { examSentences, phraseCatalog } = getEnrichmentLookup(seedDir);
+  const exam = examSentences.get(hw);
+  const phrases = phraseCatalog.get(hw);
+  return {
+    phrasesJson: phrases && phrases.length ? JSON.stringify(phrases) : '[]',
+    examExample: exam?.text || '',
+    examExampleTranslation: exam?.translation || '',
+    examExampleSource: exam?.source || '',
+  };
+}
+
 /**
  * Safely enriches `words` with missing bilingual examples, authentic exam sentences,
  * and collocation phrases. Never overwrites existing non-empty values and never
@@ -225,6 +255,7 @@ function enrichWordsDatabase(db, { seedDir = DEFAULT_SEED_DIR, quiet = false } =
 
 module.exports = {
   enrichWordsDatabase,
+  lookupWordEnrichment,
   loadSeedExamples,
   loadExamSentences,
   loadPhraseCatalog,
