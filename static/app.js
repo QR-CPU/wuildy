@@ -761,6 +761,7 @@ if (!IS_ANDROID_APP) {
       const fallback = select.options[0].value;
       select.value = Array.from(select.options).some(option => option.value === value) ? value : fallback;
       document.getElementById(target).dataset[dataKey] = select.value;
+      if (dataKey === 'studyPalette') document.body.dataset.studyPalette = select.value;
     };
     try { apply(localStorage.getItem(key)); } catch { apply(null); }
     select.addEventListener('change', () => {
@@ -1234,7 +1235,7 @@ const Study = {
           completed: {review:0,learn:0,choice:0,spelling:0}, deferred: [],
           guided: this.guidedRun,
           reviewHasMore: false, learnHasMore: false };
-        $('#studyModeTag').textContent = '第一轮 · 认识新词';
+        $('#studyModeTag').textContent = '认识新词';
       }
       this.begin(this.todayFlow ? DesktopCheckpoint.learnGroup(this.todayFlow) : words);
       $('#studyExit').onclick = () => { location.hash = '#/'; };
@@ -1255,7 +1256,8 @@ const Study = {
     $('#studyDone').classList.add('hidden');
     $('#studyStage').classList.remove('hidden');
     $('#studyStage').innerHTML = '<div class="quiz-card"><p class="quiz-kicker">LOADING TODAY…</p></div>';
-    $('#studyExit').textContent = '← 保存进度并退出';
+    $('#studyExit').textContent = '← 退出';
+    $('#studyExit').title = '进度已自动保存，点击返回今日';
     $('#studyExit').onclick = () => { location.hash = '#/'; };
     // An independent temporary test database can share the same localhost
     // origin as the user's real installation. Never restore its checkpoints.
@@ -1305,8 +1307,8 @@ const Study = {
       };
       this.mode = payload.review.length ? (resumeSpelling?'spelling':'meaning') : 'learn';
       if(payload.unfinished_total)toast(`先接着巩固之前没完成的 ${payload.unfinished_total} 个词，已学记录都在。`);
-      $('#studyModeTag').textContent = payload.review.length ? (payload.unfinished_total?'接续上次 · 未完成巩固':'今日任务 · 到期复习') : '第一轮 · 认识新词';
-      if(resumeSpelling)$('#studyModeTag').textContent='接续上次 · 拼写强化';
+      $('#studyModeTag').textContent = payload.review.length ? (payload.unfinished_total ? '接续巩固' : '到期复习') : '认识新词';
+      if (resumeSpelling) $('#studyModeTag').textContent = '复习拼写';
       if (!payload.review.length && !payload.learn.length) {
         $('#studyStage').innerHTML = `<div class="quiz-card">
           <p class="quiz-kicker">TODAY COMPLETE</p>
@@ -1373,7 +1375,8 @@ const Study = {
       }
     } else {
       this.checkpointWarned = false;
-      $('#studyExit').textContent = '← 保存进度并退出';
+      $('#studyExit').textContent = '← 退出';
+    $('#studyExit').title = '进度已自动保存，点击返回今日';
     }
   },
 
@@ -1421,8 +1424,10 @@ const Study = {
       this[field] = new Set(snapshot[field].map(String));
     }
     $('#studyModeTag').textContent = this.mode === 'meaning'
-      ? (snapshot.stage === 'choice' ? '接着学 · 选择巩固' : snapshot.flow.resumingUnfinished?'接续上次 · 未完成巩固':'接着学 · 到期复习') : this.mode === 'learn'
-        ? '接着学 · 新词学习' : snapshot.flow.resumingUnfinished?'接续巩固 · 拼写强化':'接着学 · 拼写回忆';
+      ? (snapshot.stage === 'choice' ? '选义巩固' : snapshot.flow.resumingUnfinished ? '接续巩固' : '到期复习')
+      : this.mode === 'learn'
+        ? '认识新词'
+        : snapshot.flow.resumingUnfinished ? '复习拼写' : '拼写默写';
     $('#studyStage').classList.toggle('dictionary-stage', this.mode === 'learn');
     this.updateProgress();
     if (snapshot.phaseDone) {
@@ -1436,42 +1441,7 @@ const Study = {
 
   renderTodayJourney() {
     const host = $('#desktopStudyJourney');
-    if (IS_ANDROID_APP || !this.todayFlow) { host.classList.add('hidden'); return; }
-    host.classList.remove('hidden');
-    const flow = this.todayFlow;
-    const completed = { ...flow.completed };
-    if (flow.stage && this.total) completed[flow.stage] = Math.max(completed[flow.stage] || 0, DesktopCheckpoint.stageOffset(flow,flow.stage)+this.done);
-    const steps = [
-      { id: 'review', title: flow.resumingUnfinished?'接续巩固 · 回忆词义':'旧词 · 回忆词义', target: flow.reviewTotal },
-      { id: 'review-spelling', title: flow.resumingUnfinished?'接续巩固 · 拼写回忆':'旧词 · 拼写回忆', target: Domain.spellingWords(flow.review).filter(word => !(flow.deferred || []).some(item => item.id === word.id)).length },
-      { id: 'learn', title: '学习新词', target: flow.learnTotal },
-      { id: 'choice', title: '选择巩固', target: flow.learn.filter(word => DesktopCheckpoint.needsConsolidation(flow, word)).length },
-      { id: 'spelling', title: '拼写回忆', target: Domain.spellingWords(flow.learn).filter(word => DesktopCheckpoint.needsConsolidation(flow, word) && !(flow.deferred || []).some(item => item.id === word.id)).length },
-    ];
-    $('#desktopStudySteps').innerHTML = steps.map((step, i) => {
-      const done = Math.min(completed[step.id] || 0, step.target);
-      const active = step.id === flow.stage;
-      const settled = done === step.target && step.target > 0;
-      const pending = (flow.deferred || []).filter(word => (['review','review-spelling'].includes(step.id) ? flow.review : flow.learn).some(item => item.id === word.id)).length;
-      const finished = settled && (!pending || step.id === 'learn');
-      const status = step.target === 0 ? (pending && step.id === 'spelling' ? `${pending} 词暂缓 · 待强化` : '本日无需') : settled && pending && ['review', 'review-spelling', 'choice', 'spelling'].includes(step.id) ? `本轮结束 · ${pending} 待强化` : finished ? '已完成'
-        : active ? `${done} / ${step.target}` : `共 ${step.target} 词`;
-      return `<div class="desktop-journey-step ${active ? 'active' : ''} ${finished ? 'finished' : ''}"
-        role="listitem" ${active ? 'aria-current="step"' : ''}>
-        <span class="desktop-journey-step-number">${finished ? '✓' : String(i + 1).padStart(2, '0')}</span>
-        <span class="desktop-journey-step-text"><strong>${step.title}</strong><small>${status}</small></span>
-      </div>`;
-    }).join('');
-    const total = flow.reviewTotal + flow.learnTotal;
-    const spellableReviews = Domain.spellingWords(flow.review).length;
-    const reviewed = spellableReviews ? (completed['review-spelling'] || 0) + Math.min(flow.reviewTotal - spellableReviews, completed.review || 0) : completed.review;
-    const achieved = Math.min(total, Math.min(flow.reviewTotal, reviewed || 0)
-      + Math.min(flow.learnTotal, completed.learn));
-    const pct = total ? Math.round(achieved * 100 / total) : 100;
-    const groupSize = flow.learnGroupSize;
-    const groupNote=['review','review-spelling'].includes(flow.stage)?`本组旧词：词义→拼写${flow.reviewHasMore?' · 完成后可休息，再接下一组':''}`:groupSize&&flow.learn.length ? `新词第 ${Math.floor((flow.learnGroupStart||0)/groupSize)+1} / ${Math.ceil(flow.learn.length/groupSize)} 组 · 认识→选择→拼写` : '选择与拼写逐轮完成';
-    $('#desktopStudyOverallText').textContent = `本批任务 ${achieved} / ${total} 词 · ${groupNote}`;
-    $('#desktopStudyOverallFill').style.width = `${pct}%`;
+    if (host) host.classList.add('hidden');
   },
 
   continueToday(stage) {
@@ -1483,19 +1453,19 @@ const Study = {
     $('#studyStage').classList.toggle('dictionary-stage', stage === 'learn');
     if (stage === 'review-spelling') {
       this.mode = 'spelling';
-      $('#studyModeTag').textContent = this.todayFlow.resumingUnfinished?'接续巩固 · 看中文拼写':'旧词复习 · 看中文拼写';
+      $('#studyModeTag').textContent = '复习拼写';
       this.begin(Domain.spellingWords(this.todayFlow.review).filter(word => !(this.todayFlow.skippedSpellingIds||[]).includes(word.id)&&!(this.todayFlow.deferred || []).some(item => item.id === word.id)).map(word => ({...word,is_new:0})));
     } else if (stage === 'learn') {
       this.mode = 'learn';
-      $('#studyModeTag').textContent = '第一轮 · 认识新词';
+      $('#studyModeTag').textContent = '认识新词';
       this.begin(DesktopCheckpoint.learnGroup(this.todayFlow));
     } else if (stage === 'choice') {
       this.mode = 'meaning';
-      $('#studyModeTag').textContent = '第二轮 · 选择巩固';
+      $('#studyModeTag').textContent = '选义巩固';
       this.begin(studyGroup.map(word => ({ ...word, is_new: 0 })));
     } else if (stage === 'spelling') {
       this.mode = 'spelling';
-      $('#studyModeTag').textContent = '第三轮 · 拼写回忆';
+      $('#studyModeTag').textContent = '拼写默写';
       this.begin(Domain.spellingWords(studyGroup).filter(word => !(this.todayFlow.deferred || []).some(item => item.id === word.id)).map(word => ({ ...word, is_new: 0 })));
     }
   },
@@ -1612,17 +1582,18 @@ const Study = {
     if (!IS_ANDROID_APP && retry?.errors && !this.queue.length && !retry.passed) {
       const word = this.current;
       const context = window.WordMasterLearningContext.context(word);
+      const hasRealExample = Boolean(context?.example && context.text);
       $('#studyStage').innerHTML = `<article class="quiz-card retry-primer" id="quizCard">
-        <p class="quiz-kicker">PAUSE & RECALL · 换个角度，再记一次</p>
+        <p class="quiz-kicker">再次记忆</p>
         <h2 class="quiz-word">${esc(wordHeadword(word))}</h2>
         ${wordMeaningMarkup(word, 'meaning-structured')}
-        <p class="journal-recall-prompt">这一轮只剩这个词了。先读懂词义，移开视线回想，再隐藏提示独立作答。</p>
-        <aside class="journal-context"><span>${esc(context.label)}</span><p lang="en">${esc(context.text)}</p><p>${esc(context.translation || '')}</p></aside>
-        <button class="btn btn-primary" id="retryReady">隐藏提示，独立回忆 →</button>
+        ${hasRealExample ? `<aside class="study-inline-example" aria-label="例句"><p lang="en">${esc(context.text)}</p>${context.translation ? `<p class="study-inline-example-zh">${esc(context.translation)}</p>` : ''}</aside>` : ''}
+        <p class="journal-recall-prompt">再看一遍释义，准备好后隐藏提示作答。</p>
+        <button class="btn btn-primary" id="retryReady">隐藏提示，开始作答 →</button>
       </article>`;
       $('#retryReady').onclick = () => this.renderCurrentQuestion();
+      this.renderMemory(word);
       this.renderReinforcement();
-      this.renderNotebook();
       return;
     }
     this.renderCurrentQuestion();
@@ -1671,39 +1642,27 @@ const Study = {
   renderNotebook() {
     if (IS_ANDROID_APP || !$('#quizCard')) return;
     const card = $('#quizCard');
+    // 纯净背词模式：不包裹花哨手账明信片与底栏词签，仅在当前词存在真实例句时按需展示简短例句
     const showContext = this.mode === 'learn' || card.classList.contains('retry-primer');
-    let context = showContext ? card.querySelector('.journal-context') : null;
-    const showRecallContext = !showContext && this.mode !== 'spelling';
-    if (showRecallContext) {
-      const passage = window.WordMasterLearningContext.context(this.current);
-      context = document.createElement('div');
-      context.className = 'journal-context';
-      context.innerHTML = `<span>${esc(passage.label)}</span><p lang="en">${esc(passage.text)}</p><small>${passage.example ? '结合英文语境回忆；作答前不显示中文翻译。' : '这是一句通用伴读短句，当前词暂无对应例句。'}</small>`;
-      if (passage.translation) {
-        const translation = document.createElement('p');
-        translation.className = 'journal-context-translation';
-        translation.id = 'recallContextTranslation';
-        translation.hidden = true;
-        translation.textContent = passage.translation;
-        context.append(translation);
-      }
+    if (showContext || this.mode === 'spelling') return;
+    const passage = window.WordMasterLearningContext.context(this.current);
+    if (!passage?.example || !passage.text) return;
+    card.querySelector('.study-inline-example')?.remove();
+    const box = document.createElement('aside');
+    box.className = 'study-inline-example';
+    box.setAttribute('aria-label', '例句');
+    box.innerHTML = `<p lang="en">${esc(passage.text)}</p>`;
+    if (passage.translation) {
+      const translation = document.createElement('p');
+      translation.className = 'study-inline-example-zh';
+      translation.id = 'recallContextTranslation';
+      translation.hidden = true;
+      translation.textContent = passage.translation;
+      box.append(translation);
     }
-    const date = new Date();
-    const number = Math.max(0, this.roundWords.findIndex(word => word.id === this.current.id)) + 1;
-    const frame = document.createElement('section');
-    frame.className = 'study-notebook'; frame.setAttribute('aria-label', '今日学习手账');
-    frame.innerHTML = `<header class="notebook-header"><span>墨词 / 学习手记</span><time datetime="${Domain.localDayKey()}">${date.getFullYear()} . ${String(date.getMonth()+1).padStart(2,'0')} . ${String(date.getDate()).padStart(2,'0')}</time><span>词页 ${String(number).padStart(2,'0')} / ${String(this.total).padStart(2,'0')}</span></header>
-      <div class="notebook-spread"><div class="notebook-main"></div><aside class="notebook-margin" aria-label="手账页景">
-        <figure class="notebook-postcard"><img id="notebookArt" alt="" src="cards/original/liriver.webp"><figcaption id="notebookArtCaption">今日页景 · 山川与远行</figcaption></figure>
-        <div class="notebook-context-slot"></div>
-        ${context ? '' : `<div class="notebook-closed-context"><span>语境页已合上</span><h3>让记忆，写下这一页。</h3><p>${this.mode === 'spelling' ? '看中文，独立拼写英文。词签会在通过后展开。' : '先独立回忆，再选择你认为正确的答案。'}</p><div class="notebook-seal">独立<br>回忆</div></div>`}
-        <p class="notebook-margin-note">${context ? '读懂一词，留下一点新的发现。' : '不必急着翻页。想一想，再作答。'}</p>
-      </aside></div><footer class="notebook-footer"><div class="notebook-trail-heading"><span>本轮词签</span><span id="notebookTrailCount"></span></div><div id="notebookTrail" class="notebook-trail" role="list" tabindex="0" aria-label="本轮单词进度，可左右滚动"></div><p>认识 → 选择 → 拼写 <span>一页一页，把词留在记忆里。</span></p></footer>`;
-    card.before(frame);
-    frame.querySelector('.notebook-main').append(card);
-    if (context) frame.querySelector('.notebook-context-slot').append(context);
-    this.refreshNotebookArt();
-    this.renderNotebookTrail();
+    const anchor = card.querySelector('#choices') || card.querySelector('.meaning-recall-bar');
+    if (anchor) anchor.before(box);
+    else card.append(box);
   },
 
   refreshNotebookArt() {
@@ -1895,10 +1854,11 @@ const Study = {
   renderLearn(w) {
     const stage = $('#studyStage');
     const context = window.WordMasterLearningContext.context(w);
+    const hasRealExample = Boolean(context?.example && context.text);
     const canMarkFamiliar = !IS_ANDROID_APP && this.todayFlow?.stage === 'learn' && Number(w.is_new) === 1;
     stage.innerHTML = `
     <article class="quiz-card dictionary-entry" id="quizCard">
-      <p class="quiz-kicker dictionary-kicker">LEARN · 第一轮 / 认识新词</p>
+      <p class="quiz-kicker dictionary-kicker">${IS_ANDROID_APP ? 'LEARN · 第一轮 / 认识新词' : '认识新词'}</p>
       <header class="dictionary-wordhead">
         <h2 class="dictionary-headword">${esc(wordHeadword(w))}</h2>
         ${wordPronunciationMarkup(w, 'dictionary-pronunciation')}
@@ -1911,8 +1871,12 @@ const Study = {
       <button type="button" class="btn btn-primary dictionary-reveal" id="flipToggle" aria-controls="learnMeaning" aria-expanded="false">查看释义</button>
       <section class="dictionary-meaning hidden" id="learnMeaning" aria-labelledby="dictionaryMeaningTitle">
         <h3 class="dictionary-meaning-title" id="dictionaryMeaningTitle">释义</h3>
-        ${IS_ANDROID_APP ? `${wordMeaningMarkup(w, 'meaning-structured')}${w.example ? `<p class="learn-example">${esc(w.example)}</p>` : ''}` : `<div class="journal-learning-columns"><div class="journal-definition">${wordMeaningMarkup(w, 'meaning-structured')}<p class="journal-recall-prompt">先读词义与语境，建立第一印象。下一轮隐藏释义做选择，最后看中文拼写英文。</p></div>
-        <aside class="journal-context"><span>${esc(context.label)}</span><p lang="en">${esc(context.text)}</p>${context.translation ? `<p class="journal-context-translation">${esc(context.translation)}</p>` : ''}<small>${context.example ? '读一遍句子，留意这个词在句中的意思。' : '这是一句通用伴读短句，并非当前单词的例句。'}</small></aside></div>`}
+        ${IS_ANDROID_APP
+          ? `${wordMeaningMarkup(w, 'meaning-structured')}${w.example ? `<p class="learn-example">${esc(w.example)}</p>` : ''}`
+          : `<div class="study-learn-body">
+              <div class="journal-definition">${wordMeaningMarkup(w, 'meaning-structured')}</div>
+              ${hasRealExample ? `<aside class="study-inline-example" aria-label="例句"><p lang="en">${esc(context.text)}</p>${context.translation ? `<p class="study-inline-example-zh">${esc(context.translation)}</p>` : ''}</aside>` : ''}
+            </div>`}
       </section>
       <div class="quiz-actions dictionary-actions hidden" id="learnActions">
         <span class="dictionary-swipe-note">左滑不认识 · 右滑认识了</span>
@@ -2067,10 +2031,10 @@ const Study = {
     const stage = $('#studyStage');
     stage.innerHTML = `
     <div class="quiz-card spell-card" id="quizCard">
-      <p class="quiz-kicker">SPELLING · 根据释义默写单词</p>
+      <p class="quiz-kicker">${IS_ANDROID_APP ? 'SPELLING · 根据释义默写单词' : '拼写默写'}</p>
       ${wordPosMarkup(w) || `<span class="quiz-pos">词性未知</span>`}
       <div id="spellPrompt">${wordMeaningMarkup(w, 'quiz-meaning', {hideNotes:true, hidePronunciation:true})}</div>
-      <p class="spell-hint" id="spellHint">共 ${letterCount} 个字母${target.includes(' ') ? ' · 按词组保留空格' : ''}${reviewRecall ? ' · 不提供首字母提示' : ` · 首字母 <b>${esc(target[0])}</b>`} · 点击字母区输入、粘贴或定位光标</p>
+      <p class="spell-hint" id="spellHint">共 ${letterCount} 个字母${target.includes(' ') ? ' · 含空格' : ''}${reviewRecall ? '' : ` · 首字母 <b>${esc(target[0])}</b>`}</p>
       <div class="spell-input-area" id="spellInputArea">
         <div class="spell-slots" id="slots" aria-hidden="true"></div>
       <input type="text" class="spell-input" id="spellInput" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="done" aria-label="单词或词组拼写" aria-describedby="spellHint spellFeedback">
@@ -2300,11 +2264,11 @@ const Study = {
     const recallFirst = !IS_ANDROID_APP && this.todayFlow?.stage === 'review';
     stage.innerHTML = `
     <div class="quiz-card" id="quizCard">
-      <p class="quiz-kicker">${this.todayFlow?.stage === 'choice' ? 'RECALL · 第二轮 / 选择巩固' : 'MEANING · 选出正确释义'}</p>
+      <p class="quiz-kicker">${IS_ANDROID_APP ? (this.todayFlow?.stage === 'choice' ? 'RECALL · 第二轮 / 选择巩固' : 'MEANING · 选出正确释义') : (this.todayFlow?.stage === 'choice' ? '选义巩固' : '选择释义')}</p>
       <h2 class="quiz-word">${esc(wordHeadword(w))}</h2>
       ${wordPronunciationMarkup(w)}
       ${wordPosMarkup(w)}
-      ${recallFirst ? '<p class="journal-recall-prompt">先在心里说出中文意思，再展开选项核对。</p><div class="meaning-recall-bar"><button type="button" class="btn btn-ghost" id="uncoverReviewChoices">想好了，展开选项核对</button><button type="button" class="btn btn-ghost meaning-unknown-btn" id="meaningUnknownPre">不认识，看释义 <kbd>↓</kbd></button></div>' : ''}
+      ${recallFirst ? '<p class="journal-recall-prompt">先在心里回忆中文意思</p><div class="meaning-recall-bar"><button type="button" class="btn btn-primary" id="uncoverReviewChoices">显示选项</button><button type="button" class="btn btn-ghost meaning-unknown-btn" id="meaningUnknownPre">不认识，看释义 <kbd>↓</kbd></button></div>' : ''}
       <div class="choices${recallFirst ? ' hidden' : ''}" id="choices">
         ${window.WordMasterReinforcement.shuffle(w.choices || [w.meaning]).map((c, i) => `
           <button type="button" class="choice" data-meaning="${esc(c)}" aria-label="选项 ${keys[i]}：${esc(window.WordMasterLearningContext.choiceSummary(c))}"><span class="key">${keys[i]}</span><span>${choiceMeaningMarkup(c, w)}</span></button>`).join('')}
@@ -2319,6 +2283,7 @@ const Study = {
       $('#choices')?.classList.remove('hidden');
       $('#meaningSubActions')?.classList.remove('hidden');
       $('#uncoverReviewChoices')?.closest('.meaning-recall-bar')?.remove();
+      $('#quizCard .journal-recall-prompt')?.remove();
     };
     if (recallFirst) $('#uncoverReviewChoices').onclick = revealChoices;
 
@@ -2490,15 +2455,9 @@ const Study = {
       : this.mode === 'learn'
         ? `共完成 ${this.total} 个新词 · 回看 ${this.learnAgainIds.size} 个`
         : `共 ${this.total} 个词 · 首次答对 ${this.firstCorrectCount} · 回炉答对 ${this.retryCorrectCount} · 答错 ${this.wrongCount} 次 · 放弃 ${this.abandonedCount} 次`;
-    const xpEarned = IS_ANDROID_APP ? this.firstCorrectCount * 12 + this.retryCorrectCount * 6 : (this.roundXp || 0);
     const doneXp = $('#doneXp');
-    if (IS_ANDROID_APP || !xpEarned) {
-      doneXp.classList.add('hidden');
-      doneXp.textContent = '';
-    } else {
-      doneXp.textContent = `✦ 本轮作答获得 ${xpEarned} 墨点 · 包含强化重测，按已保存答案计算`;
-      doneXp.classList.remove('hidden');
-    }
+    doneXp.classList.add('hidden');
+    doneXp.textContent = '';
     if (this.todayFlow) {
       const flow = this.todayFlow;
       const learnGroup = DesktopCheckpoint.learnGroup(flow);
@@ -2508,7 +2467,7 @@ const Study = {
       const nextGroupCount = Math.min(flow.learnGroupSize || 0, Math.max(0, flow.learn.length - nextGroupStart));
       flow.completed[flow.stage] = DesktopCheckpoint.stageOffset(flow,flow.stage)+this.total;
       const needsMore = flow.reviewHasMore || flow.learnHasMore;
-      $('#desktopDoneEyebrow').classList.remove('hidden');
+      $('#desktopDoneEyebrow').classList.add('hidden');
       const titles = { review: '词义已回忆，再试拼写', 'review-spelling': '旧词两步回忆，本轮结束', learn: '今日新词，已认识', choice: '选择巩固，本轮结束', spelling: '拼写回忆，本轮结束' };
       if(flow.resumingUnfinished){titles.review='词义已核对，接着完成巩固';titles['review-spelling']='拼写强化已完成';}
       $('#studyDoneTitle').textContent = titles[flow.stage];
@@ -2605,14 +2564,7 @@ const Study = {
     }
     if (!IS_ANDROID_APP) {
       $('#notebookReceipt')?.remove();
-      const pendingIds = new Set((this.todayFlow?.deferred || []).map(word => String(word.id)));
-      for (const id of this.deferredIds || []) pendingIds.add(id);
-      $('#studyDone .done-seal').textContent = pendingIds.size ? '续' : '成';
-      const receipt = document.createElement('section');
-      receipt.id = 'notebookReceipt'; receipt.className = 'notebook-receipt';
-      receipt.setAttribute('aria-label', '本轮手账词签');
-      receipt.innerHTML = `<p>这一轮，留下的词签 <span>${Domain.localDayKey()}</span></p><div>${this.roundWords.map(word => `<span class="${pendingIds.has(String(word.id)) ? 'receipt-pending' : ''}">${esc(wordHeadword(word))}<small>${pendingIds.has(String(word.id)) ? '待强化' : this.mode === 'learn' ? '已认识' : this.todayFlow?.stage === 'review' ? '词义已核对' : '已通过'}</small></span>`).join('')}</div>`;
-      $('#desktopDoneJourney').after(receipt);
+      $('#adventureDayClear')?.remove();
     }
     $('#desktopMistakeOutcome').classList.add('hidden');
     if (!IS_ANDROID_APP && this.mistakeDrill) {
@@ -2645,30 +2597,13 @@ const Study = {
       const scope = !this.todayFlow && this.bookId === null && Mistakes.studyScopeBookId;
       location.hash = scope ? `#/mistakes?book_id=${scope}` : '#/';
     };
-    // Ignore late completion responses after navigating or starting another round.
-    const finishToken = this.runToken;
-    // A completed daily route can advance one campaign stage. The server checks
-    // saved answers, new-word consolidation, due reviews and the unique local day.
-    if (!IS_ANDROID_APP && this.todayFlow && !this.todayFlow.reviewHasMore && !this.todayFlow.learnHasMore
-      && (!this.todayFlow.learnGroupSize || (this.todayFlow.learnGroupStart||0)+this.todayFlow.learnGroupSize>=this.todayFlow.learn.length)
-      && !this.deferredIds?.size && !this.todayFlow.deferred?.length
-      && (this.todayFlow.stage === 'spelling'
-        || (this.todayFlow.stage === 'choice' && !Domain.spellingWords(DesktopCheckpoint.learnGroup(this.todayFlow)).some(word => DesktopCheckpoint.needsConsolidation(this.todayFlow, word)))
-        || (['review','review-spelling'].includes(this.todayFlow.stage) && !this.todayFlow.learn.length && (this.todayFlow.stage === 'review-spelling' || !Domain.spellingWords(this.todayFlow.review).length)))) {
-      try {
-        const travel = await api('/api/adventure/campaign/complete-day', { method:'POST', body:{book_id:this.bookId} });
-        if(travel.ok&&!travel.duplicate)window.MociCampaignArrival?.queue(travel.stage);
-        if (this.runToken !== finishToken || $('#studyDone').classList.contains('hidden')) return;
-        $('#adventureDayClear')?.remove();
-        if(travel.ok)$('#desktopDoneJourney').insertAdjacentHTML('beforeend', `<p id="adventureDayClear">今日旅程 · 第 ${travel.stage} 关已通过。<a href="/adventure/journey.html">${travel.duplicate?'回到旅行地图':'看看今天抵达的地方'} →</a></p>`);
-      } catch(error) { console.info('旅程校验未通过或暂未保存：',error.message); }
-    }
-    // 完成一轮学习后引导抽卡
+    // 网页端背词与闯关/抽卡彻底解耦：不在背词结束页触发闯关推进或弹出抽卡按钮
     const btn = $('#doneDraw');
-    if (this.guidedRun) {
+    if (!IS_ANDROID_APP || this.guidedRun) {
       btn.classList.add('hidden');
       return;
     }
+    const finishToken = this.runToken;
     showPageLoading('正在确认今日卡牌奖励状态…');
     try {
       const cd = await api('/api/cards');

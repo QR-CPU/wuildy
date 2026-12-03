@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/adventure/adventure-polish.css?v=20261202h">
 <link rel="stylesheet" href="/adventure/world-envelopes.css?v=20261202">
 <link rel="stylesheet" href="world-gallery.css?v=20261202f">
-<link rel="stylesheet" href="ux-polish.css?v=20261203d">
+<link rel="stylesheet" href="ux-polish.css?v=20261203f">
 </head>
 <body>
 <div class="grain"></div>
@@ -140,7 +140,7 @@
               </div>
             </article>
 
-            <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="世界闯关与卡牌图鉴">
+            <article class="home-spotlight-card desktop-only" id="homeWorldSpotlight" aria-label="世界闯关与卡牌图鉴" hidden>
               <div class="home-spot-head">
                 <h2 class="home-spot-title">世界与卡牌</h2>
                 <div class="home-spot-meta" aria-label="闯关与抽卡状态">
@@ -244,7 +244,7 @@
       <form class="new-book-form hidden" id="newBookForm">
         <input type="text" id="newBookName" placeholder="词库名称，如：我的生词本" maxlength="30" required>
         <input type="text" id="newBookDesc" placeholder="描述（可选）" maxlength="60">
-        <label class="new-book-world-field desktop-only">
+        <label class="new-book-world-field desktop-only" hidden>
           <span>同行世界（按词量自动适配专属关数与成就）</span>
           <select id="newBookWorldSelect">
             <option value="world1">世界 01 · 山河补墨（已开放）</option>
@@ -265,28 +265,31 @@
   <!-- ============ 视图：学习页 ============ -->
   <section id="view-study" class="view hidden">
     <div class="study-top">
-      <button class="btn btn-ghost" id="studyExit" aria-label="退出学习，返回今日">← 退出</button>
+      <button class="btn btn-ghost" id="studyExit" aria-label="退出学习，返回今日" title="进度已自动保存，点击返回今日">← 退出</button>
       <div class="study-progress" role="group" aria-label="本轮学习进度">
         <div class="study-progress-bar"><div class="study-progress-fill" id="studyProgressFill"></div></div>
         <span id="studyProgressText" aria-live="polite"></span>
       </div>
       <div class="study-mode-tag" id="studyModeTag" aria-live="polite"></div>
-      <div class="study-appearance desktop-only">
-        <label>字号
-          <select id="studyFontScale">
-            <option value="normal">标准</option>
-            <option value="large">大</option>
-            <option value="extra">特大</option>
-          </select>
-        </label>
-        <label>背景
-          <select id="studyPalette">
-            <option value="theme">随主题</option>
-            <option value="paper">米白</option>
-            <option value="sage">护眼绿</option>
-            <option value="night">深色</option>
-          </select>
-        </label>
+      <div class="study-appearance-wrap">
+        <button type="button" class="btn btn-ghost study-appearance-btn" id="studyAppearanceBtn" popovertarget="studyAppearancePanel" aria-controls="studyAppearancePanel" aria-expanded="false" aria-label="字号与背景" title="调整字号与背景">Aa</button>
+        <div class="study-appearance" id="studyAppearancePanel" popover="auto" aria-label="背词外观设置">
+          <label>字号
+            <select id="studyFontScale">
+              <option value="normal">标准</option>
+              <option value="large">大</option>
+              <option value="extra">特大</option>
+            </select>
+          </label>
+          <label>背景
+            <select id="studyPalette">
+              <option value="theme">默认</option>
+              <option value="paper">米白</option>
+              <option value="sage">护眼绿</option>
+              <option value="night">深色</option>
+            </select>
+          </label>
+        </div>
       </div>
       <button type="button" id="studyFocusToggle" class="btn btn-ghost study-focus-toggle" aria-pressed="false" title="隐藏导航与装饰，让注意力回到题目">◉ 专注</button>
     </div>
@@ -562,8 +565,8 @@
  <div class="worlds-hall-head">
    <div class="worlds-hall-head-row">
      <div>
-       <p class="portal-kicker">MOCI MULTIVERSE · 万千词境</p>
-       <h1 class="worlds-hall-title">选择一个世界，携词书启程</h1>
+       <p class="portal-kicker">MOCI MULTIVERSE · 休闲娱乐</p>
+       <h1 class="worlds-hall-title">世界闯关</h1>
      </div>
      <button type="button" class="we-reopen-btn desktop-only" id="openWorldEnvelopesBtn">✉ 拆信选世界</button>
    </div>
@@ -579,8 +582,8 @@
        <span class="world-card-subbadge">水墨长卷 · 小墨猫</span>
      </div>
      <h2 id="world1DepartureTitle">山河补墨</h2>
-     <p class="departure-line">落墨闯关，纯黑白山河随背词显影。</p>
-     <p class="departure-description" id="world1PortalAdaptDesc">按词书词量自动适配关数，每本书进度独立保存。</p>
+     <p class="departure-line">水墨长卷趣味闯关，独立娱乐玩法。</p>
+     <p class="departure-description" id="world1PortalAdaptDesc">按词书词量自动排关，与日常背词计划互不干扰。</p>
      <div class="world-card-actions">
       <a class="depart-button" id="world1PortalEnterBtn" href="/adventure/world1.html">展开《山河补墨》 <span>→</span></a>
       <a class="depart-button is-secondary" href="#/cards?world=world1">卡牌合集 <span>↗</span></a>
@@ -834,7 +837,7 @@ ambitious 有雄心的</pre>
 <script src="/shared/learning-context.js"></script>
 <script src="review-chart.js"></script>
 <script src="modal-focus.js"></script>
-<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202h"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261202f"></script><script src="world-gallery.js?v=20261202f"></script>
-<script src="world-onboarding.js?v=20261203a"></script><script src="app.js?v=20261203c"></script>
+<script src="/shared/campaign-route.js"></script><script src="/shared/campaign-clues.js"></script><script src="/shared/theme-bridge.js"></script><script src="/adventure/arrival-letter.js"></script><script src="/adventure/world-envelopes.js?v=20261202"></script><script src="/adventure/portal.js?v=20261202h"></script><script src="/shared/campaign-arrival.js?v=20261027"></script><script src="ux-polish.js?v=20261203e"></script><script src="world-gallery.js?v=20261202f"></script>
+<script src="world-onboarding.js?v=20261203e"></script><script src="app.js?v=20261203f"></script>
 </body>
 </html>

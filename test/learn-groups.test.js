@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const Domain=require('../shared/domain'),Checkpoint=require('../shared/desktop-checkpoint');
-test('23 new words complete three linked recognition-choice-spelling groups without early campaign claims',async()=>{
+test('23 new words complete three linked recognition-choice-spelling groups decoupled from adventure claims',async()=>{
  const elements=new Map(),requests=[],saved=[];
  const $=key=>{if(!elements.has(key))elements.set(key,{textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){},contains(){return false;}},after(){},remove(){},insertAdjacentHTML(){}});return elements.get(key);};
  const context=vm.createContext({Set,Domain,DesktopCheckpoint:Checkpoint,IS_ANDROID_APP:false,$,esc:String,wordHeadword:w=>w.word,
@@ -22,7 +22,8 @@ test('23 new words complete three linked recognition-choice-spelling groups with
   if(size===10){assert.equal(requests.filter(x=>x.includes('complete-day')).length,0);assert.match($('#doneAgain').textContent,/下一组/);$('#doneAgain').onclick();}
  }
  assert.deepEqual(study.todayFlow.completed,{learn:23,choice:23,spelling:23,review:0});
- assert.equal(requests.filter(x=>x.includes('complete-day')).length,1);
+ assert.equal(requests.filter(x=>x.includes('complete-day')).length,0);
+ assert.equal(requests.filter(x=>x.includes('/api/cards')).length,0);
  assert.deepEqual(saved.map(s=>s.start),[0,0,0,10,10,10,20,20,20]);
 });
 test('group slices preserve the original manifest and legacy sessions keep their current manifest',()=>{

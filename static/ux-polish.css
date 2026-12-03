@@ -1753,6 +1753,679 @@ a.home-spot-secondary:active,
 
 @media (max-width: 720px) {
   .meaning-unknown-btn {
-    min-height: 42px;
+    min-height: 44px;
+  }
+}
+
+/* 9. 纯净专注背词界面（桌面端 + 手机端，Modern Web Guidance: content-first-noise-reduction + form-factor-adaptation） */
+
+/* 首页两栏：隐藏「世界与卡牌」后，左栏词库计划卡片自然撑满与右栏等高对齐 */
+#homeWorldSpotlight[hidden],
+.home-spotlight-card[hidden],
+.new-book-world-field[hidden] {
+  display: none !important;
+}
+
+html:not(.is-android-app) .hub-left-stack > .hub-plan {
+  height: 100%;
+  flex: 1 1 auto;
+}
+
+/* 进入背词页后自动隐藏全站导航、底部栏、漂浮装饰、纸纹、主题条与卡片背景图，让视线 100% 回到单词 */
+:root:not(.is-android-app) body.is-studying .moci-desktop-shell,
+:root:not(.is-android-app) body.is-studying .bottom-nav,
+:root:not(.is-android-app) body.is-studying .bg-decor,
+:root:not(.is-android-app) body.is-studying .grain,
+:root:not(.is-android-app) body.is-studying .journal-theme-control,
+:root:not(.is-android-app) body.is-studying .content-update-notice,
+:root:not(.is-android-app) body.is-studying::before,
+:root:not(.is-android-app) #view-study #desktopStudyJourney,
+:root:not(.is-android-app) #view-study #studyFocusToggle {
+  display: none !important;
+}
+
+:root:not(.is-android-app) body.is-studying {
+  --study-canvas: #f8f6f0;
+  background: var(--study-canvas) !important;
+  background-image: none !important;
+  min-height: 100svh;
+  min-height: 100dvh;
+  scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+:root:not(.is-android-app) body.is-studying[data-study-palette="paper"] {
+  --study-canvas: #f4efe3;
+}
+
+:root:not(.is-android-app) body.is-studying[data-study-palette="sage"] {
+  --study-canvas: #e3ebe2;
+}
+
+:root:not(.is-android-app) body.is-studying[data-study-palette="night"] {
+  --study-canvas: #1c2426;
+  color: #eee9da;
+}
+
+:root:not(.is-android-app) body.is-studying main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  min-height: 100svh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+:root:not(.is-android-app) #view-study {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* 顶部极简单行状态条：退出 · 极细进度条 · 阶段 · Aa外观弹层 */
+:root:not(.is-android-app) #view-study .study-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root:not(.is-android-app) #view-study #studyExit {
+  flex: none;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft, #5c554a);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+:root:not(.is-android-app) #view-study #studyExit:hover {
+  color: var(--ink, #1f1c17);
+  background: rgba(30, 29, 26, 0.05);
+}
+
+:root:not(.is-android-app) #view-study .study-progress {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:root:not(.is-android-app) #view-study .study-progress-bar {
+  flex: 1;
+  min-width: 48px;
+  height: 4px;
+  background: rgba(30, 29, 26, 0.09);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+:root:not(.is-android-app) #view-study .study-progress-fill {
+  background: #2f5d50;
+  border-radius: 999px;
+}
+
+:root:not(.is-android-app) #view-study #studyProgressText {
+  font-size: 12.5px;
+  color: var(--ink-soft, #6a6357);
+  white-space: nowrap;
+}
+
+:root:not(.is-android-app) #view-study .study-mode-tag {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid rgba(30, 29, 26, 0.12);
+  border-radius: 999px;
+  background: rgba(30, 29, 26, 0.035);
+  color: var(--ink-soft, #5d564b);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.study-appearance-wrap {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.study-appearance-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 4px 10px;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft, #5c554a);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--serif);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.study-appearance-btn:hover,
+.study-appearance-btn[aria-expanded="true"] {
+  color: var(--ink, #1f1c17);
+  border-color: rgba(30, 29, 26, 0.28);
+  background: rgba(30, 29, 26, 0.045);
+}
+
+#studyAppearancePanel.study-appearance {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 29, 26, 0.16);
+  background: #fffdf8;
+  box-shadow: 0 14px 36px rgba(18, 16, 12, 0.16);
+  color: #1f1c17;
+  min-inline-size: 210px;
+  max-inline-size: calc(100dvw - 24px);
+  z-index: 320;
+}
+
+#studyAppearancePanel.study-appearance:not(:is(:popover-open, .\:popover-open, .is-open)) {
+  display: none;
+}
+
+#studyAppearancePanel.study-appearance:is(:popover-open, .\:popover-open, .is-open) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#studyAppearancePanel.study-appearance label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #554f45;
+}
+
+#studyAppearancePanel.study-appearance select {
+  min-height: 36px;
+  min-width: 112px;
+  margin-left: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(30, 29, 26, 0.18);
+  background: #fff;
+  color: #1f1c17;
+  font-size: 13px;
+}
+
+@supports (position-area: block-end) {
+  #studyAppearancePanel[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 8px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .study-appearance-btn {
+    anchor-name: --study-appearance-anchor;
+  }
+  #studyAppearancePanel[popover] {
+    position-anchor: --study-appearance-anchor;
+  }
+}
+
+/* 纯净居中单词卡（无明信片、无手账边栏、无底栏词签） */
+:root:not(.is-android-app) #view-study .study-stage,
+:root:not(.is-android-app) #view-study .study-stage.dictionary-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+:root:not(.is-android-app) #view-study .quiz-card,
+:root:not(.is-android-app) #view-study .dictionary-entry {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 38px 30px;
+  border: 1px solid rgba(30, 29, 26, 0.09);
+  border-radius: 16px;
+  background: var(--card, #fffefb);
+  box-shadow: 0 6px 24px rgba(26, 22, 16, 0.045);
+  animation: none;
+}
+
+:root:not(.is-android-app) #view-study .dictionary-entry {
+  text-align: left;
+}
+
+/* 去除旧版夸张的红色斜体 "01 |" 装饰 */
+:root:not(.is-android-app) #view-study .dictionary-kicker {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint, #8a8275);
+}
+
+:root:not(.is-android-app) #view-study .dictionary-kicker::before {
+  content: none !important;
+  display: none !important;
+}
+
+:root:not(.is-android-app) #view-study .quiz-kicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint, #8a8275);
+  margin-bottom: 0;
+}
+
+:root:not(.is-android-app) #view-study .quiz-card-toprow {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(30, 29, 26, 0.06);
+}
+
+/* 单词本体作为绝对视觉中心 */
+:root:not(.is-android-app) #view-study .dictionary-wordhead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0 18px;
+  border-bottom: 1px solid rgba(30, 29, 26, 0.08);
+}
+
+:root:not(.is-android-app) #view-study .dictionary-headword,
+:root:not(.is-android-app) #view-study .quiz-word {
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink, #1e1b16);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+:root:not(.is-android-app) #view-study .dictionary-pronunciation {
+  margin-top: 0;
+  justify-content: flex-start;
+  gap: 4px;
+  font-size: 16px;
+  color: var(--ink-soft, #6a6357);
+}
+
+:root:not(.is-android-app) #view-study .dictionary-meaning {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+:root:not(.is-android-app) #view-study .dictionary-meaning-title {
+  display: none;
+}
+
+:root:not(.is-android-app) #view-study .study-learn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+:root:not(.is-android-app) #view-study .journal-definition {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink, #23201b);
+}
+
+:root:not(.is-android-app) #view-study .study-inline-example {
+  margin: 14px 0 0;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid rgba(47, 93, 80, 0.34);
+  text-align: left;
+}
+
+:root:not(.is-android-app) #view-study .study-inline-example p[lang="en"] {
+  margin: 0;
+  font: 15.5px/1.65 Georgia, var(--serif);
+  color: var(--ink, #24211b);
+  text-wrap: pretty;
+}
+
+:root:not(.is-android-app) #view-study .study-inline-example-zh {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft, #6a6357);
+}
+
+:root:not(.is-android-app) #view-study .dictionary-swipe-note {
+  display: none;
+}
+
+:root:not(.is-android-app) #view-study .dictionary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(30, 29, 26, 0.07);
+}
+
+:root:not(.is-android-app) #view-study .dictionary-actions .btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14.5px;
+}
+
+:root:not(.is-android-app) #view-study #learnFamiliar {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-faint, #857e72);
+  border-color: transparent;
+}
+
+:root:not(.is-android-app) #view-study #learnFamiliar:hover {
+  color: var(--ink, #211d18);
+  background: rgba(30, 29, 26, 0.045);
+}
+
+/* 选义与回忆卡：克制整齐的选项与操作 */
+:root:not(.is-android-app) #view-study .journal-recall-prompt {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft, #6a6357);
+  text-align: center;
+}
+
+:root:not(.is-android-app) #view-study .meaning-recall-bar {
+  justify-content: center;
+  margin-top: 20px;
+}
+
+:root:not(.is-android-app) #view-study .meaning-recall-bar .btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+:root:not(.is-android-app) #view-study .choices {
+  gap: 10px;
+  margin-top: 22px;
+}
+
+:root:not(.is-android-app) #view-study .choice {
+  padding: 14px 18px;
+  min-height: 50px;
+  border-radius: 11px;
+  border: 1px solid rgba(30, 29, 26, 0.12);
+  background: var(--paper, #f8f6f0);
+  font-size: 15px;
+  line-height: 1.55;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+:root:not(.is-android-app) #view-study .choice:hover {
+  transform: none;
+  border-color: rgba(47, 93, 80, 0.45);
+  background: rgba(47, 93, 80, 0.045);
+}
+
+:root:not(.is-android-app) #view-study .choice.ok {
+  border-color: #2f5d50;
+  background: rgba(47, 93, 80, 0.1);
+}
+
+:root:not(.is-android-app) #view-study .choice.bad {
+  border-color: #b43a2f;
+  background: rgba(180, 58, 47, 0.08);
+}
+
+:root:not(.is-android-app) #view-study .meaning-sub-actions {
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* 拼写卡：宽敞清晰的输入与槽位 */
+:root:not(.is-android-app) #view-study .spell-card {
+  padding: 30px 36px 28px;
+}
+
+:root:not(.is-android-app) #view-study .spell-input-area {
+  border-radius: 12px;
+  border: 1px solid rgba(30, 29, 26, 0.16);
+  margin-top: 18px;
+}
+
+:root:not(.is-android-app) #view-study .quiz-actions .btn {
+  border-radius: 10px;
+}
+
+/* 纯净完成页：隐藏印章、墨点、卡牌抽卡与多余英文眉标 */
+:root:not(.is-android-app) #view-study .study-done {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  padding: 36px 28px;
+  border: 1px solid rgba(30, 29, 26, 0.09);
+  border-radius: 16px;
+  background: var(--card, #fffefb);
+  box-shadow: 0 6px 24px rgba(26, 22, 16, 0.045);
+}
+
+:root:not(.is-android-app) #view-study .study-done .done-seal,
+:root:not(.is-android-app) #view-study .study-done #desktopDoneEyebrow,
+:root:not(.is-android-app) #view-study .study-done #doneXp,
+:root:not(.is-android-app) #view-study .study-done #doneDraw,
+:root:not(.is-android-app) #view-study .study-done #notebookReceipt {
+  display: none !important;
+}
+
+:root:not(.is-android-app) #view-study .study-done h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+:root:not(.is-android-app) #view-study .study-done > p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+:root:not(.is-android-app) #view-study .study-done .form-actions {
+  margin-top: 22px;
+  gap: 10px;
+}
+
+:root:not(.is-android-app) #view-study .study-done .form-actions .btn {
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+/* 深色护眼模式完整适配（背词页顶栏、弹窗、熟悉度与选项） */
+:root:not(.is-android-app) #view-study[data-study-palette="night"] #studyExit,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] #studyProgressText,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-mode-tag,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-appearance-btn {
+  color: #c8cfc4;
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-mode-tag,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-appearance-btn {
+  border-color: rgba(238, 233, 218, 0.18);
+  background: rgba(238, 233, 218, 0.06);
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-progress-bar {
+  background: rgba(238, 233, 218, 0.12);
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-progress-fill {
+  background: #9ec8b0;
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .quiz-card,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .dictionary-entry,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .study-done {
+  background: #242e31;
+  border-color: rgba(238, 233, 218, 0.12);
+  color: #eee9da;
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .choice {
+  background: #1e2729;
+  border-color: rgba(238, 233, 218, 0.14);
+  color: #eee9da;
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .word-familiarity,
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .word-familiarity-pct {
+  color: #aeb8ae;
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .word-familiarity-bar {
+  background: rgba(238, 233, 218, 0.14);
+}
+
+:root:not(.is-android-app) #view-study[data-study-palette="night"] .meaning-unknown-btn {
+  color: #c5ccc2;
+  border-color: rgba(238, 233, 218, 0.2);
+}
+
+/* 手机端背词专项打磨（320px ~ 720px：大触控目标 >=44px、零横向溢出、安全区留白、全屏专注单词） */
+@media (max-width: 720px) {
+  :root:not(.is-android-app) body.is-studying main {
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  :root:not(.is-android-app) #view-study .study-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 4px 0 8px;
+    background: var(--study-canvas, #f8f6f0);
+  }
+
+  :root:not(.is-android-app) #view-study #studyExit {
+    min-height: 44px;
+    min-width: 64px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  :root:not(.is-android-app) #view-study .study-mode-tag {
+    padding: 3px 8px;
+    font-size: 11px;
+    max-width: none;
+  }
+
+  :root:not(.is-android-app) #view-study .study-appearance-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+
+  :root:not(.is-android-app) #view-study .study-stage,
+  :root:not(.is-android-app) #view-study .study-stage.dictionary-stage {
+    justify-content: flex-start;
+    padding-top: 4px;
+    padding-bottom: 16px;
+  }
+
+  :root:not(.is-android-app) #view-study .quiz-card,
+  :root:not(.is-android-app) #view-study .dictionary-entry,
+  :root:not(.is-android-app) #view-study .spell-card {
+    padding: 20px 16px 18px;
+    border-radius: 14px;
+  }
+
+  :root:not(.is-android-app) #view-study .quiz-card-toprow {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  :root:not(.is-android-app) #view-study .dictionary-headword,
+  :root:not(.is-android-app) #view-study .quiz-word {
+    font-size: clamp(32px, 10vw, 44px);
+  }
+
+  :root:not(.is-android-app) #view-study .dictionary-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+
+  :root:not(.is-android-app) #view-study .dictionary-actions .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  :root:not(.is-android-app) #view-study #learnFamiliar {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    min-height: 44px;
+  }
+
+  :root:not(.is-android-app) #view-study .meaning-recall-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+
+  :root:not(.is-android-app) #view-study .meaning-recall-bar .btn,
+  :root:not(.is-android-app) #view-study .meaning-sub-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  :root:not(.is-android-app) #view-study .choice {
+    min-height: 52px;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  :root:not(.is-android-app) #view-study .study-done {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  :root:not(.is-android-app) #view-study .study-done .form-actions {
+    flex-direction: column;
+  }
+
+  :root:not(.is-android-app) #view-study .study-done .form-actions .btn {
+    width: 100%;
+    min-height: 48px;
   }
 }

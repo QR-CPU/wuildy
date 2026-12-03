@@ -426,60 +426,54 @@
     });
   }
 
-  // ---- 主学习页（#view-study）温和音效联动 ----
-  function bindStudyAcoustics() {
-    const studyDone = document.getElementById('studyDone');
-    if (studyDone) {
-      let wasHidden = studyDone.classList.contains('hidden');
-      new MutationObserver(() => {
-        const isHidden = studyDone.classList.contains('hidden');
-        if (wasHidden && !isHidden) playTone('victory');
-        wasHidden = isHidden;
-      }).observe(studyDone, { attributes: true, attributeFilter: ['class'] });
-    }
+  // ---- 背词页外观设置 Popover（字号 / 背景按需展开，不占用顶部栏空间） ----
+  function bindStudyAppearancePopover() {
+    const btn = document.getElementById('studyAppearanceBtn');
+    const panel = document.getElementById('studyAppearancePanel');
+    if (!btn || !panel) return;
 
-    const studyStage = document.getElementById('studyStage');
-    if (studyStage) {
-      let lastCueTime = 0;
-      new MutationObserver(mutations => {
-        const now = Date.now();
-        if (now - lastCueTime < 180) return;
-        for (const m of mutations) {
-          for (const node of m.addedNodes) {
-            if (!(node instanceof HTMLElement)) continue;
-            if (node.matches('.quiz-feedback.ok, .spell-result.ok') || node.querySelector?.('.quiz-feedback.ok, .spell-result.ok')) {
-              lastCueTime = now;
-              playTone('correct');
-              return;
-            }
-            if (node.matches('.quiz-feedback.err, .spell-result.err') || node.querySelector?.('.quiz-feedback.err, .spell-result.err')) {
-              lastCueTime = now;
-              playTone('wrong');
-              return;
-            }
-          }
-          if (m.type === 'attributes' && m.target instanceof HTMLElement) {
-            if (m.target.classList.contains('right') || m.target.classList.contains('is-correct')) {
-              lastCueTime = now;
-              playTone('correct');
-              return;
-            }
-            if (m.target.classList.contains('wrong') || m.target.classList.contains('is-wrong')) {
-              lastCueTime = now;
-              playTone('wrong');
-              return;
-            }
-          }
+    const supportsPopover = typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
+    const supportsAnchor = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('position-area', 'block-end');
+
+    const positionFallback = () => {
+      if (supportsAnchor) return;
+      const r = btn.getBoundingClientRect();
+      const pr = panel.getBoundingClientRect();
+      const pw = pr.width || 220;
+      const ph = pr.height || 120;
+      const left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.right - pw));
+      const top = r.bottom + 8 + ph > window.innerHeight ? Math.max(12, r.top - ph - 8) : r.bottom + 8;
+      panel.style.left = `${Math.round(left)}px`;
+      panel.style.top = `${Math.round(top)}px`;
+    };
+
+    if (supportsPopover) {
+      panel.addEventListener('toggle', e => {
+        const isOpen = e.newState === 'open';
+        btn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) positionFallback();
+      });
+    } else {
+      btn.addEventListener('click', () => {
+        const open = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) positionFallback();
+      });
+      document.addEventListener('click', e => {
+        if (panel.classList.contains('is-open') && !panel.contains(e.target) && !btn.contains(e.target)) {
+          panel.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
         }
-      }).observe(studyStage, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      });
     }
   }
 
-  // ---- 全局轻触交互监听（顶栏、抽卡、信封、折叠面板、进世界转场） ----
+  // ---- 全局轻触交互监听（顶栏、抽卡、信封、折叠面板、进世界转场；背词页保持静音专注，不干扰英语发音） ----
   function bindGlobalPolish() {
     syncMuteButtons();
     bindMoreNavPopover();
-    bindStudyAcoustics();
+    bindStudyAppearancePopover();
 
     document.addEventListener('toggle', e => {
       if (e.target instanceof HTMLDetailsElement && (e.target.id === 'homeMoreDisclosure' || e.target.id === 'hubActionMore')) {
