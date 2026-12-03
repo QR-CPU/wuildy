@@ -231,14 +231,43 @@
     },
     quizStart: {
       gentle: [
-        '第 {n} 关开始啦，不限时也不扣血，放松认真记就行！',
+        '第 {n} 关限时开始啦！看准倒计时落墨，超时会扣墨值并打回重背哦～',
       ],
       sharp: [
-        '眼睛擦亮了！本猫蹲这儿全程监考，错超过三词我就笑你一整晚。',
-        '开考！别瞎蒙，蒙对的我照样看得出来。',
+        '限时开考！沙漏已经倒下，超时不仅扣墨值，本猫还要把词打回不熟悉重背！',
+        '开考！每题都卡着表呢，敢超时发呆就等着听本猫阴阳你吧。',
       ],
       hell: [
-        '监学已就位！第 {n} 关现在开始，一个字都不许敷衍！',
+        '限时监考正式开始！第 {n} 关，谁超时谁扣墨值，生词直接踢回 0% 重背！',
+      ],
+    },
+    quizTimeout: {
+      gentle: [
+        '哎呀，整整 {sec} 秒悄悄溜走啦～看来「{word}」还没混脸熟呢，墨值 -{cost}，先打回不熟悉重新背吧～',
+        '时间到咯～稍微犹豫了一点点，墨值 -{cost}，「{word}」已帮你放回不熟悉队列再多见几面！',
+      ],
+      sharp: [
+        '哇，整整 {sec} 秒一动不动，您是在跟「{word}」深情对视呢？墨值 -{cost}，打回不熟悉重背吧您嘞～',
+        '没事没事不着急，反正天亮前总能想起来的嘛～只是这 {sec} 秒白给了，先扣 {cost} 墨值，「{word}」打回生词堆重背哦。',
+        '哦～原来您打算靠眼神感化「{word}」呀？可惜沙漏不吃这套，墨值 -{cost}，老实打回不熟悉重新背！',
+        '太优雅了，愣是把限时闯关玩成了静坐冥想～扣 {cost} 墨值，「{word}」已贴心为您清回 0% 熟悉度重背呢。',
+      ],
+      hell: [
+        '好家伙，{sec} 秒过去连手指都没动一下，大脑是在缓冲还是已经关机了？墨值 -{cost}，「{word}」滚回不熟悉重新背！',
+        '真是令人感动的松弛感呢～沙漏都流干了还在装深沉！墨值 -{cost}，「{word}」直接打回 0% 重背，背不牢别想过！',
+        '啧啧啧，别人闯关靠脑子，您闯关靠发呆熬时间是吧？扣 {cost} 墨值，「{word}」已踢回不熟悉池子重背！',
+      ],
+    },
+    quizTimeoutFail: {
+      gentle: [
+        '哎呀，墨值刚好用光啦～这次先回去把超时的词再顺一遍，等下回来肯定稳过！',
+      ],
+      sharp: [
+        '啧啧，墨值都归零咯～不愧是您，硬生生靠超时把自己送出考场了呢！先把打回不熟悉的词背牢再来吧～',
+        '恭喜达成「墨尽人亡」成就～开玩笑的，不过墨值确实扣光了，先回背词页把这几个词背熟再来找本猫报仇吧！',
+      ],
+      hell: [
+        '墨值 0！全场静默！您这速度连乌龟都忍不住回头等您了～赶紧回背词页把打回的词背牢再来重考！',
       ],
     },
     quizFirstMiss: {
@@ -900,14 +929,25 @@
       return tip;
     }
 
+    onQuizTimeout({ word, sec, cost = 20, inkLeft = 0, inkDepleted = false }) {
+      this.touchActivity();
+      this.clearQuizHesitate();
+      const tip = inkDepleted
+        ? this.line('quizTimeoutFail', { word, sec, cost, ink: inkLeft })
+        : this.line('quizTimeout', { word, sec, cost, ink: inkLeft });
+      playPetSound('hiss', this.store.muted);
+      this.setQuizCatMood('timeout', tip);
+      return tip;
+    }
+
     onQuizAdvance() {
       this.touchActivity();
       this.armQuizHesitate();
     }
 
-    onQuizFinish({ wrongCount, stageNo, isFirstClear }) {
+    onQuizFinish({ wrongCount, timeoutCount = 0, stageNo, isFirstClear }) {
       this.clearQuizHesitate();
-      const perfect = wrongCount === 0;
+      const perfect = wrongCount === 0 && timeoutCount === 0;
       const earnedFish = perfect ? 2 : 1;
       this.awardFish(earnedFish);
       const line = perfect ? this.line('quizClearPerfect') : this.line('quizClearNormal');

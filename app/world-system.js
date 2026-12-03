@@ -769,6 +769,44 @@ function createWorldSystem(db) {
     }
   }
 
+  function demoteWordOnTimeout(wordId) {
+    ensureSeeded();
+    const id = Number(wordId);
+    if (!Number.isSafeInteger(id) || id <= 0) throw new Error('无效单词 ID');
+    const word = db.prepare('SELECT id, word, headword, meaning FROM words WHERE id = ?').get(id);
+    if (!word) throw new Error('单词不存在');
+
+    const existing = db.prepare('SELECT word_id FROM progress WHERE word_id = ?').get(id);
+    let demoted = false;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (existing) {
+        db.prepare(`UPDATE progress
+          SET review_level = 0,
+              streak = 0,
+              wrong = COALESCE(wrong, 0) + 1,
+              last_review = datetime('now', 'localtime'),
+              next_due = datetime('now', 'localtime')
+          WHERE word_id = ?`).run(id);
+        db.prepare('DELETE FROM recall_cycles WHERE word_id = ?').run(id);
+        demoted = true;
+      }
+      db.exec('COMMIT');
+    } catch (err) {
+      try { db.exec('ROLLBACK'); } catch {}
+      throw err;
+    }
+
+    return {
+      ok: true,
+      wordId: id,
+      word: word.headword || word.word,
+      demoted,
+      familiarityPercent: 0,
+      status: demoted ? 'reset_to_unfamiliar' : 'remains_unlearned',
+    };
+  }
+
   return {
     ensureSeeded,
     listWorlds,
@@ -781,6 +819,7 @@ function createWorldSystem(db) {
     getWorldState,
     getStageQuiz,
     completeStage,
+    demoteWordOnTimeout,
     getAchievementsState,
     evaluateAchievements,
   };

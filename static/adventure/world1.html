@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>山河补墨 · 第一世界闯关地图</title>
   <link rel="icon" href="/logo.png">
-  <link rel="stylesheet" href="world1.css?v=20261202d">
+  <link rel="stylesheet" href="world1.css?v=20261203a">
 </head>
 <body class="world1-page">
   <header class="w1-header">
@@ -110,7 +110,7 @@
             <span><i class="w1-legend-dot" style="border:2px solid var(--vermilion);background:#fff;border-radius:50%"></i>当前关</span>
             <span><i class="w1-legend-dot" style="background:rgba(30,29,26,0.22);border-radius:50%"></i>待补墨</span>
           </div>
-          <span>不是战斗，不扣血；答完即落墨盖印</span>
+          <span>限时落墨挑战 · 超时扣墨值、小猫吐槽并打回不熟悉重背</span>
         </div>
       </section>
 
@@ -190,6 +190,19 @@
         <button type="button" class="w1-close-btn" id="w1CloseQuiz">收起先歇</button>
       </div>
       <div class="w1-ink-bar"><span id="w1QuizBar" style="width:0%"></span></div>
+      <div class="w1-challenge-hud" id="w1ChallengeHud" aria-label="本关墨值与本题倒计时">
+        <div class="w1-hud-ink" id="w1HudInk" data-state="ok">
+          <span class="w1-hud-label">墨值</span>
+          <progress class="w1-ink-meter" id="w1InkMeter" max="100" value="100" aria-label="当前剩余墨值"></progress>
+          <strong class="w1-hud-num"><span id="w1InkValue">100</span><small>/100</small></strong>
+          <span class="w1-ink-delta" id="w1InkDelta" aria-live="polite"></span>
+        </div>
+        <div class="w1-hud-timer" id="w1TimerBox" data-state="normal">
+          <span class="w1-hud-label">⏱ 限时</span>
+          <progress class="w1-timer-bar" id="w1TimerBar" max="100" value="100" aria-label="本题剩余时间"></progress>
+          <strong class="w1-timer-sec" id="w1TimerSec">10s</strong>
+        </div>
+      </div>
       <div class="w1-quiz-catbar" id="w1QuizCatBar" data-mood="judge">
         <img class="w1-quiz-cat-img" id="w1QuizCatImg" src="/adventure/assets/little-ink-cat.png" alt="监考小墨猫" title="别逗监考猫，专心看题！">
         <div class="w1-quiz-cat-copy">
@@ -202,10 +215,10 @@
   </div>
 
   <script src="/shared/world1-catalog.js?v=20261202"></script>
-  <script src="/ux-polish.js?v=20261202c"></script>
+  <script src="/ux-polish.js?v=20261203e"></script>
   <script src="ink-scroll-cinematic.js?v=20261201-v3"></script>
-  <script src="ink-cat-pet.js?v=20261201-v3"></script>
-  <script src="/world-onboarding.js?v=20261202c"></script>
-  <script src="world1.js?v=20261202"></script>
+  <script src="ink-cat-pet.js?v=20261203a"></script>
+  <script src="/world-onboarding.js?v=20261203e"></script>
+  <script src="world1.js?v=20261203a"></script>
 </body>
 </html>

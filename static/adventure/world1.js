@@ -277,6 +277,7 @@
     const tags = [
       `<span class="w1-tag">${stage.words} 词闯关</span>`,
       `<span class="w1-tag">${MODE_LABEL[stage.mode] || stage.mode}</span>`,
+      `<span class="w1-tag">⏱ 限时 · 超时扣墨值</span>`,
       `<span class="w1-tag ${st === 'cleared' ? 'is-red' : ''}">${st === 'cleared' ? `已补墨（通 ${stage.roundsDone || 1} 轮）` : st === 'current' ? '当前可闯' : '按顺序解锁'}</span>`,
     ];
     document.getElementById('w1StageMeta').innerHTML = tags.join('');
@@ -337,12 +338,206 @@
     }
   }
 
-  // ---- Non-combat Stage-Clearing Quiz ----
+  // ---- Timed Stage-Clearing Challenge ----
+  const MAX_INK = 100;
+  const TIMEOUT_COST = 20;
+  const WRONG_COST = 10;
+  const STREAK_HEAL = 5;
+  let questionTimer = null;
+  let deltaHideTimer = null;
+
+  function questionTimeLimitSec(q) {
+    if (!q) return 10;
+    if (q.mode === 'spelling') {
+      const len = String(q.answer || '').trim().length;
+      return Math.min(22, Math.max(15, 11 + len));
+    }
+    return 10;
+  }
+
+  function stopQuestionTimer() {
+    if (questionTimer?.intervalId) {
+      clearInterval(questionTimer.intervalId);
+    }
+    questionTimer = null;
+  }
+
+  function syncChallengeHud() {
+    const hud = document.getElementById('w1ChallengeHud');
+    const inkBox = document.getElementById('w1HudInk');
+    const inkVal = document.getElementById('w1InkValue');
+    const inkMeter = document.getElementById('w1InkMeter');
+    const timerBox = document.getElementById('w1TimerBox');
+    const timerBar = document.getElementById('w1TimerBar');
+    const timerSec = document.getElementById('w1TimerSec');
+    if (!hud || !quiz) return;
+
+    const showHud = !quiz.finished && !quiz.failed;
+    hud.hidden = !showHud;
+    const ink = Math.max(0, Math.min(quiz.maxInk, quiz.ink));
+    if (inkVal) inkVal.textContent = String(ink);
+    if (inkMeter) {
+      inkMeter.max = quiz.maxInk;
+      inkMeter.value = ink;
+    }
+    if (inkBox) {
+      inkBox.dataset.state = ink <= 25 ? 'danger' : ink <= 55 ? 'warn' : 'ok';
+    }
+
+    if (quiz.feedback && timerBox && timerSec) {
+      timerBox.dataset.state = quiz.feedback.timedOut ? 'urgent' : 'paused';
+      if (quiz.feedback.timedOut) {
+        if (timerBar) timerBar.value = 0;
+        timerSec.textContent = '0.0s';
+      }
+      return;
+    }
+
+    if (questionTimer && timerBox && timerBar && timerSec) {
+      const ratio = Math.max(0, Math.min(1, questionTimer.remainingMs / (questionTimer.limitSec * 1000)));
+      const secLeft = Math.max(0, questionTimer.remainingMs / 1000);
+      timerBar.value = Math.round(ratio * 100);
+      timerSec.textContent = secLeft <= 3 ? `${secLeft.toFixed(1)}s` : `${Math.ceil(secLeft)}s`;
+      timerBox.dataset.state = secLeft <= 2.5 ? 'urgent' : secLeft <= 4 ? 'warn' : 'normal';
+    }
+  }
+
+  function flashInkDelta(delta) {
+    const el = document.getElementById('w1InkDelta');
+    if (!el || !delta) return;
+    clearTimeout(deltaHideTimer);
+    el.textContent = delta > 0 ? `+${delta}` : `${delta}`;
+    el.className = `w1-ink-delta ${delta > 0 ? 'is-gain' : 'is-loss'} is-show`;
+    deltaHideTimer = setTimeout(() => {
+      el.classList.remove('is-show');
+    }, 1500);
+  }
+
+  function startQuestionTimer(q) {
+    stopQuestionTimer();
+    if (!quiz || quiz.feedback || quiz.finished || quiz.failed || !q) return;
+    const limitSec = questionTimeLimitSec(q);
+    const totalMs = limitSec * 1000;
+    const token = (quiz.timerSeq = (quiz.timerSeq || 0) + 1);
+    questionTimer = {
+      token,
+      limitSec,
+      remainingMs: totalMs,
+      lastTickAt: Date.now(),
+      paused: Boolean(document.hidden),
+      intervalId: null,
+    };
+    syncChallengeHud();
+
+    questionTimer.intervalId = setInterval(() => {
+      if (!quiz || !questionTimer || questionTimer.token !== token) {
+        stopQuestionTimer();
+        return;
+      }
+      const now = Date.now();
+      if (document.hidden || questionTimer.paused) {
+        questionTimer.lastTickAt = now;
+        return;
+      }
+      const elapsed = now - questionTimer.lastTickAt;
+      questionTimer.lastTickAt = now;
+      questionTimer.remainingMs = Math.max(0, questionTimer.remainingMs - elapsed);
+      syncChallengeHud();
+      if (questionTimer.remainingMs <= 0) {
+        handleTimeout(limitSec);
+      }
+    }, 80);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!questionTimer) return;
+    questionTimer.paused = Boolean(document.hidden);
+    questionTimer.lastTickAt = Date.now();
+  });
+
+  async function reportWordTimeoutPenalty(wordId) {
+    try {
+      const res = await fetch('/api/desktop/worlds/world1/timeout-penalty', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wordId }),
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  function handleTimeout(limitSec) {
+    stopQuestionTimer();
+    if (!quiz || quiz.feedback || quiz.finished || quiz.failed) return;
+    const q = quiz.queue[0];
+    if (!q) return;
+
+    quiz.answered++;
+    quiz.streak = 0;
+    quiz.wrongCount++;
+    quiz.timeoutCount++;
+    quiz.wrongWordIds.add(q.id);
+    quiz.wordWrongCounts[q.id] = (quiz.wordWrongCounts[q.id] || 0) + 1;
+    quiz.ink = Math.max(0, quiz.ink - TIMEOUT_COST);
+    flashInkDelta(-TIMEOUT_COST);
+
+    if (!quiz.timedOutWords.some(item => item.id === q.id)) {
+      quiz.timedOutWords.push({ id: q.id, word: q.answer, meaning: q.meaning });
+    }
+
+    // 超时后立刻把该词打回本关未过队列，并且通知后端把真实背词熟悉度清回 0%（不熟悉重新背）
+    const missed = quiz.queue.shift();
+    missed.retry = true;
+    missed.timedOut = true;
+    const insertAt = Math.min(2, quiz.queue.length);
+    quiz.queue.splice(insertAt, 0, missed);
+    void reportWordTimeoutPenalty(missed.id);
+
+    if (window.MociUX?.playTone) window.MociUX.playTone('wrong');
+    else playChime('miss');
+
+    const inkDepleted = quiz.ink <= 0;
+    const roast = catPet?.onQuizTimeout({
+      word: missed.answer,
+      sec: limitSec,
+      cost: TIMEOUT_COST,
+      inkLeft: quiz.ink,
+      inkDepleted,
+      timeoutCount: quiz.timeoutCount,
+    });
+
+    if (inkDepleted) {
+      quiz.failed = {
+        word: missed.answer,
+        meaning: missed.meaning,
+        roast: roast || '墨值归零啦！先把刚才超时的词打回不熟悉背牢，再回来重战吧～',
+        timedOutWords: [...quiz.timedOutWords],
+      };
+      renderQuiz();
+      return;
+    }
+
+    quiz.feedback = {
+      ok: false,
+      timedOut: true,
+      inkDelta: -TIMEOUT_COST,
+      word: missed.answer,
+      phonetic: missed.phonetic,
+      meaning: missed.meaning,
+      catTip: roast || `整整 ${limitSec} 秒没动笔？墨值 -${TIMEOUT_COST}，「${missed.answer}」已打回不熟悉重背！`,
+    };
+    renderQuiz();
+  }
+
   async function startStageQuiz() {
     if (previewMode || !worldState) return;
     const stage = worldState.stages.find(s => s.id === selectedStage);
     if (!stage || stage.status === 'locked') return;
 
+    stopQuestionTimer();
     const url = `/api/desktop/worlds/world1/stages/${stage.id}/quiz${selectedBookId ? `?bookId=${selectedBookId}` : ''}`;
     const res = await fetch(url, { cache: 'no-store' });
     const data = await res.json();
@@ -354,16 +549,22 @@
     quiz = {
       stage: data.stage,
       book: data.book,
-      queue: data.questions.map(q => ({ ...q, retry: false })),
+      queue: data.questions.map(q => ({ ...q, retry: false, timedOut: false })),
       totalUnique: data.questions.length,
       clearedIds: new Set(),
       answered: 0,
       firstCorrect: 0,
       wrongCount: 0,
+      timeoutCount: 0,
+      timedOutWords: [],
       wrongWordIds: new Set(),
       wordWrongCounts: {},
       streak: 0,
+      ink: MAX_INK,
+      maxInk: MAX_INK,
+      timerSeq: 0,
       feedback: null,
+      failed: null,
       finished: null,
     };
 
@@ -382,19 +583,59 @@
     const pct = Math.round((quiz.clearedIds.size / Math.max(1, quiz.totalUnique)) * 100);
     document.getElementById('w1QuizBar').style.width = `${pct}%`;
     const body = document.getElementById('w1QuizBody');
+    syncChallengeHud();
+
+    if (quiz.failed) {
+      stopQuestionTimer();
+      const f = quiz.failed;
+      const demotedHtml = f.timedOutWords.length
+        ? `<div class="w1-demoted-box">
+            <strong>以下超时词已打回「不熟悉（0%）」重背：</strong>
+            <div class="w1-demoted-list">${f.timedOutWords.map(item =>
+              `<span><b>${esc(item.word)}</b><small>${esc(item.meaning)}</small></span>`
+            ).join('')}</div>
+          </div>`
+        : '';
+      body.innerHTML = `
+        <div class="w1-fail-result">
+          <div class="w1-fail-seal">墨尽<br>折戟</div>
+          <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px">墨值耗尽 · 本关挑战失败</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-muted)">共作答 ${quiz.answered} 次 · 超时 ${quiz.timeoutCount} 次 · 失误 ${quiz.wrongCount} 次</p>
+          <div class="w1-clear-cat is-fail">
+            <img src="/adventure/assets/little-ink-cat.png" alt="小墨猫">
+            <div>
+              <small style="color:var(--vermilion);font-size:11px;letter-spacing:0.08em">小墨猫阴阳点评</small>
+              <p style="margin:4px 0 0;font-size:15px;font-weight:600">“${esc(f.roast)}”</p>
+            </div>
+          </div>
+          ${demotedHtml}
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button type="button" class="w1-btn w1-btn-primary" id="w1RetryStageBtn">重研一砚，再战本关 →</button>
+            <a class="w1-btn w1-btn-ghost" href="/#/">回今日页重新背词 ↗</a>
+          </div>
+        </div>`;
+      const retryBtn = document.getElementById('w1RetryStageBtn');
+      retryBtn.onclick = () => startStageQuiz();
+      retryBtn.focus();
+      return;
+    }
 
     if (quiz.finished) {
+      stopQuestionTimer();
       const r = quiz.finished;
       const achHtml = (r.newlyUnlockedAchievements || []).length
         ? `<div class="w1-ach-toast-list">${r.newlyUnlockedAchievements.map(a =>
             `<div class="w1-ach-toast">🏅 <strong>解锁成就：${esc(a.name)}</strong>（${esc(a.rarityTier.label)}）— ${esc(a.desc)}</div>`
           ).join('')}</div>`
         : '';
+      const timeoutNote = quiz.timeoutCount > 0
+        ? ` · 超时 ${quiz.timeoutCount} 次（已打回不熟悉重背）`
+        : '';
       body.innerHTML = `
         <div class="w1-clear-result">
           <div class="w1-clear-seal">${CN_NUM[r.stageNo - 1]}<br>已墨</div>
           <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px">第 ${r.stageNo} 关「${esc(r.stageName)}」补墨完成</h3>
-          <p style="margin:0;font-size:13px;color:var(--ink-muted)">本关共作答 ${r.answered} 次 · 首次答对 ${r.firstCorrect} 词 · 错词已全部回炉补稳${r.petReward?.earnedFish ? ` · 🐟 赚得 ${r.petReward.earnedFish} 条墨鱼干` : ''}</p>
+          <p style="margin:0;font-size:13px;color:var(--ink-muted)">剩余墨值 ${quiz.ink}/${quiz.maxInk} · 作答 ${r.answered} 次 · 首次答对 ${r.firstCorrect} 词${timeoutNote}${r.petReward?.earnedFish ? ` · 🐟 赚得 ${r.petReward.earnedFish} 条墨鱼干` : ''}</p>
           <div class="w1-clear-cat">
             <img src="/adventure/assets/little-ink-cat.png" alt="小墨猫">
             <div>
@@ -409,6 +650,7 @@
           </div>
         </div>`;
       document.getElementById('w1QuizDoneClose').onclick = () => {
+        stopQuestionTimer();
         const total = worldState?.totalStages || 14;
         const fromStage = r.stageNo;
         const nextStage = r.stageNo < total && r.isFirstClear ? r.stageNo + 1 : r.stageNo;
@@ -432,20 +674,32 @@
     const streakBadge = (quiz.streak || 0) >= 2
       ? `<span class="w1-streak-pill">🔥 ${quiz.streak} 连对</span>`
       : '';
+    const retryNote = q.timedOut
+      ? ' · <span style="color:var(--vermilion)">刚才超时被打回，这次限时内稳住！</span>'
+      : q.retry
+        ? ' · <span style="color:var(--vermilion)">错词回炉，这次稳稳写进纸里</span>'
+        : '';
     const progressLine = `<p class="w1-quiz-progress-row">
-      <span>本关补墨进度：<strong>${quiz.clearedIds.size} / ${quiz.totalUnique}</strong> 词${q.retry ? ' · <span style="color:var(--vermilion)">错词回炉，这次稳稳写进纸里</span>' : ''}</span>
+      <span>本关补墨进度：<strong>${quiz.clearedIds.size} / ${quiz.totalUnique}</strong> 词${retryNote}</span>
       ${streakBadge}
     </p>`;
 
     if (quiz.feedback) {
+      stopQuestionTimer();
+      syncChallengeHud();
       const fb = quiz.feedback;
+      const headText = fb.timedOut
+        ? `⏱ 超时！墨值 ${fb.inkDelta} · 已将该词打回「不熟悉（0%）」重新背`
+        : fb.ok
+          ? '✓ 落墨干脆！'
+          : `✕ 滑了一笔，墨值 ${fb.inkDelta || -WRONG_COST} · 已放进本关回炉队列`;
       body.innerHTML = `
         ${progressLine}
-        <div class="w1-quiz-feedback ${fb.ok ? 'is-ok' : 'is-wrong'}">
-          <strong>${fb.ok ? '✓ 落墨干脆！' : '✕ 稍微滑了一笔，已放进本关回炉队列'}</strong>
+        <div class="w1-quiz-feedback ${fb.ok ? 'is-ok' : fb.timedOut ? 'is-wrong is-timeout' : 'is-wrong'}">
+          <strong>${headText}</strong>
           <div style="margin-top:6px;font-size:16px"><strong>${esc(fb.word)}</strong> ${fb.phonetic ? `<span>${esc(fb.phonetic)}</span>` : ''}</div>
           <div style="margin-top:3px">${esc(fb.meaning)}</div>
-          ${fb.catTip ? `<div style="margin-top:6px;font-size:12.5px;opacity:0.9">🐱 小墨猫：${esc(fb.catTip)}</div>` : ''}
+          ${fb.catTip ? `<div class="w1-cat-roast-line">🐱 小墨猫：${esc(fb.catTip)}</div>` : ''}
         </div>
         <button type="button" class="w1-btn w1-btn-primary" id="w1NextQBtn" style="margin-top:14px">下一词 (Enter) →</button>`;
       const nextBtn = document.getElementById('w1NextQBtn');
@@ -454,6 +708,7 @@
       return;
     }
 
+    const limitSec = questionTimeLimitSec(q);
     if (q.mode === 'meaning') {
       body.innerHTML = `
         ${progressLine}
@@ -461,7 +716,7 @@
           <div class="w1-quiz-word">${esc(q.answer)}</div>
           <button type="button" class="w1-speak-btn" id="w1SpeakWordBtn" title="重听发音（Space）">🔊</button>
         </div>
-        <p class="w1-quiz-phonetic">${esc(q.phonetic || q.pos || '请选择最贴合的中文释义')} <span class="w1-kbd-tip">键盘 1–4 快选 · Space 听发音</span></p>
+        <p class="w1-quiz-phonetic">${esc(q.phonetic || q.pos || '请选择最贴合的中文释义')} <span class="w1-kbd-tip">限时 ${limitSec} 秒 · 1–4 快选 · Space 发音</span></p>
         <div class="w1-choices">
           ${q.choices.map((ch, idx) => `<button type="button" class="w1-choice-btn" data-choice="${idx}"><kbd class="w1-choice-kbd">${idx + 1}</kbd><span>${esc(ch)}</span></button>`).join('')}
         </div>`;
@@ -472,14 +727,14 @@
     } else {
       body.innerHTML = `
         ${progressLine}
-        <p style="margin:0;font-size:12px;color:var(--vermilion)">英文默写 · 无倒计时，不扣血</p>
+        <p style="margin:0;font-size:12px;color:var(--vermilion)">英文默写 · 限时 ${limitSec} 秒，超时扣 ${TIMEOUT_COST} 墨值并打回重背</p>
         <div class="w1-quiz-meaning">${esc(q.meaning)}</div>
         <p class="w1-quiz-phonetic">${esc(q.pos)} · 首字母 <strong>${esc(q.answer[0])}</strong>，共 ${q.answer.length} 个字母</p>
         <form class="w1-spell-form" id="w1SpellForm">
           <input id="w1SpellInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词…" required>
           <button type="submit" class="w1-btn w1-btn-primary" style="width:auto;padding:0 22px">落笔 ↵</button>
         </form>
-        <button type="button" class="w1-chip-btn" id="w1RevealSkip" style="margin-top:10px">实在想不起来，看答案并回炉</button>`;
+        <button type="button" class="w1-chip-btn" id="w1RevealSkip" style="margin-top:10px">实在想不起来，看答案并回炉（-${WRONG_COST} 墨值）</button>`;
       const input = document.getElementById('w1SpellInput');
       input.focus();
       input.addEventListener('input', () => catPet?.onQuizUserTyping());
@@ -489,10 +744,12 @@
       };
       document.getElementById('w1RevealSkip').onclick = () => submitAnswer('');
     }
+    startQuestionTimer(q);
   }
 
   function submitAnswer(val) {
-    if (!quiz || quiz.feedback) return;
+    if (!quiz || quiz.feedback || quiz.finished || quiz.failed) return;
+    stopQuestionTimer();
     const q = quiz.queue[0];
     const ok = q.mode === 'meaning'
       ? val === q.meaning
@@ -501,6 +758,11 @@
     quiz.answered++;
     if (ok) {
       quiz.streak = (quiz.streak || 0) + 1;
+      if (quiz.streak >= 3 && quiz.ink < quiz.maxInk) {
+        const gained = Math.min(STREAK_HEAL, quiz.maxInk - quiz.ink);
+        quiz.ink += gained;
+        if (gained > 0) flashInkDelta(gained);
+      }
       if (window.MociUX?.playTone) {
         window.MociUX.playTone(quiz.streak >= 2 ? 'streak' : 'correct', quiz.streak);
       } else {
@@ -524,11 +786,34 @@
       quiz.wrongCount++;
       quiz.wrongWordIds.add(q.id);
       quiz.wordWrongCounts[q.id] = (quiz.wordWrongCounts[q.id] || 0) + 1;
+      quiz.ink = Math.max(0, quiz.ink - WRONG_COST);
+      flashInkDelta(-WRONG_COST);
+
       const missed = quiz.queue.shift();
       missed.retry = true;
       // Re-insert 2 steps later for active recall
       const insertAt = Math.min(2, quiz.queue.length);
       quiz.queue.splice(insertAt, 0, missed);
+
+      if (quiz.ink <= 0) {
+        const failRoast = catPet?.onQuizTimeout({
+          word: missed.answer,
+          sec: questionTimeLimitSec(missed),
+          cost: WRONG_COST,
+          inkLeft: 0,
+          inkDepleted: true,
+          timeoutCount: quiz.timeoutCount,
+        });
+        quiz.failed = {
+          word: missed.answer,
+          meaning: missed.meaning,
+          roast: failRoast || '墨值耗光啦，先去把这几个词背熟再回来挑战！',
+          timedOutWords: [...quiz.timedOutWords],
+        };
+        renderQuiz();
+        return;
+      }
+
       const sharpTip = catPet?.onQuizAnswer({
         ok: false,
         streak: 0,
@@ -537,6 +822,8 @@
       });
       quiz.feedback = {
         ok: false,
+        timedOut: false,
+        inkDelta: -WRONG_COST,
         word: missed.answer,
         phonetic: missed.phonetic,
         meaning: missed.meaning,
@@ -554,6 +841,7 @@
   }
 
   async function finishQuiz() {
+    stopQuestionTimer();
     const payload = {
       bookId: selectedBookId,
       answered: quiz.answered,
@@ -573,6 +861,7 @@
     worldState = data.worldState;
     data.petReward = catPet?.onQuizFinish({
       wrongCount: quiz.wrongCount,
+      timeoutCount: quiz.timeoutCount,
       stageNo: data.stageNo,
       isFirstClear: data.isFirstClear,
     }) || null;
@@ -671,6 +960,7 @@
 
   document.getElementById('w1StartStageBtn').addEventListener('click', startStageQuiz);
   document.getElementById('w1CloseQuiz').addEventListener('click', () => {
+    stopQuestionTimer();
     document.getElementById('w1QuizModal').hidden = true;
     quiz = null;
     catPet?.onQuizClose();
@@ -708,6 +998,13 @@
     const modal = document.getElementById('w1QuizModal');
     if (!quiz || !modal || modal.hidden) return;
     const activeTag = document.activeElement?.tagName;
+    if (quiz.failed) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('w1RetryStageBtn')?.click();
+      }
+      return;
+    }
     if (quiz.finished) {
       if (e.key === 'Enter') {
         e.preventDefault();

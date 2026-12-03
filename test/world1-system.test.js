@@ -183,3 +183,39 @@ test('cheeky negative achievements track idle days, overdue plans, unfinished ta
   assert.ok(unlockedIds.has('neg_hoard_draws'));
   assert.equal(after.negativeUnlocked, 8);
 });
+
+test('timeout penalty demotes learned words back to unfamiliar (0% familiarity, due immediately) while keeping unlearned words unlearned', (t) => {
+  const { db, ws } = createIsolatedStore(t);
+  const Domain = require('../shared/domain');
+  const words = db.prepare('SELECT id, word FROM words ORDER BY id ASC LIMIT 2').all();
+  const learnedId = words[0].id;
+  const unlearnedId = words[1].id;
+
+  // Give learnedId strong familiarity (review_level = 4, streak = 4, next_due = +15 days)
+  db.prepare(`INSERT INTO progress (word_id, correct, wrong, streak, review_level, first_studied, last_review, next_due)
+    VALUES (?, 6, 0, 4, 4, datetime('now','localtime','-20 days'), datetime('now','localtime','-1 day'), datetime('now','localtime','+15 days'))`)
+    .run(learnedId);
+  db.prepare("INSERT INTO recall_cycles (word_id, cycle_id, state_json) VALUES (?, 'c1', '{}')").run(learnedId);
+
+  const beforeRow = db.prepare('SELECT review_level, streak, wrong, next_due FROM progress WHERE word_id = ?').get(learnedId);
+  assert.ok(Domain.calculateFamiliarity(beforeRow).percent >= 70);
+
+  const resLearned = ws.demoteWordOnTimeout(learnedId);
+  assert.equal(resLearned.ok, true);
+  assert.equal(resLearned.demoted, true);
+  assert.equal(resLearned.familiarityPercent, 0);
+
+  const afterRow = db.prepare('SELECT review_level, streak, wrong, next_due FROM progress WHERE word_id = ?').get(learnedId);
+  assert.equal(afterRow.review_level, 0);
+  assert.equal(afterRow.streak, 0);
+  assert.equal(afterRow.wrong, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recall_cycles WHERE word_id = ?').get(learnedId).n, 0);
+  assert.equal(Domain.calculateFamiliarity(afterRow).percent, 0);
+
+  // Unlearned word stays unlearned (no fake progress row created)
+  const resUnlearned = ws.demoteWordOnTimeout(unlearnedId);
+  assert.equal(resUnlearned.ok, true);
+  assert.equal(resUnlearned.demoted, false);
+  assert.equal(resUnlearned.status, 'remains_unlearned');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM progress WHERE word_id = ?').get(unlearnedId).n, 0);
+});

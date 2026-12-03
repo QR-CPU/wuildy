@@ -591,6 +591,8 @@
       try { seen = localStorage.getItem(WORLD_GUIDE_KEY) === '1'; } catch {}
       if (!seen) {
         setTimeout(() => {
+          const quizModal = document.getElementById('w1QuizModal');
+          if (quizModal && !quizModal.hidden) return;
           startSpotlightTour(WORLD_STEPS, WORLD_GUIDE_KEY, {
             isHome: false,
             returnFocusTo: document.getElementById('w1WorldGuideBtn'),
