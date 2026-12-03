@@ -633,7 +633,7 @@
         : '';
       const failAchHtml = (f.newlyUnlockedAchievements || []).length
         ? `<div class="w1-ach-toast-list">${f.newlyUnlockedAchievements.map(a =>
-            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '欠欠认证') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
+            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">🏅 解锁成就：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '逸闻趣录') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
           ).join('')}</div>`
         : '';
       body.innerHTML = `
@@ -644,7 +644,7 @@
           <div class="w1-clear-cat is-fail">
             <img src="/adventure/assets/little-ink-cat.png" alt="小墨猫">
             <div>
-              <small style="color:var(--vermilion);font-size:11px;letter-spacing:0.08em">小墨猫阴阳点评</small>
+              <small style="color:var(--vermilion);font-size:11px;letter-spacing:0.08em">小墨猫点评</small>
               <p style="margin:4px 0 0;font-size:15px;font-weight:600">“${esc(f.roast)}”</p>
             </div>
           </div>
@@ -666,7 +666,7 @@
       const r = quiz.finished;
       const achHtml = (r.newlyUnlockedAchievements || []).length
         ? `<div class="w1-ach-toast-list">${r.newlyUnlockedAchievements.map(a =>
-            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '欠欠认证') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
+            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">🏅 解锁成就：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '逸闻趣录') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
           ).join('')}</div>`
         : '';
       const timeoutNote = quiz.timeoutCount > 0
@@ -680,7 +680,7 @@
           <div class="w1-clear-cat">
             <img src="/adventure/assets/little-ink-cat.png" alt="小墨猫">
             <div>
-              <small style="color:var(--vermilion);font-size:11px;letter-spacing:0.08em">小墨猫通关评语（无评分，纯嘴损）</small>
+              <small style="color:var(--vermilion);font-size:11px;letter-spacing:0.08em">小墨猫通关评语</small>
               <p style="margin:4px 0 0;font-size:15px;font-weight:600">“${esc(r.comment.text)}”</p>
             </div>
           </div>
@@ -741,7 +741,7 @@
           <div style="margin-top:6px;font-size:16px"><strong>${esc(fb.word)}</strong> ${fb.phonetic ? `<span>${esc(fb.phonetic)}</span>` : ''}</div>
           <div style="margin-top:3px">${esc(fb.meaning)}</div>
           ${fb.catTip ? `<div class="w1-cat-roast-line">🐱 小墨猫：${esc(fb.catTip)}</div>` : ''}
-          ${(fb.newlyUnlockedAchievements || []).length ? `<div class="w1-ach-toast-list" style="margin-top:10px">${fb.newlyUnlockedAchievements.map(a => `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong> — ${esc(a.desc)}</div>`).join('')}</div>` : ''}
+          ${(fb.newlyUnlockedAchievements || []).length ? `<div class="w1-ach-toast-list" style="margin-top:10px">${fb.newlyUnlockedAchievements.map(a => `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">🏅 解锁成就：<strong>${esc(a.name)}</strong> — ${esc(a.desc)}</div>`).join('')}</div>` : ''}
         </div>
         <button type="button" class="w1-btn w1-btn-primary" id="w1NextQBtn" style="margin-top:14px">下一词 (Enter) →</button>`;
       const nextBtn = document.getElementById('w1NextQBtn');

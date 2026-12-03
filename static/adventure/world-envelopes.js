@@ -179,7 +179,7 @@
             <div>
               <p class="we-kicker">已拆封 · WORLD 01 · 朱砂印启</p>
               <h3 class="we-opened-title">山河补墨</h3>
-              <p class="we-opened-copy">宣纸已铺展，毒舌小墨猫正蹲在砚台边等你落墨。不是打怪扣血，而是每答对一轮词汇就为纯黑白长卷补上一笔新墨，通关还能赢墨鱼干、点亮词书专属勋章。</p>
+              <p class="we-opened-copy">宣纸已铺展，小墨猫正蹲在砚台边等你落墨。每完成一轮词汇挑战，便为水墨长卷补上一笔新墨，通关还能赢墨鱼干、点亮词书专属勋章。</p>
               <div class="we-opened-pills">
                 <span>${esc(w1Plan)}</span>
                 <span>毒舌动态小墨猫</span>

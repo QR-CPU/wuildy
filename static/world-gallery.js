@@ -118,7 +118,7 @@
       mount.innerHTML = `
         <section class="w1-gallery-hero">
           <div>
-            <p class="w1-gallery-kicker">WORLD 01 · 山河补墨卡池（纯收集观赏，不干涉关卡与复习）</p>
+            <p class="w1-gallery-kicker">WORLD 01 · 山河补墨卡池</p>
             <h2>山河补墨 · 四级水墨图鉴</h2>
             <div class="w1-gallery-stats">
               <div class="w1-stat-box"><span>图鉴进度</span><strong>${d.uniqueOwned} / ${d.totalCards}</strong></div>
@@ -371,32 +371,32 @@
       const hiddenTotal = d.items.filter(i => i.hidden).length;
       const filterTabs = [
         { key: 'all', label: `全部 (${d.total})` },
-        { key: 'negative', label: `😈 反向欠欠榜 (${negUnlocked}/${negTotal})` },
-        { key: 'positive', label: `🏆 正向荣耀榜 (${posUnlocked}/${posTotal})` },
+        { key: 'positive', label: `🏆 荣耀勋章 (${posUnlocked}/${posTotal})` },
+        { key: 'negative', label: `✨ 逸闻趣录 (${negUnlocked}/${negTotal})` },
         { key: 'global', label: '通用成长' },
         { key: 'world1', label: '世界 01' },
         { key: 'book_world', label: '词书联动' },
-        { key: '隐藏', label: `❓ 隐藏彩蛋 (${hiddenUnlocked}/${hiddenTotal})` },
+        { key: '隐藏', label: `❓ 隐藏成就 (${hiddenUnlocked}/${hiddenTotal})` },
         { key: 'coming_soon', label: '更多世界' },
       ];
       mount.innerHTML = `
         <section class="ach-hero">
           <div>
-            <p class="w1-gallery-kicker">STEAM-STYLE ACHIEVEMENTS · 正负双榜</p>
+            <p class="w1-gallery-kicker">ACHIEVEMENTS · 成就图鉴</p>
             <h1>墨词成就墙</h1>
-            <p style="margin:0;color:#5b564e;font-size:13px">认真背词解锁正向荣耀勋章，摸鱼、超时、吃保底解锁欠欠反向成就——Steam 式全收集，已点亮自动置顶。</p>
+            <p style="margin:0;color:#5b564e;font-size:13px">记录你在墨词里的每一次坚持、突破与趣味瞬间。</p>
           </div>
           <div class="ach-hero-stats">
             <div class="w1-stat-box">
-              <span>总点亮</span>
+              <span>已解锁</span>
               <strong style="color:#b43a2f">${d.unlocked} / ${d.total}</strong>
             </div>
             <div class="w1-stat-box ach-stat-pos">
-              <span>🏆 正向荣耀</span>
+              <span>荣耀勋章</span>
               <strong>${posUnlocked} / ${posTotal}</strong>
             </div>
             <div class="w1-stat-box ach-stat-neg">
-              <span>😈 反向踩雷</span>
+              <span>逸闻趣录</span>
               <strong>${negUnlocked} / ${negTotal}</strong>
             </div>
           </div>
@@ -420,25 +420,25 @@
             const isNeg = Boolean(item.negative || item.scope === 'negative');
             const isHiddenLocked = Boolean(item.hidden && !item.unlocked);
             const scopeTag = isNeg
-              ? '😈 反向欠欠榜'
+              ? '逸闻趣录'
               : item.scope === 'book_world'
                 ? `词书联动 · ${item.bookName || '自选词书'}`
                 : item.scope === 'world1'
                   ? '世界 01'
                   : '通用成长';
             const icon = isHiddenLocked
-              ? (isNeg ? '🕵️ ' : '❓ ')
+              ? '❓ '
               : isNeg
-                ? (item.unlocked ? '😈 ' : '🫣 ')
+                ? (item.unlocked ? '✨ ' : '🔒 ')
                 : (item.unlocked ? '🏅 ' : '🔒 ');
             const badgeText = isHiddenLocked
-              ? (isNeg ? '隐藏反向' : '隐藏彩蛋')
+              ? '隐藏成就'
               : isNeg
-                ? (item.roastTag || '欠欠认证')
+                ? (item.roastTag || '趣闻')
                 : item.rarityTier.label;
             const badgeTier = isHiddenLocked ? 'hidden' : (isNeg ? 'negative' : item.rarityTier.key);
             const descText = isHiddenLocked
-              ? (isNeg ? '隐藏反向成就 · 触发某个离谱翻车条件后自动点亮' : '隐藏成就 · 达成神秘条件后自动点亮')
+              ? '隐藏成就 · 达成特定条件后自动解锁'
               : item.desc;
             return `
               <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}${isNeg ? ' is-negative' : ''}${isHiddenLocked ? ' is-hidden-locked' : ''}">
@@ -450,7 +450,7 @@
                 <div class="ach-progress-track"><span style="width:${isHiddenLocked ? 0 : pct}%"></span></div>
                 <small style="display:flex;justify-content:space-between;color:#7c776d;font-size:11px;gap:8px;flex-wrap:wrap">
                   <span>${esc(scopeTag)}${isHiddenLocked ? ' · 进度保密' : ` · ${item.progress} / ${item.target}`}</span>
-                  <span>${item.unlocked ? `${isNeg ? '踩雷于' : '已解锁'} ${String(item.unlockedAt || '').slice(0, 10)}` : `Steam 参考率 ${item.estRate}%`}</span>
+                  <span>${item.unlocked ? `解锁于 ${String(item.unlockedAt || '').slice(0, 10)}` : `达成参考 ${item.estRate}%`}</span>
                 </small>
               </article>`;
           }).join('')}
