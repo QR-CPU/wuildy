@@ -11,8 +11,19 @@ function locations(root,database){
  return {key,record:path.join(path.dirname(database),'desktop-service-'+key+'.json'),
   pipe:process.platform==='win32'?'\\\\.\\pipe\\moci-'+key:path.join(os.tmpdir(),'moci-'+key+'.sock')};
 }
+async function clearStaleUnixSocket(pipe){
+ if(process.platform==='win32'||!fs.existsSync(pipe))return;
+ const stale=await new Promise(resolve=>{
+  const probe=net.connect(pipe);
+  probe.setTimeout(500,()=>{probe.destroy();resolve(false);});
+  probe.once('connect',()=>{probe.destroy();resolve(false);});
+  probe.once('error',error=>resolve(['ECONNREFUSED','ENOENT'].includes(error.code)));
+ });
+ if(stale){try{fs.unlinkSync(pipe);}catch{}}
+}
 async function serve({root,database,onStop}){
  const info=locations(root,database),token=randomBytes(32).toString('hex');let stopping=false;
+ await clearStaleUnixSocket(info.pipe);
  const server=net.createServer(socket=>{
   socket.setTimeout(2000,()=>socket.destroy());let text='';
   socket.on('error',()=>{});
@@ -31,6 +42,7 @@ async function serve({root,database,onStop}){
  function dispose(){
   try{if(JSON.parse(fs.readFileSync(info.record,'utf8')).token===token)fs.unlinkSync(info.record);}catch{}
   server.close();
+  if(process.platform!=='win32'){try{fs.unlinkSync(info.pipe);}catch{}}
  }
  return {dispose,record:info.record};
 }
