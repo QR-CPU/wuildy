@@ -73,3 +73,27 @@ test('subpath mount preserves assets/range requests and rejects cross-origin voc
  assert.equal((await post('https://other.example')).status,403);assert.equal((await post(origin)).status,200);
  const status=await (await fetch(origin+'/api/desktop/training')).json();assert.equal(status.available,true);assert.equal(status.vocabulary.count,1);
 });
+
+test('CET-4/6 practice bundle ships pre-start real-exam vs test mode chooser and hides listening stems in real exam mode',t=>{
+ const practiceDir=path.join(__dirname,'..','static','practice');
+ const indexHtmlPath=path.join(practiceDir,'index.html');
+ const modeCssPath=path.join(practiceDir,'cet-exam-mode.css');
+ const appBundlePath=path.join(practiceDir,'assets','App-DCpik6aJ.js');
+ if(!fs.existsSync(indexHtmlPath)||!fs.existsSync(appBundlePath)){
+  t.skip('static/practice bundle is not present in this checkout');
+  return;
+ }
+ assert.equal(fs.existsSync(modeCssPath),true,'cet-exam-mode.css must exist');
+ const html=fs.readFileSync(indexHtmlPath,'utf8');
+ assert.match(html,/cet-exam-mode\.css/, 'index.html must link cet-exam-mode.css');
+ const css=fs.readFileSync(modeCssPath,'utf8');
+ assert.match(css,/dialog\.cet-mode-dialog:modal/, 'mode dialog CSS must configure modal overscroll containment');
+ assert.match(css,/\.cet-real-stem-hidden/, 'mode CSS must style real-exam hidden listening stem');
+ const js=fs.readFileSync(appBundlePath,'utf8');
+ assert.match(js,/className:"cet-mode-dialog",closedby:"any"/, 'bundle must render native modal <dialog> with light-dismiss');
+ assert.match(js,/进入真实考试模式/, 'bundle must offer real exam mode');
+ assert.match(js,/进入测试模式/, 'bundle must offer test mode');
+ assert.match(js,/cet-real-stem-hidden/, 'bundle must hide listening question stems during real exam mode');
+ assert.match(js,/真实考试不印题干/, 'bundle must explain real-exam listening stem hiding');
+ assert.match(js,/am\(h,e\.id,a&&!modeDialogOpen\)/, 'section timer must stay paused while mode chooser is open');
+});
