@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#152720">
   <title>墨词 WordMaster</title>
   <link rel="icon" href="/account/mark.png">
-  <link rel="stylesheet" href="/account/style.css">
-  <script defer src="/account/form.js"></script>
+  <link rel="stylesheet" href="/account/style.css?v=20261203j">
+  <script defer src="/account/form.js?v=20261203j"></script>
 </head>
 <body data-email-registration="false">
   <main class="landing">
@@ -33,16 +33,22 @@
     <h2 id="formTitle">登录墨词</h2>
     <form id="accountForm">
       <label id="identityLabel" for="username">邮箱或用户名</label>
-      <input id="username" name="username" autocomplete="username" maxlength="254" required autocapitalize="none" spellcheck="false">
+      <input id="username" name="username" autocomplete="username" maxlength="254" required autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false">
       <div id="verificationFields" class="verification-fields" hidden>
         <label for="code">邮箱验证码</label>
         <div class="verification-input">
-          <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" disabled>
+          <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="6 位数字验证码" aria-invalid="false" disabled>
           <button id="sendCode" type="button">发送验证码</button>
         </div>
       </div>
-      <label for="password">密码</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+      <div class="field-header">
+        <label id="passwordLabel" for="password">密码</label>
+        <button id="forgotPassword" class="inline-link" type="button" hidden>忘记密码？</button>
+      </div>
+      <div class="password-input">
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required enterkeyhint="done" aria-describedby="guidance" aria-invalid="false">
+        <button id="togglePassword" class="password-toggle" type="button" aria-pressed="false" aria-label="显示密码">显示</button>
+      </div>
       <p id="guidance" hidden></p>
       <p id="message" role="status" aria-live="polite"></p>
       <button id="submit" class="button primary" type="submit">登录</button>

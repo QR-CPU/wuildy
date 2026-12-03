@@ -9,7 +9,7 @@ const express = require('express');
 const { createDatabase } = require('./db');
 const { createApp } = require('./main');
 const { detectAudioContentType } = require('./english-training');
-const { createEmailVerification, normalizeEmail, smtpRegistration } = require('./registration-email');
+const { createEmailVerification, normalizeEmail, normalizeIdentityInput, smtpRegistration } = require('./registration-email');
 
 const staticDir = path.resolve(__dirname, '../static');
 const sessionLifetime = 30 * 24 * 60 * 60;
@@ -63,10 +63,12 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
     byEmail: db.prepare('SELECT * FROM accounts WHERE email=?'),
     count: db.prepare('SELECT COUNT(*) AS count FROM accounts'),
     add: db.prepare('INSERT INTO accounts(id,name,salt,key,email) VALUES(?,?,?,?,?)'),
+    updatePassword: db.prepare('UPDATE accounts SET salt=?, key=? WHERE id=?'),
     session: db.prepare(`SELECT id, CASE WHEN email IS NULL THEN name ELSE '墨词读者' END AS name
       FROM accounts JOIN sessions ON account=id WHERE token=? AND expires>?`),
     grant: db.prepare('INSERT INTO sessions(token,account,expires) VALUES(?,?,?)'),
     revoke: db.prepare('DELETE FROM sessions WHERE token=?'),
+    revokeAccount: db.prepare('DELETE FROM sessions WHERE account=?'),
     prune: db.prepare('DELETE FROM sessions WHERE expires<=?')
   };
   const secure = origin.startsWith('https:');
@@ -173,25 +175,84 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
     if (!email) return res.status(400).json({ error: '请输入有效的邮箱地址。' });
     if (queries.count.get().count >= maxAccounts) return res.status(503).json({ error: '当前测试名额已满。' });
     if (queries.byEmail.get(email)) return res.json({ ok: true });
-    const result = await verification.send(email, req.ip);
+    const result = await verification.send(email, req.ip, 'register');
     if (result === 'limited') return res.status(429).json({ error: '验证码请求太频繁，请稍后再试。' });
     if (result === 'budget') return res.status(503).json({ error: '验证码发送已达到额度，请稍后再试。' });
     if (result === 'failed') return res.status(502).json({ error: '验证码暂时发不出去，请稍后再试。' });
     res.json({ ok: true });
   });
 
-  app.post(['/api/account/login', '/api/account/register'], express.json({ limit: '4kb' }), async (req, res) => {
+  app.post('/api/account/reset/code', express.json({ limit: '4kb' }), async (req, res) => {
+    if (!verification) return res.sendStatus(404);
+    const email = normalizeEmail(req.body?.email);
+    if (!email) return res.status(400).json({ error: '请输入有效的邮箱地址。' });
+    if (!queries.byEmail.get(email)) return res.json({ ok: true });
+    const result = await verification.send(email, req.ip, 'reset');
+    if (result === 'limited') return res.status(429).json({ error: '验证码请求太频繁，请稍后再试。' });
+    if (result === 'budget') return res.status(503).json({ error: '验证码发送已达到额度，请稍后再试。' });
+    if (result === 'failed') return res.status(502).json({ error: '验证码暂时发不出去，请稍后再试。' });
+    res.json({ ok: true });
+  });
+
+  function checkRateLimit(ip, now) {
+    for (const [k, item] of attempts) if (item.until <= now) attempts.delete(k);
+    const attempt = attempts.get(ip) || { count: 0, until: now + 15 * 60_000 };
+    if (++attempt.count > 15 || pendingHashes >= 4 || (!attempts.has(ip) && attempts.size >= 4096)) {
+      return false;
+    }
+    attempts.set(ip, attempt);
+    return true;
+  }
+
+  app.post('/api/account/reset', express.json({ limit: '4kb' }), async (req, res) => {
+    if (!verification) return res.sendStatus(404);
     const now = Date.now();
-    for (const [ip, item] of attempts) if (item.until <= now) attempts.delete(ip);
-    const attempt = attempts.get(req.ip) || { count: 0, until: now + 15 * 60_000 };
-    if (++attempt.count > 15 || pendingHashes >= 4 || (!attempts.has(req.ip) && attempts.size >= 4096)) {
+    if (!checkRateLimit(req.ip, now)) {
       return res.status(429).json({ error: '尝试过多，请稍后再试。' });
     }
-    attempts.set(req.ip, attempt);
-    const name = typeof req.body?.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+    const email = normalizeEmail(req.body?.email ?? req.body?.username);
+    const code = normalizeIdentityInput(req.body?.code);
     const password = req.body?.password;
+    if (!email) return res.status(400).json({ error: '请输入有效的邮箱地址。' });
+    if (typeof password !== 'string' || password.length < 10 || password.length > 128) {
+      return res.status(400).json({ error: '新密码需为 10–128 个字符。' });
+    }
+    const signature = /^\d{6}$/.test(code) && verification.check(email, code, 'reset');
+    if (!signature) return res.status(400).json({ error: '验证码无效或已过期，请检查或重新获取。' });
+    const account = queries.byEmail.get(email);
+    if (!account) return res.status(400).json({ error: '验证码无效或已过期，请检查或重新获取。' });
+    const salt = crypto.randomBytes(16).toString('hex');
+    let key;
+    pendingHashes++;
+    try { key = await scrypt(password, salt, 64); }
+    finally { pendingHashes--; }
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (!verification.consume(email, signature, 'reset')) {
+        return res.status(400).json({ error: '验证码无效或已过期，请检查或重新获取。' });
+      }
+      queries.updatePassword.run(salt, key.toString('hex'), account.id);
+      queries.revokeAccount.run(account.id);
+      db.exec('COMMIT');
+    } finally {
+      if (db.isTransaction) db.exec('ROLLBACK');
+    }
+    const token = crypto.randomBytes(32).toString('hex');
+    queries.prune.run(now);
+    queries.grant.run(hashToken(token), account.id, now + sessionLifetime * 1000);
+    res.cookie(cookieName, token, { ...cookie, maxAge: sessionLifetime * 1000 }).json({ ok: true });
+  });
+
+  app.post(['/api/account/login', '/api/account/register'], express.json({ limit: '4kb' }), async (req, res) => {
+    const now = Date.now();
+    if (!checkRateLimit(req.ip, now)) {
+      return res.status(429).json({ error: '尝试过多，请稍后再试。' });
+    }
     const registering = req.path.endsWith('/register');
     const byCode = registering && Boolean(verification);
+    const rawIdentity = registering ? req.body?.username : (req.body?.username ?? req.body?.email);
+    const name = normalizeIdentityInput(rawIdentity).toLowerCase();
+    const password = req.body?.password;
     const email = normalizeEmail(byCode ? req.body?.email : name);
     if (typeof password !== 'string' || password.length < 10 || password.length > 128) {
       return res.status(400).json({ error: '密码需为 10–128 个字符。' });
@@ -202,7 +263,7 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
         : registering
           ? '用户名需为 3–24 位英文字母、数字、下划线或短横线，且以字母或数字开头（不能填邮箱或中文）。'
           : verification
-            ? '请输入邮箱或有效的用户名。'
+            ? '请输入有效的邮箱或用户名。'
             : '请输入有效的用户名（3–24 位英文字母、数字、下划线或短横线）。';
       return res.status(400).json({ error });
     }
@@ -210,8 +271,8 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
     let account = email ? queries.byEmail.get(email) : queries.account.get(name);
     let signature;
     if (byCode) {
-      const code = req.body?.code;
-      signature = typeof code === 'string' && /^\d{6}$/.test(code) && verification.check(email, code);
+      const code = normalizeIdentityInput(req.body?.code);
+      signature = /^\d{6}$/.test(code) && verification.check(email, code, 'register');
       if (!signature) return res.status(400).json({ error: '验证码无效或已过期，请检查或重新获取。' });
     }
     if (registering && !byCode && account) return res.status(409).json({ error: '这个用户名已被使用。' });
@@ -227,7 +288,7 @@ async function createHostedApp({ directory, origin, maxAccounts = 100, cinema = 
         if (byCode ? queries.byEmail.get(email) : queries.account.get(name)) {
           return res.status(409).json({ error: '这个账号已注册，请直接登录。' });
         }
-        if (byCode && !verification.consume(email, signature)) {
+        if (byCode && !verification.consume(email, signature, 'register')) {
           return res.status(400).json({ error: '验证码无效或已过期，请检查或重新获取。' });
         }
         account = { id: crypto.randomUUID() };

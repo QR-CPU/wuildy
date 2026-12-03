@@ -131,3 +131,84 @@ test('email signup verifies a one-time code and preserves old username login', a
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('email login tolerates fullwidth IME input and password reset verifies purpose-scoped codes and revokes old sessions', async () => {
+  const origin = 'https://wordmaster.example';
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'moci-reset-test-'));
+  const messages = [];
+  const { app, close } = await createHostedApp({
+    directory: dir, origin, emailRegistration: {
+      dayLimit: 10,
+      sendCode: async (email, code, purpose) => { messages.push({ email, code, purpose }); }
+    }
+  });
+  const server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const url = 'http://127.0.0.1:' + server.address().port;
+  const post = (endpoint, body, headers = {}) => fetch(url + '/api/account/' + endpoint, {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify(body)
+  });
+  try {
+    const oldPassword = 'initial password 12345';
+    const newPassword = 'updated password 67890';
+    assert.equal((await post('register/code', { email: 'reader@example.com' })).status, 200);
+    assert.equal(messages.length, 1);
+    assert.equal(messages[0].purpose, 'register');
+    const regCode = messages[0].code;
+
+    // A registration code cannot be misused for password reset
+    assert.equal((await post('reset', { email: 'reader@example.com', code: regCode, password: newPassword })).status, 400);
+
+    // Complete registration
+    const regRes = await post('register', { email: 'reader@example.com', code: regCode, password: oldPassword });
+    assert.equal(regRes.status, 200);
+    const oldCookie = regRes.headers.get('set-cookie').split(';')[0];
+
+    // Login tolerates fullwidth ＠/。, uppercase, zero-width space, and { email } field
+    assert.equal((await post('login', { username: ' \u200BＲｅａｄｅｒ＠Ｅｘａｍｐｌｅ。ｃｏｍ ', password: oldPassword })).status, 200);
+    assert.equal((await post('login', { email: 'reader@example.com', password: oldPassword })).status, 200);
+
+    // Unregistered email reset/code succeeds silently without sending email (anti-enumeration)
+    assert.equal((await post('reset/code', { email: 'nobody@example.com' })).status, 200);
+    assert.equal(messages.length, 1);
+
+    // Bypass 60s resend cooldown by shifting previous mail timestamp in DB for test speed
+    const acctDb = new DatabaseSync(path.join(dir, 'accounts.db'));
+    acctDb.exec('UPDATE registration_mail_events SET sent = sent - 120000');
+    acctDb.close();
+
+    // Registered email receives a reset-purpose code
+    assert.equal((await post('reset/code', { email: 'Ｒｅａｄｅｒ＠Ｅｘａｍｐｌｅ。ｃｏｍ' })).status, 200);
+    assert.equal(messages.length, 2);
+    assert.equal(messages[1].purpose, 'reset');
+    assert.equal(messages[1].email, 'reader@example.com');
+    const resetCode = messages[1].code;
+
+    // Wrong code fails
+    const badCode = resetCode === '000000' ? '111111' : '000000';
+    assert.equal((await post('reset', { email: 'reader@example.com', code: badCode, password: newPassword })).status, 400);
+
+    // Valid reset code (even with fullwidth digits) resets password, revokes old session, and issues a fresh session
+    const fwCode = resetCode.replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xFEE0));
+    const resetRes = await post('reset', { email: 'Reader＠example。com', code: fwCode, password: newPassword });
+    assert.equal(resetRes.status, 200);
+    const freshCookie = resetRes.headers.get('set-cookie').split(';')[0];
+
+    // Old session cookie is revoked; new session cookie works
+    assert.equal((await fetch(url + '/api/books', { headers: { Cookie: oldCookie } })).status, 401);
+    assert.equal((await fetch(url + '/account/context.js', { headers: { Cookie: freshCookie } })).status, 200);
+
+    // Reset code cannot be replayed
+    assert.equal((await post('reset', { email: 'reader@example.com', code: resetCode, password: 'another password 9999' })).status, 400);
+
+    // Old password rejected, new password accepted
+    assert.equal((await post('login', { username: 'reader@example.com', password: oldPassword })).status, 401);
+    assert.equal((await post('login', { username: 'reader@example.com', password: newPassword })).status, 200);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

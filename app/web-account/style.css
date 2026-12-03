@@ -190,7 +190,19 @@ button { cursor: pointer; }
 .close:hover { background: #eee5d3; }
 form { display: grid; gap: 8px; }
 label { font-weight: 600; }
-input { min-width: 0; color: #221f1a; background: #fffdf7; padding: 10px; border: 1px solid #95876d; border-radius: 6px; }
+.field-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 7px; }
+.inline-link {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #355849;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-link:hover { color: #1f3c30; }
+input { min-width: 0; color: #221f1a; background: #fffdf7; padding: 10px; border: 1px solid #95876d; border-radius: 6px; font-size: max(1rem, 1em); }
+input:user-invalid { border-color: #9e3828; background: #fff7f4; }
 input + label { margin-top: 7px; }
 .panel .primary { color: var(--paper); background: #244537; }
 .panel .primary:hover { background: #315746; }
@@ -200,15 +212,20 @@ button:disabled { cursor: wait; opacity: .68; }
 #message { color: #8e3526; }
 #message.success { color: #315746; }
 #message:empty { display: none; }
-.verification-fields { display: grid; gap: 8px; }
-.verification-input { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
-.verification-input button {
-  padding: 8px 10px;
+.verification-fields { display: grid; gap: 8px; margin-top: 7px; }
+.verification-input, .password-input { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
+.verification-input button, .password-toggle {
+  padding: 8px 12px;
+  min-height: 44px;
   background: #ede7d8;
   color: #244537;
   border: 1px solid #bcae95;
   border-radius: 6px;
   font-size: .875rem;
+  white-space: nowrap;
+}
+.verification-input button:hover:not(:disabled), .password-toggle:hover:not(:disabled) {
+  background: #e4dcc9;
 }
 #submit { margin-top: 9px; }
 .switch { color: #254638; background: transparent; border: 0; padding: 9px 0; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
@@ -236,7 +253,7 @@ button:disabled { cursor: wait; opacity: .68; }
     overscroll-behavior: contain;
   }
   .panel h2 { font-size: 1.7rem; margin-bottom: 18px; }
-  .panel :is(input, .verification-input button, .switch) { min-height: 44px; }
+  .panel :is(input, .verification-input button, .password-toggle, .switch, .inline-link) { min-height: 44px; }
   .panel input { font-size: 16px; }
 }
 
