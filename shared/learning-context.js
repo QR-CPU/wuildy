@@ -33,13 +33,69 @@
     token:['Please accept this gift as a token of our gratitude.','请收下这份礼物，以表我们的谢意。'],
     aisle:['Please keep your bags out of the aisle.','请不要把包放在过道上。']
   };
+  function parsePhrases(word) {
+    if (!word) return [];
+    let list = Array.isArray(word.phrases) ? word.phrases : null;
+    if (!list && typeof word.phrases_json === 'string' && word.phrases_json.trim()) {
+      try {
+        const parsed = JSON.parse(word.phrases_json);
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {
+        list = null;
+      }
+    }
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(p => p && typeof p.en === 'string' && p.en.trim() && typeof p.zh === 'string' && p.zh.trim())
+      .slice(0, 3)
+      .map(p => ({ en: p.en.trim(), zh: p.zh.trim() }));
+  }
+  function examSentence(word) {
+    if (!word || !word.exam_example || !String(word.exam_example).trim()) return null;
+    return {
+      text: String(word.exam_example).trim(),
+      translation: String(word.exam_example_translation || '').trim(),
+      source: String(word.exam_example_source || '历年真题').trim(),
+    };
+  }
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function highlightWordHtml(text, word, escFn) {
+    const safeEsc = typeof escFn === 'function'
+      ? escFn
+      : s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const raw = String(text || '');
+    const target = String(word?.headword || word?.answer_word || word?.word || '').trim().toLowerCase();
+    if (!raw || !target || target.length < 2 || !/^[a-z][a-z' -]*$/i.test(target)) return safeEsc(raw);
+    const forms = [escapeRegex(target)];
+    if (!target.includes(' ') && target.length >= 3) {
+      if (target.endsWith('y') && !/[aeiou]y$/.test(target)) {
+        forms.push(escapeRegex(target.slice(0, -1)) + 'ie(?:s|d)');
+      } else if (target.endsWith('e')) {
+        forms.push(escapeRegex(target.slice(0, -1)) + '(?:ing|ed|es|er|est)');
+      }
+      forms.push(escapeRegex(target) + '(?:s|es|ed|ing|er|est|ly)');
+    }
+    const re = new RegExp(`\\b(?:${forms.join('|')})\\b`, 'gi');
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      out += safeEsc(raw.slice(last, m.index));
+      out += `<mark class="study-word-hl">${safeEsc(m[0])}</mark>`;
+      last = m.index + m[0].length;
+    }
+    out += safeEsc(raw.slice(last));
+    return out;
+  }
   function context(word,now=new Date()) {
     if(word.example) return {label:'语境例句',text:word.example,translation:word.example_translation||'',example:true};
     const key=String(word.headword||word.answer_word||word.word||'').trim().toLowerCase();
     const sample=word.source_file&&!word.homograph&&Object.hasOwn(examples,key)?examples[key]:null;
-    if(sample)return {label:'语境例句 · 墨词补充',text:sample[0],translation:sample[1],example:true};
+    if(sample)return {label:'语境例句',text:sample[0],translation:sample[1],example:true};
     const pair=companion[(now.getFullYear()+now.getMonth()+now.getDate())%companion.length];
-    return {label:'今日伴读 · 通用短句',text:pair[0],translation:pair[1],example:false};
+    return {label:'今日伴读',text:pair[0],translation:pair[1],example:false};
   }
   function choiceSummary(meaning) {
     // Keep the dictionary record intact; quiz choices omit phrase notes and other POS entries.
@@ -61,5 +117,5 @@
       return {day,total,correct,new_words:Number(row.new_words)||0,accuracy:total?Math.round(correct/total*100):null};
     });
   }
-  return {context,series,choiceSummary};
+  return {context,parsePhrases,examSentence,highlightWordHtml,series,choiceSummary};
 });

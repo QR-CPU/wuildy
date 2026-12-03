@@ -364,6 +364,16 @@ function createDatabase(databasePath) {
         `);
       },
     },
+    {
+      version: 18,
+      name: 'word collocation phrases and authentic exam sentences',
+      up() {
+        ensureColumn('words', 'phrases_json', "TEXT NOT NULL DEFAULT '[]'");
+        ensureColumn('words', 'exam_example', "TEXT NOT NULL DEFAULT ''");
+        ensureColumn('words', 'exam_example_translation', "TEXT NOT NULL DEFAULT ''");
+        ensureColumn('words', 'exam_example_source', "TEXT NOT NULL DEFAULT ''");
+      },
+    },
   ];
 
   for (const migration of migrations) {
@@ -462,6 +472,14 @@ function createDatabase(databasePath) {
       seedBook(spec);
     }
     seedCards();
+    if (!legacyAndroid) {
+      try {
+        const { enrichWordsDatabase } = require('./content-enrichment');
+        enrichWordsDatabase(db, { quiet: false });
+      } catch (err) {
+        console.warn('[enrichment] skipped:', err.message);
+      }
+    }
   }
 
   // ---- 卡牌图鉴：每日完成学习计划可得一张；集满数量解锁卡包与隐藏卡 ----

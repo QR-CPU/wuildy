@@ -159,6 +159,77 @@ function wordDictionaryMetaMarkup(word) {
   return `<div class="dictionary-head-meta">${word.pos ? `<span class="dictionary-pos">${esc(word.pos)}</span>` : ''}${word.sense_label ? `<span class="dictionary-homograph">${esc(word.sense_label)}</span>` : ''}</div>`;
 }
 
+function wordContextMarkup(word, { reveal = false } = {}) {
+  if (IS_ANDROID_APP || !word) return '';
+  const LC = window.WordMasterLearningContext;
+  if (!LC) return '';
+  const phrases = LC.parsePhrases ? LC.parsePhrases(word) : [];
+  const ctx = LC.context(word);
+  const hasExample = Boolean(ctx?.example && ctx.text);
+  const exam = LC.examSentence ? LC.examSentence(word) : null;
+  if (!phrases.length && !hasExample && !exam) return '';
+
+  const hl = text => LC.highlightWordHtml ? LC.highlightWordHtml(text, word, esc) : esc(text);
+
+  const phrasesHtml = phrases.length
+    ? `<div class="study-phrases-section" aria-label="常见搭配">
+        <span class="study-ctx-label">常见搭配</span>
+        <div class="study-phrase-list">
+          ${phrases.map(p => `<button type="button" class="study-phrase-chip" data-speak="${esc(p.en)}" aria-label="朗读短语 ${esc(p.en)}"><span class="study-phrase-en" lang="en">${hl(p.en)}</span><span class="study-phrase-zh">${esc(p.zh)}</span></button>`).join('')}
+        </div>
+      </div>`
+    : '';
+
+  let exampleHtml = '';
+  if (hasExample) {
+    exampleHtml = `<div class="study-example-card" aria-label="语境例句">
+      <div class="study-example-head">
+        <span class="study-ctx-label">语境例句</span>
+        <button type="button" class="speak-btn study-example-speak" data-speak="${esc(ctx.text)}" aria-label="朗读例句">${speakerIconMarkup}</button>
+      </div>
+      <p class="study-example-en" lang="en">${hl(ctx.text)}</p>
+      ${ctx.translation ? `<p class="study-example-zh">${esc(ctx.translation)}</p>` : ''}
+    </div>`;
+  } else if (exam) {
+    exampleHtml = `<div class="study-example-card is-exam" aria-label="真题原句">
+      <div class="study-example-head">
+        <span class="study-exam-badge">真题原句</span>
+        <span class="study-exam-source">${esc(exam.source)}</span>
+        <button type="button" class="speak-btn study-example-speak" data-speak="${esc(exam.text)}" aria-label="朗读真题原句">${speakerIconMarkup}</button>
+      </div>
+      <p class="study-example-en" lang="en">${hl(exam.text)}</p>
+      ${exam.translation ? `<p class="study-example-zh">${esc(exam.translation)}</p>` : ''}
+    </div>`;
+  }
+
+  const examFoldHtml = hasExample && exam && exam.text.toLowerCase() !== ctx.text.trim().toLowerCase()
+    ? `<details class="study-exam-fold">
+        <summary class="study-exam-fold-summary">
+          <span class="study-exam-badge">真题原句</span>
+          <span class="study-exam-source">${esc(exam.source)}</span>
+        </summary>
+        <div class="study-exam-fold-body">
+          <div class="study-exam-fold-row">
+            <p class="study-example-en" lang="en">${hl(exam.text)}</p>
+            <button type="button" class="speak-btn study-example-speak" data-speak="${esc(exam.text)}" aria-label="朗读真题原句">${speakerIconMarkup}</button>
+          </div>
+          ${exam.translation ? `<p class="study-example-zh">${esc(exam.translation)}</p>` : ''}
+        </div>
+      </details>`
+    : '';
+
+  return `<aside class="study-context-block${reveal ? ' is-reveal' : ''}" aria-label="搭配与例句">${phrasesHtml}${exampleHtml}${examFoldHtml}</aside>`;
+}
+
+function mountPostAnswerContext(anchorEl, word) {
+  if (IS_ANDROID_APP || !anchorEl) return;
+  const card = $('#quizCard');
+  if (!card || card.querySelector('.study-context-block')) return;
+  const html = wordContextMarkup(word, { reveal: true });
+  if (!html) return;
+  anchorEl.insertAdjacentHTML('afterend', html);
+}
+
 function wordMeaningMarkup(word, classes = 'quiz-meaning', options = {}) {
   if (!Array.isArray(word.meaning_groups) || !word.meaning_groups.length) {
     return `<p class="${classes}">${esc(word.meaning)}</p>` + (word.meaning_notes || []).map(note =>
@@ -1875,7 +1946,7 @@ const Study = {
           ? `${wordMeaningMarkup(w, 'meaning-structured')}${w.example ? `<p class="learn-example">${esc(w.example)}</p>` : ''}`
           : `<div class="study-learn-body">
               <div class="journal-definition">${wordMeaningMarkup(w, 'meaning-structured')}</div>
-              ${hasRealExample ? `<aside class="study-inline-example" aria-label="例句"><p lang="en">${esc(context.text)}</p>${context.translation ? `<p class="study-inline-example-zh">${esc(context.translation)}</p>` : ''}</aside>` : ''}
+              ${wordContextMarkup(w)}
             </div>`}
       </section>
       <div class="quiz-actions dictionary-actions hidden" id="learnActions">
@@ -2142,6 +2213,7 @@ const Study = {
           if (!IS_ANDROID_APP) {
             state.done = true;
             feedback.textContent = `正确拼写：${answerLabel}。读一遍、记一遍，隔开其他词后再测。`;
+            mountPostAnswerContext(feedback, w);
             $('#spellSubmit').disabled = true;
             $('#spellGiveUp').disabled = true;
             this.waitContinue();
@@ -2239,6 +2311,7 @@ const Study = {
       slotsEl.innerHTML = target.split('').map(c => `<span class="slot bad">${esc(c)}</span>`).join('');
       feedback.className = 'spell-feedback bad';
       feedback.textContent = `正确拼写：${answerLabel}${w.phonetic_display ? ` · ${w.phonetic_display}` : w.phonetic ? ` · /${w.phonetic}/` : ''}。已放回未背词中，隔开几词后再背。`;
+      mountPostAnswerContext(feedback, w);
       const actions = $('#quizCard .quiz-actions');
       actions.innerHTML = `
         <button type="button" class="btn btn-vermilion" id="spellGotIt">记住了，继续 →</button>
@@ -2305,6 +2378,7 @@ const Study = {
       const payload = this.createProgressAttempt(false, 'abandoned', '');
       this.saveProgressAttempt(payload, () => {
         $('#answerResult').textContent = `正确释义：${wordMeaningSummary(w)}。已放回未背词中，隔开几词后再背。`;
+        mountPostAnswerContext($('#answerResult'), w);
         this.waitContinue();
       });
     };
@@ -2332,6 +2406,7 @@ const Study = {
           this.scheduleNext(900);
         } else {
           $('#answerResult').textContent = `正确释义：${wordMeaningSummary(w)}。已放回未背词中，隔开几词后再背。`;
+          mountPostAnswerContext($('#answerResult'), w);
           this.waitContinue();
         }
       });
@@ -2932,7 +3007,11 @@ const Manage = {
         <td class="ph">${esc(w.phonetic_display || (w.phonetic ? `[${w.phonetic}]` : ''))}${w.first_studied?`<small class="table-example-translation">初学 ${esc(w.first_studied.slice(0,10))}${w.unfinished?' · 巩固未完成':''}</small>`:''}</td>
         <td class="pos">${esc(w.pos)}</td>
         <td>${wordMeaningMarkup(w, 'table-word-meaning')}</td>
-        <td class="ex"><span lang="en">${esc(w.example)}</span>${w.example_translation ? `<small class="table-example-translation">${esc(w.example_translation)}</small>` : ''}</td>
+        <td class="ex"><span lang="en">${esc(w.example)}</span>${w.example_translation ? `<small class="table-example-translation">${esc(w.example_translation)}</small>` : ''}${(() => {
+          const ps = window.WordMasterLearningContext?.parsePhrases?.(w) || [];
+          if (!ps.length) return '';
+          return `<div class="table-phrases-line">${ps.map(p => `<span class="table-phrase-pill"><b lang="en">${esc(p.en)}</b> ${esc(p.zh)}</span>`).join('')}</div>`;
+        })()}</td>
         <td class="ops">
           ${this.readOnly?'<span>历史只读</span>':`<button class="link-btn" data-manage-action="edit" data-word-id="${w.id}">编辑</button>
           <button class="link-btn danger" data-manage-action="delete" data-word-id="${w.id}">删除</button>`}
