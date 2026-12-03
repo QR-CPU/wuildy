@@ -396,6 +396,77 @@
     return Number(answered) >= Number(target);
   }
 
+  // 艾宾浩斯 6 阶熟练度基准（对应 1→2→4→7→15→30 天复习间隔）
+  const FAMILIARITY_LEVELS = Object.freeze([0, 30, 48, 65, 80, 92, 100]);
+
+  function calculateFamiliarity(memory, session = {}, now = new Date()) {
+    const level = Math.max(0, Math.min(6, Math.trunc(Number(memory?.review_level) || 0)));
+    const correct = Math.max(0, Math.trunc(Number(memory?.correct) || 0));
+    const wrong = Math.max(0, Math.trunc(Number(memory?.wrong) || 0));
+    const nowDate = asValidDate(now, 'now');
+    const dueDate = memory?.next_due ? new Date(String(memory.next_due).replace(' ', 'T')) : null;
+    const hasValidDue = Boolean(dueDate && Number.isFinite(dueDate.getTime()));
+
+    let percent = 0;
+    if (session?.markedUnknown || session?.recentMiss) {
+      percent = 0;
+    } else if (level === 0) {
+      // 跳过熟词（+7 天待检）给予 75% 初始熟悉度，仍会在 7 天后复核
+      if (hasValidDue && correct === 0 && wrong === 0 && (dueDate.getTime() - nowDate.getTime()) > 5 * 86400000) {
+        percent = 75;
+      } else if (memory?.first_studied || session?.learnCompleted) {
+        percent = 15;
+      } else {
+        percent = 0;
+      }
+      // 本轮巩固中的微步反馈（未升阶前上限 28%，完整通过后升至 1 阶 30%）
+      const cycle = memory?.recall_cycle;
+      if (cycle && !cycle.complete && percent < 75) {
+        const m = cycle.meaning;
+        const s = cycle.spelling;
+        if (m) {
+          const mReq = m.errors ? 2 : 1;
+          if (m.streak >= mReq) percent += 10;
+          else if (m.streak > 0) percent += 6;
+        }
+        if (s) {
+          const sReq = s.errors ? 2 : 1;
+          if (s.streak >= sReq) percent += 10;
+          else if (s.streak > 0) percent += 6;
+        }
+        percent = Math.min(28, percent);
+      } else if (session?.streak > 0 && !session?.passed && percent < 75) {
+        percent = Math.min(28, percent + 8);
+      }
+    } else {
+      percent = FAMILIARITY_LEVELS[level];
+      // 本轮已完成其中一步（例如先通过释义、待测拼写）给予轻幅推进
+      const cycle = memory?.recall_cycle;
+      if (cycle && !cycle.complete && level < 6) {
+        const m = cycle.meaning;
+        const mReq = m?.errors ? 2 : 1;
+        if (m && m.streak >= mReq) percent = Math.min(98, percent + 6);
+      }
+      // 历史易错词微幅折减（不额外强刷，只诚实提醒强化记忆）
+      if (wrong > 0 && level < 6) {
+        const penalty = Math.min(12, Math.round((wrong / Math.max(1, correct + wrong)) * 20));
+        percent = Math.max(10, percent - penalty);
+      }
+      // 逾期超过 2 天按艾宾浩斯遗忘曲线温和衰减
+      if (hasValidDue && dueDate < nowDate) {
+        const overdueDays = Math.floor((nowDate.getTime() - dueDate.getTime()) / 86400000);
+        if (overdueDays >= 2) {
+          percent = Math.max(10, percent - Math.min(20, Math.floor(overdueDays * 2.5)));
+        }
+      }
+    }
+
+    percent = Math.max(0, Math.min(100, Math.round(percent)));
+    const tier = percent >= 75 ? 'high' : percent >= 30 ? 'mid' : 'low';
+    const label = percent === 0 ? '陌生' : percent < 30 ? '初识' : percent < 65 ? '巩固中' : percent < 90 ? '较熟' : '牢记';
+    return { percent, level, tier, label };
+  }
+
   // An explicit choice wins. A new browser should return to real due work or
   // an existing plan before proposing a fresh, unrelated built-in book.
   function chooseTodayBook(books, preferredId) {
@@ -414,10 +485,12 @@
     chooseTodayBook,
     CARD_DRAW_TARGET,
     CARD_RARITY_WEIGHTS,
+    FAMILIARITY_LEVELS,
     POS_OPTIONS,
     REVIEW_INTERVALS_DAYS,
     accuracyDisplayMode,
     buildAccuracyTimeline,
+    calculateFamiliarity,
     calculatePlan,
     calculateDailyQuota,
     calculateStudyQueueLimits,

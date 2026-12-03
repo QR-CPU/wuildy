@@ -1734,8 +1734,43 @@ const Study = {
     if (active) host.scrollLeft = Math.max(0, active.offsetLeft - host.offsetLeft - host.clientWidth / 2 + active.clientWidth / 2);
   },
 
-  renderMemory(word) {
+  renderMemory(word, opts = {}) {
+    if (typeof $ !== 'function' || typeof document === 'undefined') return;
     $('#studyMemory')?.remove();
+    if (IS_ANDROID_APP || !word || typeof Domain?.calculateFamiliarity !== 'function') return;
+    const card = $('#quizCard');
+    if (!card) return;
+    const id = String(word.id);
+    const reinforce = this.reinforcement?.[id];
+    const isUnknown = Boolean(opts.recentMiss)
+      || (this.mode === 'learn' && this.learnAgainIds?.has(id) && !this.learnCompletedIds?.has(id))
+      || (Boolean(reinforce?.errors) && !reinforce?.streak);
+    const info = Domain.calculateFamiliarity(word.memory, {
+      learnCompleted: Boolean(this.learnCompletedIds?.has(id)),
+      markedUnknown: isUnknown,
+      recentMiss: Boolean(opts.recentMiss),
+      streak: reinforce?.streak || 0,
+      passed: Boolean(reinforce?.passed),
+    });
+    const el = document.createElement('div');
+    el.id = 'studyMemory';
+    el.className = 'word-familiarity';
+    el.dataset.tier = info.tier;
+    el.title = `熟悉度 ${info.percent}%（${info.label}${info.level ? ` · 间隔复习第 ${info.level}/6 阶` : ''}）`;
+    el.innerHTML = `<span class="word-familiarity-label">熟悉</span><progress class="word-familiarity-bar" value="${info.percent}" max="100" aria-label="当前单词熟悉度 ${info.percent}%"></progress><span class="word-familiarity-pct">${info.percent}%</span>`;
+    const kicker = card.querySelector('.quiz-kicker');
+    if (kicker) {
+      let topRow = card.querySelector('.quiz-card-toprow');
+      if (!topRow) {
+        topRow = document.createElement('div');
+        topRow.className = 'quiz-card-toprow';
+        kicker.before(topRow);
+        topRow.append(kicker);
+      }
+      topRow.append(el);
+    } else {
+      card.prepend(el);
+    }
   },
 
   updateProgress() {
@@ -1767,7 +1802,6 @@ const Study = {
     const result = await api('/api/progress', { method: 'POST', body: payload });
     if (!IS_ANDROID_APP && result.memory) {
       this.current.memory = result.memory;
-      this.renderMemory(this.current);
     }
     const outcome = result.outcome || payload.outcome;
     const wordId = String(payload.word_id);
@@ -1811,6 +1845,7 @@ const Study = {
       this.retryCount = this.retryWordIds.size;
       if (!this.queue.some(word => String(word.id) === wordId)) this.queue.push(this.current);
     }
+    if (!IS_ANDROID_APP && this.current) this.renderMemory(this.current, { recentMiss: !payload.correct });
     this.updateProgress();
     this.saveTodayCheckpoint(false, false);
   },
@@ -1880,8 +1915,8 @@ const Study = {
         <aside class="journal-context"><span>${esc(context.label)}</span><p lang="en">${esc(context.text)}</p>${context.translation ? `<p class="journal-context-translation">${esc(context.translation)}</p>` : ''}<small>${context.example ? '读一遍句子，留意这个词在句中的意思。' : '这是一句通用伴读短句，并非当前单词的例句。'}</small></aside></div>`}
       </section>
       <div class="quiz-actions dictionary-actions hidden" id="learnActions">
-        <span class="dictionary-swipe-note">左滑还不太熟 · 右滑认识了</span>
-        <button class="btn btn-ghost" id="learnAgain">还不太熟 <kbd>←</kbd></button>
+        <span class="dictionary-swipe-note">左滑不认识 · 右滑认识了</span>
+        <button class="btn btn-ghost" id="learnAgain">不认识，稍后再背 <kbd>←</kbd></button>
         <button class="btn btn-primary" id="learnKnow">认识了 <kbd>Enter</kbd></button>
         ${canMarkFamiliar ? '<button type="button" class="btn btn-ghost" id="learnFamiliar" title="略过本组练习，七天后复习">已认识，跳过</button>' : ''}
       </div>
@@ -1916,9 +1951,28 @@ const Study = {
       if (canMarkFamiliar) $('#learnFamiliar').disabled = true;
       const requestId = `${this.sessionId}:${w.id}`;
       const run = this.runToken;
+      if (needsReview) {
+        // 标记「不认识」时不提前记为已学，保持在未背词队列中并隔开几词重新出现
+        this.clearSaveFailure();
+        const choice = Domain.recordLearnChoice(this.learnCompletedIds, w.id, true);
+        this.done = choice.completedCount;
+        this.learnAgainIds.add(String(w.id));
+        if (window.WordMasterReinforcement?.enqueue) {
+          this.queue = window.WordMasterReinforcement.enqueue(this.queue, w);
+        } else {
+          this.queue.push(w);
+        }
+        this.retryCount = this.learnAgainIds.size;
+        this.updateProgress();
+        this.saveTodayCheckpoint(false, false);
+        toast('已放回未背词中，隔几词后再背');
+        this.next();
+        return;
+      }
       const save = async () => {
+        let learnRes = null;
         try {
-          await api('/api/learn', { method: 'POST', body: { word_id: w.id, ...(familiar ? { familiar: 'mark', request_id: requestId } : {}) } });
+          learnRes = await api('/api/learn', { method: 'POST', body: { word_id: w.id, ...(familiar ? { familiar: 'mark', request_id: requestId } : {}) } });
         } catch (error) {
           if (this.runToken !== run) return;
           if (familiar && /已有复习记录/.test(error.message)) {
@@ -1933,18 +1987,14 @@ const Study = {
         }
         if (this.runToken !== run) return;
         this.clearSaveFailure();
+        if (learnRes?.memory) w.memory = learnRes.memory;
         if (familiar) {
           this.todayFlow.familiarMarks ||= [];
           this.todayFlow.familiarMarks.push({ wordId: w.id, requestId });
         }
-        const choice = Domain.recordLearnChoice(this.learnCompletedIds, w.id, needsReview);
+        const choice = Domain.recordLearnChoice(this.learnCompletedIds, w.id, false);
         this.done = choice.completedCount;
-        if (choice.requeue) {
-          this.learnAgainIds.add(String(w.id));
-          this.queue.push(w); // 没记住的本轮再看一次
-        } else if (!familiar) {
-          this.correctCount++;
-        }
+        if (!familiar) this.correctCount++;
         this.retryCount = this.learnAgainIds.size;
         this.updateProgress();
         this.saveTodayCheckpoint(false, false);
@@ -2224,7 +2274,7 @@ const Study = {
       spellInput.disabled = true;
       slotsEl.innerHTML = target.split('').map(c => `<span class="slot bad">${esc(c)}</span>`).join('');
       feedback.className = 'spell-feedback bad';
-      feedback.textContent = `正确拼写：${answerLabel}${w.phonetic_display ? ` · ${w.phonetic_display}` : w.phonetic ? ` · /${w.phonetic}/` : ''}。这道题已加入回炉，确认后继续。`;
+      feedback.textContent = `正确拼写：${answerLabel}${w.phonetic_display ? ` · ${w.phonetic_display}` : w.phonetic ? ` · /${w.phonetic}/` : ''}。已放回未背词中，隔开几词后再背。`;
       const actions = $('#quizCard .quiz-actions');
       actions.innerHTML = `
         <button type="button" class="btn btn-vermilion" id="spellGotIt">记住了，继续 →</button>
@@ -2254,15 +2304,45 @@ const Study = {
       <h2 class="quiz-word">${esc(wordHeadword(w))}</h2>
       ${wordPronunciationMarkup(w)}
       ${wordPosMarkup(w)}
-      ${recallFirst ? '<p class="journal-recall-prompt">先在心里说出中文意思，再展开选项核对。</p><button type="button" class="btn btn-ghost" id="uncoverReviewChoices">想好了，展开选项核对</button>' : ''}
+      ${recallFirst ? '<p class="journal-recall-prompt">先在心里说出中文意思，再展开选项核对。</p><div class="meaning-recall-bar"><button type="button" class="btn btn-ghost" id="uncoverReviewChoices">想好了，展开选项核对</button><button type="button" class="btn btn-ghost meaning-unknown-btn" id="meaningUnknownPre">不认识，看释义 <kbd>↓</kbd></button></div>' : ''}
       <div class="choices${recallFirst ? ' hidden' : ''}" id="choices">
         ${window.WordMasterReinforcement.shuffle(w.choices || [w.meaning]).map((c, i) => `
           <button type="button" class="choice" data-meaning="${esc(c)}" aria-label="选项 ${keys[i]}：${esc(window.WordMasterLearningContext.choiceSummary(c))}"><span class="key">${keys[i]}</span><span>${choiceMeaningMarkup(c, w)}</span></button>`).join('')}
       </div>
+      <div class="meaning-sub-actions${recallFirst ? ' hidden' : ''}" id="meaningSubActions">
+        <button type="button" class="btn btn-ghost meaning-unknown-btn" id="meaningUnknown">不认识，放回重背 <kbd>↓</kbd></button>
+      </div>
       <p class="answer-result" id="answerResult" aria-live="polite"></p>
     </div>`;
     speak(wordSpeech(w));
-    if (recallFirst) $('#uncoverReviewChoices').onclick = () => { $('#choices').classList.remove('hidden'); $('#uncoverReviewChoices').remove(); };
+    const revealChoices = () => {
+      $('#choices')?.classList.remove('hidden');
+      $('#meaningSubActions')?.classList.remove('hidden');
+      $('#uncoverReviewChoices')?.closest('.meaning-recall-bar')?.remove();
+    };
+    if (recallFirst) $('#uncoverReviewChoices').onclick = revealChoices;
+
+    const markUnknown = async () => {
+      if (this.locked) return;
+      this.locked = true;
+      revealChoices();
+      const translation = $('#recallContextTranslation');
+      if (translation) translation.hidden = false;
+      [...$('#choices').children].forEach(c => {
+        c.classList.add('locked');
+        c.disabled = true;
+        if (c.dataset.meaning === w.meaning) c.classList.add('ok');
+      });
+      const unknownBtn = $('#meaningUnknown');
+      if (unknownBtn) unknownBtn.disabled = true;
+      $('#answerResult').className = 'answer-result bad';
+      $('#answerResult').textContent = '已标记不认识，正在放回未背词中…';
+      const payload = this.createProgressAttempt(false, 'abandoned', '');
+      this.saveProgressAttempt(payload, () => {
+        $('#answerResult').textContent = `正确释义：${wordMeaningSummary(w)}。已放回未背词中，隔开几词后再背。`;
+        this.waitContinue();
+      });
+    };
 
     const answer = async (el) => {
       if (!el || this.locked || $('#choices').classList.contains('hidden')) return;
@@ -2275,30 +2355,40 @@ const Study = {
         c.disabled = true;
         if (c.dataset.meaning === w.meaning) c.classList.add('ok');
       });
+      const unknownBtn = $('#meaningUnknown');
+      if (unknownBtn) unknownBtn.disabled = true;
       if (!ok) { el.classList.add('bad'); $('#quizCard').classList.add('shake'); }
       $('#answerResult').className = `answer-result ${ok ? 'ok' : 'bad'}`;
-      $('#answerResult').textContent = ok ? '选好了，正在保存答案。' : '答案不对，正在保存并安排回炉。';
+      $('#answerResult').textContent = ok ? '选好了，正在保存答案。' : '答案不对，正在放回未背词中。';
       const payload = this.createProgressAttempt(ok, ok ? undefined : 'wrong', el.dataset.meaning);
       this.saveProgressAttempt(payload, () => {
         if (ok) {
           $('#answerResult').textContent = `回答正确：${wordMeaningSummary(w)}。下一题即将开始。`;
           this.scheduleNext(900);
         } else {
-          $('#answerResult').textContent = `正确释义：${wordMeaningSummary(w)}。先读懂释义，再继续；稍后会打乱选项重新回忆。`;
+          $('#answerResult').textContent = `正确释义：${wordMeaningSummary(w)}。已放回未背词中，隔开几词后再背。`;
           this.waitContinue();
         }
       });
     };
+
+    if ($('#meaningUnknown')) bindTapAction($('#meaningUnknown'), markUnknown);
+    if ($('#meaningUnknownPre')) bindTapAction($('#meaningUnknownPre'), markUnknown);
 
     $('#choices').addEventListener('click', (e) => {
       const el = e.target.closest('.choice');
       if (el) answer(el);
     });
 
-    // 键盘：A-D 或 1-4 选择
+    // 键盘：A-D 或 1-4 选择，↓ 标记不认识
     const keyMap = ['a', 'b', 'c', 'd'];
     this.keyHandler = (e) => {
       if (this.locked || e.target.closest('button, input, textarea, select, [contenteditable="true"]')) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        markUnknown();
+        return;
+      }
       let idx = keyMap.indexOf(e.key.toLowerCase());
       if (idx < 0 && e.key >= '1' && e.key <= '4') idx = Number(e.key) - 1;
       const el = $('#choices')?.children[idx];

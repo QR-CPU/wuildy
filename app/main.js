@@ -795,13 +795,13 @@ function createApp(store, {databasePath = defaultDatabasePath(), hosted = false}
       if (!marked.changes && db.prepare('SELECT familiar_mark FROM progress WHERE word_id=?').get(wordId)?.familiar_mark !== requestId) {
         return res.status(409).json({ error: '这个词已有复习记录，可以继续正常练习' });
       }
-      return res.json({ ok: true });
+      return res.json({ ok: true, memory: wordMemory(wordId) });
     }
     db.prepare(`
       INSERT INTO progress (word_id, correct, wrong, streak, last_review, next_due, first_studied)
       VALUES (?, 0, 0, 0, datetime('now', 'localtime'), datetime('now', 'localtime'), datetime('now', 'localtime'))
       ON CONFLICT(word_id) DO NOTHING`).run(wordId);
-    res.json({ ok: true });
+    res.json({ ok: true, memory: wordMemory(wordId) });
   });
 
   // Desktop-only full data backup: SQLite builds a consistent live snapshot without

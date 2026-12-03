@@ -1454,8 +1454,13 @@ a.home-spot-secondary:active,
     gap: 2px;
   }
 
-  html:not(.is-android-app) body.is-studying .bottom-nav {
+  html:not(.is-android-app) body.is-studying .bottom-nav,
+  html:not(.is-android-app) body.is-studying .content-update-notice {
     display: none !important;
+  }
+
+  html:not(.is-android-app) body.is-studying main {
+    flex-direction: column;
   }
 
   html:not(.is-android-app) .bottom-nav .web-training-tab,
@@ -1632,4 +1637,122 @@ a.home-spot-secondary:active,
 @media (prefers-reduced-motion: reduce) {
   .view:not(.hidden) { animation: none; }
   .moci-top-progress::after { animation: none; }
+}
+
+/* 8. 背词卡极简弱化「熟悉度百分比」指示器与「不认识」轻按钮（Modern Web Guidance: progress + natural-interactions） */
+.quiz-card-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.quiz-card-toprow > .quiz-kicker {
+  margin: 0 !important;
+}
+
+.word-familiarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: #8c8477;
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+  user-select: none;
+  margin-left: auto;
+}
+
+.word-familiarity:hover {
+  opacity: 0.96;
+}
+
+.word-familiarity-label {
+  letter-spacing: 0.04em;
+}
+
+.word-familiarity-bar {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(30, 29, 26, 0.09);
+  --fam-fill: #8d8476;
+}
+
+.word-familiarity[data-tier="low"] .word-familiarity-bar {
+  --fam-fill: #b68454;
+}
+
+.word-familiarity[data-tier="mid"] .word-familiarity-bar {
+  --fam-fill: #648272;
+}
+
+.word-familiarity[data-tier="high"] .word-familiarity-bar {
+  --fam-fill: #335c49;
+}
+
+.word-familiarity-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.word-familiarity-bar::-webkit-progress-value {
+  background: var(--fam-fill);
+  border-radius: 999px;
+  transition: inline-size 0.3s ease;
+}
+
+.word-familiarity-bar::-moz-progress-bar {
+  background: var(--fam-fill);
+  border-radius: 999px;
+  transition: inline-size 0.3s ease;
+}
+
+.word-familiarity-pct {
+  min-width: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #777064;
+}
+
+.meaning-recall-bar,
+.meaning-sub-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.meaning-unknown-btn {
+  font-size: 13px;
+  color: #766e62;
+  border-color: rgba(30, 29, 26, 0.14);
+  min-height: 38px;
+  padding: 6px 13px;
+}
+
+.meaning-unknown-btn:hover:not(:disabled) {
+  color: #2c2720;
+  border-color: rgba(30, 29, 26, 0.28);
+  background: rgba(30, 29, 26, 0.04);
+}
+
+.meaning-unknown-btn:focus-visible {
+  outline: 2px solid #2f4f40;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .meaning-unknown-btn {
+    min-height: 42px;
+  }
 }
