@@ -120,13 +120,20 @@ function speak(text) {
     toast('当前设备暂不支持发音，仍可继续学习');
     return;
   }
+  const lc = window.WordMasterLearningContext;
+  const spokenText = lc?.normalizeUtteranceSpeech
+    ? lc.normalizeUtteranceSpeech(text)
+    : String(text ?? '').replace(/[\uE000-\uF8FF\u200B-\u200D\uFEFF]/g, '').trim();
+  if (!spokenText) return;
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spokenText);
     u.lang = IS_ANDROID_APP ? 'en-US' : 'en-GB'; u.rate = 0.9;
     if (!IS_ANDROID_APP) {
       const voices = speechSynthesis.getVoices?.() || [];
-      const voice = voices.find(v => /^en[-_]gb$/i.test(v.lang)) || voices.find(v => /^en(?:[-_]|$)/i.test(v.lang));
+      const voice = lc?.selectEnglishVoice
+        ? lc.selectEnglishVoice(voices)
+        : (voices.find(v => /^en[-_]gb$/i.test(v.lang)) || voices.find(v => /^en(?:[-_]|$)/i.test(v.lang)));
       if (voice) { u.voice = voice; u.lang = voice.lang; }
       const british = /^en[-_]gb$/i.test(u.lang), american = /^en[-_]us$/i.test(u.lang);
       document.querySelectorAll('.speak-btn').forEach(button => { button.title = british ? '系统朗读 · 首选英式英语' : american ? '系统朗读 · 美式英语' : '系统英语朗读'; });
@@ -139,10 +146,24 @@ function speak(text) {
   }
 }
 
+if (typeof window !== 'undefined' && window.speechSynthesis && !IS_ANDROID_APP) {
+  try {
+    window.speechSynthesis.getVoices?.();
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      try { window.speechSynthesis.getVoices?.(); } catch {}
+    });
+  } catch {}
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wordHeadword = word => word.display_word || word.word;
 const wordAnswer = word => word.answer_word || word.word;
-const wordSpeech = word => word.answer_word || word.word;
+const wordSpeech = word => {
+  const raw = word?.answer_word || word?.headword || word?.word || '';
+  return window.WordMasterLearningContext?.normalizeWordSpeech
+    ? window.WordMasterLearningContext.normalizeWordSpeech(raw)
+    : raw;
+};
 const speakerIconMarkup = '<svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 
 function wordPronunciationMarkup(word, classes = 'quiz-phonetic') {

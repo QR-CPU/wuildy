@@ -74,3 +74,39 @@ test('WordMasterLearningContext parses phrases, extracts exam sentences, and saf
   const exam = LC.examSentence({ exam_example: 'Willpower is the ability to control yourself.', exam_example_source: '2024年6月 英语四级 · 阅读真题' });
   assert.equal(exam.source, '2024年6月 英语四级 · 阅读真题');
 });
+
+test('WordMasterLearningContext normalizes dirty headwords, phrase shorthand, and English TTS voice preference', () => {
+  assert.equal(LC.normalizeWordSpeech('begin(began,begun) [bɪˈɡɪn]\uE009'), 'begin');
+  assert.equal(LC.normalizeWordSpeech('analysis [əˈnæləsɪs] (pl'), 'analysis');
+  assert.equal(LC.normalizeWordSpeech('attribute 1'), 'attribute');
+  assert.equal(LC.normalizeWordSpeech('am/æm/'), 'am');
+  assert.equal(LC.normalizeWordSpeech('silentˈsailənt]'), 'silent');
+  assert.equal(LC.normalizeWordSpeech('oˈclock'), "o'clock");
+  assert.equal(LC.normalizeWordSpeech('Mom =Mum'), 'Mom');
+  assert.equal(LC.normalizeWordSpeech('a.m./A.M.'), 'a.m.');
+  assert.equal(LC.normalizeWordSpeech('council(l)or'), 'councillor');
+  assert.equal(LC.normalizeWordSpeech('question(n)aire'), 'questionnaire');
+  assert.equal(LC.normalizeWordSpeech('employe(e)'), 'employee');
+  assert.equal(LC.normalizeWordSpeech('epilog(ue)'), 'epilogue');
+  assert.equal(LC.normalizeWordSpeech('practice(s)e'), 'practice');
+  assert.equal(LC.normalizeWordSpeech('Olympic(s)'), 'Olympic');
+  assert.equal(LC.normalizeWordSpeech('café'), 'café');
+
+  assert.equal(LC.normalizeUtteranceSpeech('commend sb for bravery'), 'commend somebody for bravery');
+  assert.equal(LC.normalizeUtteranceSpeech("take sb's advice"), "take somebody's advice");
+  assert.equal(LC.normalizeUtteranceSpeech('do sth. useful'), 'do something useful');
+  assert.equal(LC.normalizeUtteranceSpeech('not only ... but also'), 'not only, but also');
+  assert.equal(LC.normalizeUtteranceSpeech('ascribe ... to'), 'ascribe, to');
+  assert.equal(
+    LC.normalizeUtteranceSpeech('In 2014, 30% of students (ages 18-22) passed.'),
+    'In 2014, 30% of students (ages 18-22) passed.'
+  );
+
+  const basicGb = { lang: 'en-GB', name: 'Microsoft George' };
+  const naturalGb = { lang: 'en-GB', name: 'Microsoft Libby Online (Natural)' };
+  const us = { lang: 'en-US', name: 'Google US English' };
+  assert.equal(LC.selectEnglishVoice([us, basicGb, naturalGb]), naturalGb);
+  assert.equal(LC.selectEnglishVoice([us, basicGb]), basicGb);
+  assert.equal(LC.selectEnglishVoice([us]), us);
+  assert.equal(LC.selectEnglishVoice([{ lang: 'zh-CN', name: 'Xiaoxiao' }]), null);
+});

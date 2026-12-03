@@ -1020,13 +1020,38 @@
     window.MociOnboarding?.openWorldGuide?.();
   });
 
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.getVoices?.();
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+        try { window.speechSynthesis.getVoices?.(); } catch {}
+      });
+    } catch {}
+  }
+
   function speakQuizWord(word) {
-    if (!word || !('speechSynthesis' in window)) return;
+    if (!word || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+    const lc = window.WordMasterLearningContext;
+    const cleaned = lc?.normalizeWordSpeech
+      ? lc.normalizeWordSpeech(word)
+      : String(word).trim();
+    if (!cleaned) return;
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(word));
+      const u = new SpeechSynthesisUtterance(cleaned);
       u.lang = 'en-GB';
-      u.rate = 0.94;
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices?.() || [];
+      const voice = lc?.selectEnglishVoice
+        ? lc.selectEnglishVoice(voices)
+        : (voices.find(v => /^en[-_]gb$/i.test(v.lang)) || voices.find(v => /^en(?:[-_]|$)/i.test(v.lang)));
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang;
+      }
+      u.onerror = event => {
+        if (['canceled', 'interrupted'].includes(event?.error)) return;
+      };
       window.speechSynthesis.speak(u);
     } catch {}
   }

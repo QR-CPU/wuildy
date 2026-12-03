@@ -117,5 +117,73 @@
       return {day,total,correct,new_words:Number(row.new_words)||0,accuracy:total?Math.round(correct/total*100):null};
     });
   }
-  return {context,parsePhrases,examSentence,highlightWordHtml,series,choiceSummary};
+  function normalizeWordSpeech(raw) {
+    const original = String(raw ?? '').trim();
+    if (!original) return '';
+    let s = original
+      .replace(/[\uE000-\uF8FF\u200B-\u200D\uFEFF]/g, '')
+      .replace(/o[ˈ’']clock/gi, "o'clock")
+      .replace(/’/g, "'")
+      .trim();
+    if (!s) return '';
+    // Legacy source typo: practice(s)e -> practice
+    s = s.replace(/^([A-Za-z]+)\(s\)e$/i, '$1');
+    // Resolve attached optional-letter parens: council(l)or, question(n)aire, employe(e), epilog(ue), mountain(s)
+    s = s.replace(/([A-Za-z]{2,})\(([a-z]{1,2})\)([a-z]*)/gi, (_, pre, mid, post) => {
+      if (!post && mid.toLowerCase() === 's') return pre;
+      return pre + mid + post;
+    });
+    // Strip inline IPA blocks: [ ... ], /...non-ASCII.../, or stray IPA stress marker
+    s = s.replace(/\s*\[[^\]]*\]?.*$/, '');
+    s = s.replace(/\/[^/]*[^\x00-\x7F][^/]*\/.*$/, '');
+    s = s.replace(/\s*[ˈˌ][^\s]*.*$/, '');
+    // Strip parenthetical inflections/notes: "awake (awoke,", "begin(began,begun)", "best（good,"
+    s = s.replace(/\s*[（(].*$/, '');
+    // Keep only primary headword before alias/variant separators
+    s = s.replace(/\s*=.*$/, '');
+    s = s.replace(/\s*\/.*$/, '');
+    s = s.replace(/\s*[,，;；].*$/, '');
+    // Strip trailing homograph index like "attribute 1", "desert 3"
+    s = s.replace(/\s+\d+$/, '');
+    s = s.replace(/[)\]]+$/, '').replace(/\s+/g, ' ').trim();
+    return s || original;
+  }
+  function normalizeUtteranceSpeech(raw) {
+    const s = String(raw ?? '')
+      .replace(/[\uE000-\uF8FF\u200B-\u200D\uFEFF]/g, '')
+      .replace(/o[ˈ’']clock/gi, "o'clock")
+      .replace(/’/g, "'")
+      .replace(/\bsb\.?'s\b/gi, "somebody's")
+      .replace(/\bsb\.?(?=\s|$|[,.;:!?])/gi, 'somebody')
+      .replace(/\bsth\.?(?=\s|$|[,.;:!?])/gi, 'something')
+      .replace(/\s*(?:\.{3,}|…+)\s*/g, ', ')
+      .replace(/\s*,\s*,+\s*/g, ', ')
+      .replace(/^,\s*|\s*,\s*$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
+  }
+  function selectEnglishVoice(voices) {
+    if (!Array.isArray(voices) || !voices.length) return null;
+    const gb = voices.filter(v => /^en[-_]gb$/i.test(v?.lang || ''));
+    if (gb.length) {
+      return gb.find(v => /natural|neural|google|siri|daniel|serena|libby|ryan|sonia|kate|oliver/i.test(v?.name || '')) || gb[0];
+    }
+    const en = voices.filter(v => /^en(?:[-_]|$)/i.test(v?.lang || ''));
+    if (en.length) {
+      return en.find(v => /natural|neural|google|siri|samantha|aria|jenny|guy|alex/i.test(v?.name || '')) || en[0];
+    }
+    return null;
+  }
+  return {
+    context,
+    parsePhrases,
+    examSentence,
+    highlightWordHtml,
+    normalizeWordSpeech,
+    normalizeUtteranceSpeech,
+    selectEnglishVoice,
+    series,
+    choiceSummary
+  };
 });
