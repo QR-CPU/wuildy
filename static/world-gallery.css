@@ -484,6 +484,17 @@
   border: 1px solid rgba(30, 29, 26, 0.14);
 }
 
+/* Below-the-fold rendering deferral (Modern Web Guidance: defer-rendering-heavy-content) */
+.ach-card:nth-child(n + 13) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 132px;
+}
+
+.ach-card.is-hidden-locked {
+  opacity: 0.86;
+  background: #f5f2ea;
+}
+
 .ach-card.is-unlocked {
   background: #fff;
   border-color: rgba(180, 58, 47, 0.35);
@@ -686,8 +697,30 @@
   flex-wrap: wrap;
 }
 
+.ach-stat-pos strong {
+  color: #1f5c41;
+}
+
 .ach-stat-neg strong {
   color: #8a4b08;
+}
+
+.w1-filter-pill.is-pos-tab {
+  border-color: rgba(31, 92, 65, 0.34);
+  color: #1f5c41;
+  background: #f2faf5;
+}
+
+.w1-filter-pill.is-pos-tab[aria-pressed="true"] {
+  background: #1f5c41;
+  border-color: #1f5c41;
+  color: #fffdf8;
+}
+
+.ach-tier[data-tier="hidden"] {
+  background: rgba(30, 29, 26, 0.08);
+  color: #5b564e;
+  border: 1px dashed rgba(30, 29, 26, 0.25);
 }
 
 .w1-filter-pill.is-neg-tab {
@@ -735,7 +768,15 @@
   .ach-hero-stats {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ach-hero-stats .w1-stat-box {
+    padding: 8px 10px;
+    min-width: 0;
+  }
+  .ach-hero-stats .w1-stat-box strong {
+    font-size: 16px;
   }
   .w1-filter-pills {
     flex-wrap: nowrap;

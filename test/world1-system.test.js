@@ -160,10 +160,11 @@ test('cheeky negative achievements track idle days, overdue plans, unfinished ta
 
   // Fresh account should not falsely unlock negative achievements
   const initial = ws.getAchievementsState();
-  assert.equal(initial.negativeTotal, 8);
+  assert.ok(initial.negativeTotal >= 28, `Expected >= 28 negative achievements, got ${initial.negativeTotal}`);
+  assert.ok(initial.positiveTotal >= 38, `Expected >= 38 positive achievements, got ${initial.positiveTotal}`);
   assert.equal(initial.negativeUnlocked, 0);
 
-  // Simulate 10 days idle, overdue plan by 10 days, unfinished due word, 12 wrong answers, 35 correct (3 hoarded draws)
+  // Simulate 10 days idle, overdue plan by 10 days, unfinished due word, 12 wrong answers, 30 correct (3 hoarded draws)
   db.prepare("UPDATE wordbooks SET plan_active = 1, target_date = date('now', 'localtime', '-10 days') WHERE id = ?").run(bookId);
   const wordId = db.prepare('SELECT id FROM words LIMIT 1').get().id;
   db.prepare("INSERT INTO progress (word_id, correct, wrong, streak, last_review, next_due) VALUES (?, 3, 12, 0, datetime('now', 'localtime', '-10 days'), datetime('now', 'localtime', '-2 days'))").run(wordId);
@@ -181,7 +182,51 @@ test('cheeky negative achievements track idle days, overdue plans, unfinished ta
   assert.ok(unlockedIds.has('neg_mistake_collector'));
   assert.ok(unlockedIds.has('neg_teflon_brain'));
   assert.ok(unlockedIds.has('neg_hoard_draws'));
-  assert.equal(after.negativeUnlocked, 8);
+  assert.ok(unlockedIds.has('neg_nemesis_3'));
+  assert.ok(unlockedIds.has('neg_nemesis_7'));
+  assert.ok(unlockedIds.has('neg_nemesis_15'));
+  assert.ok(after.negativeUnlocked >= 11);
+});
+
+test('expanded Steam-style positive and reverse achievements cover every catalog ID and live World 1 events', (t) => {
+  const { db, bookId, ws } = createIsolatedStore(t);
+
+  // Verify every single static achievement ID in Catalog has a live check in evaluateAchievements()
+  const { checks } = ws.evaluateAchievements();
+  for (const def of Catalog.ACHIEVEMENTS) {
+    assert.ok(checks[def.id], `Missing evaluation check for achievement ID: ${def.id}`);
+  }
+
+  // Trigger World 1 timeout + demotion + ink zero -> unlocks neg_timeout_first, neg_demoted_first, neg_ink_zero
+  const words = db.prepare('SELECT id FROM words ORDER BY id ASC LIMIT 3').all();
+  db.prepare(`INSERT INTO progress (word_id, correct, wrong, streak, review_level, last_review, next_due)
+    VALUES (?, 5, 0, 3, 3, datetime('now','localtime','-1 day'), datetime('now','localtime','+7 days'))`).run(words[0].id);
+  const timeoutRes = ws.demoteWordOnTimeout(words[0].id, { inkAfter: 0 });
+  const timeoutAchIds = new Set((timeoutRes.newlyUnlockedAchievements || []).map(a => a.id));
+  assert.ok(timeoutAchIds.has('neg_timeout_first'));
+  assert.ok(timeoutAchIds.has('neg_demoted_first'));
+  assert.ok(timeoutAchIds.has('neg_ink_zero'));
+
+  // Trigger full-ink flawless clear + barely-survived clear
+  const fullClear = ws.completeStage('world1', 1, { bookId, answered: 6, firstCorrect: 6, wrongCount: 0, inkLeft: 100 });
+  assert.ok((fullClear.newlyUnlockedAchievements || []).some(a => a.id === 'stage_full_ink'));
+
+  const barelyClear = ws.completeStage('world1', 2, { bookId, answered: 10, firstCorrect: 4, wrongCount: 4, inkLeft: 10 });
+  const barelyIds = new Set((barelyClear.newlyUnlockedAchievements || []).map(a => a.id));
+  assert.ok(barelyIds.has('neg_stage_barely'));
+  assert.ok(barelyIds.has('neg_stage_rough'));
+
+  // Trigger nemesis redemption + 3-day streak + first-miss curse
+  db.prepare(`INSERT INTO progress (word_id, correct, wrong, streak, review_level) VALUES (?, 4, 4, 3, 3)`).run(words[1].id);
+  db.prepare("INSERT INTO review_log (word_id, correct, outcome, ts) VALUES (?, 0, 'wrong', datetime('now','localtime','-2 days'))").run(words[1].id);
+  db.prepare("INSERT INTO review_log (word_id, correct, outcome, ts) VALUES (?, 1, 'first_correct', datetime('now','localtime','-1 days'))").run(words[1].id);
+  db.prepare("INSERT INTO review_log (word_id, correct, outcome, ts) VALUES (?, 1, 'first_correct', datetime('now','localtime'))").run(words[1].id);
+
+  const finalState = ws.getAchievementsState();
+  const unlocked = new Set(finalState.items.filter(i => i.unlocked).map(i => i.id));
+  assert.ok(unlocked.has('redeem_nemesis'));
+  assert.ok(unlocked.has('streak_3d'));
+  assert.ok(unlocked.has('neg_first_miss_curse'));
 });
 
 test('timeout penalty demotes learned words back to unfamiliar (0% familiarity, due immediately) while keeping unlearned words unlearned', (t) => {

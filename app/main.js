@@ -133,7 +133,18 @@ function createApp(store, {databasePath = defaultDatabasePath(), hosted = false}
     try {
       const worldId = req.params.worldId || 'world1';
       if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
-      const result = WorldSystem.demoteWordOnTimeout(req.body?.wordId);
+      const result = WorldSystem.demoteWordOnTimeout(req.body?.wordId, { inkAfter: req.body?.inkAfter });
+      res.json(result);
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  app.post('/api/desktop/worlds/:worldId/stage-fail', (req, res) => {
+    try {
+      const worldId = req.params.worldId || 'world1';
+      if (worldId !== 'world1') return res.status(404).json({ error: '世界尚未开启' });
+      const result = WorldSystem.recordStageFailure(worldId, req.body || {});
       res.json(result);
     } catch (e) {
       res.status(400).json({ error: e.message });

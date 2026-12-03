@@ -15,6 +15,11 @@ function createWorldSystem(db) {
     );
     db.prepare('INSERT OR IGNORE INTO world_pity_state (world_id, since_sr, since_ur, total_draws) VALUES (?, 0, 0, 0)')
       .run(w.id);
+    db.exec(`CREATE TABLE IF NOT EXISTS user_stat_counters (
+      key TEXT PRIMARY KEY,
+      value INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+    )`);
 
     // Ensure all active wordbooks are mapped to world1 by default (many-to-many table)
     const books = db.prepare(`SELECT b.id, b.name FROM wordbooks b
@@ -230,17 +235,62 @@ function createWorldSystem(db) {
     };
   }
 
+  function incCounter(key, delta = 1) {
+    if (!key || !Number.isFinite(delta) || delta === 0) return 0;
+    db.prepare(`INSERT INTO user_stat_counters (key, value, updated_at)
+      VALUES (?, ?, datetime('now', 'localtime'))
+      ON CONFLICT(key) DO UPDATE SET
+        value = value + excluded.value,
+        updated_at = datetime('now', 'localtime')`).run(String(key), Math.trunc(delta));
+    const row = db.prepare('SELECT value FROM user_stat_counters WHERE key = ?').get(String(key));
+    return Number(row?.value) || 0;
+  }
+
+  function getCountersMap() {
+    const rows = db.prepare('SELECT key, value FROM user_stat_counters').all();
+    const map = {};
+    for (const r of rows) map[r.key] = Number(r.value) || 0;
+    return map;
+  }
+
+  function computeMaxStreakDays() {
+    const rows = db.prepare(`SELECT DISTINCT date(ts) AS d FROM review_log WHERE ts IS NOT NULL ORDER BY d ASC`).all();
+    let best = 0;
+    let cur = 0;
+    let prevMs = null;
+    for (const r of rows) {
+      if (!r.d) continue;
+      const ms = Date.parse(`${r.d}T00:00:00Z`);
+      if (!Number.isFinite(ms)) continue;
+      if (prevMs !== null && Math.round((ms - prevMs) / 86400000) === 1) {
+        cur += 1;
+      } else {
+        cur = 1;
+      }
+      if (cur > best) best = cur;
+      prevMs = ms;
+    }
+    return best;
+  }
+
   function evaluateAchievements({ triggerHour = null } = {}) {
     ensureSeeded();
     const existing = new Set(db.prepare('SELECT achievement_id FROM user_achievements').all().map(r => r.achievement_id));
+    const counters = getCountersMap();
     const totalCorrect = getTotalCorrectAnswers();
     const legacyStageRows = db.prepare('SELECT * FROM world_stage_progress WHERE world_id = ?').all(Catalog.WORLD_ID);
     const bookStageRows = db.prepare('SELECT * FROM world_book_stage_progress WHERE world_id = ?').all(Catalog.WORLD_ID);
     const allStageRows = [...legacyStageRows, ...bookStageRows];
 
     const clearedSet = new Set(allStageRows.map(r => r.stage_no));
-    const hasFlawless = allStageRows.some(r => r.wrong_count === 0 && r.total_answered > 0);
+    const flawlessStageKeys = new Set(
+      allStageRows
+        .filter(r => r.wrong_count === 0 && r.total_answered > 0)
+        .map(r => `${r.book_id || 0}:${r.stage_no}`)
+    );
+    const hasFlawless = flawlessStageKeys.size > 0;
     const hasPerseverance = allStageRows.some(r => r.wrong_count > 0 && r.total_answered > 0);
+    const hasRoughStage = allStageRows.some(r => r.wrong_count >= 4 && r.total_answered > 0);
 
     // Per-book cleared stage counts in World 1
     const bookClearedMap = new Map();
@@ -252,19 +302,36 @@ function createWorldSystem(db) {
     const collection = db.prepare('SELECT card_slug, count FROM world_card_collection WHERE world_id = ?').all(Catalog.WORLD_ID);
     const ownedMap = new Map(collection.map(r => [r.card_slug, r.count]));
     const bySlug = new Map(Catalog.CARDS.map(c => [c.slug, c]));
-    let hasR = false, hasSR = false, hasUR = false, hasDeep = false;
+    let hasR = false, hasSR = false, hasUR = false, hasDeep = false, maxCardCount = 0;
     for (const [slug, count] of ownedMap.entries()) {
       const card = bySlug.get(slug);
       if (card?.rarity === 'R') hasR = true;
       if (card?.rarity === 'SR') hasSR = true;
       if (card?.rarity === 'UR') hasUR = true;
       if (count >= 2) hasDeep = true;
+      if (count > maxCardCount) maxCardCount = count;
     }
     const wuyueCount = Catalog.WUYUE_SLUGS.filter(s => ownedMap.has(s)).length;
-    const totalDraws = db.prepare('SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ?').get(Catalog.WORLD_ID).n;
+    const catSeriesSlugs = Catalog.CARDS.filter(c => c.series === 'cat-chronicle').map(c => c.slug);
+    const catSeriesCount = catSeriesSlugs.filter(s => ownedMap.has(s)).length;
+
+    const totalDraws = Number(db.prepare('SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ?').get(Catalog.WORLD_ID)?.n) || 0;
+    const dupDraws = Number(db.prepare('SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ? AND is_duplicate = 1').get(Catalog.WORLD_ID)?.n) || 0;
+    const hasSrPity = Number(db.prepare('SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ? AND pity_sr_before >= 9').get(Catalog.WORLD_ID)?.n) > 0;
+    const hasUrPity = Number(db.prepare('SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ? AND pity_ur_before >= 34').get(Catalog.WORLD_ID)?.n) > 0;
+    const hasLuckyUr = Number(db.prepare("SELECT COUNT(*) AS n FROM world_card_draws WHERE world_id = ? AND rarity = 'UR' AND pity_ur_before < 10").get(Catalog.WORLD_ID)?.n) > 0;
     const maxDayDrawsRow = db.prepare('SELECT COALESCE(MAX(c), 0) AS m FROM (SELECT COUNT(*) AS c FROM world_card_draws WHERE world_id = ? GROUP BY day)').get(Catalog.WORLD_ID);
-    const maxDayDraws = maxDayDrawsRow ? maxDayDrawsRow.m : 0;
+    const maxDayDraws = Number(maxDayDrawsRow?.m) || 0;
     const midnightEvent = triggerHour !== null && triggerHour >= 0 && triggerHour < 5;
+    const earlyBirdReviewCount = Number(db.prepare("SELECT COUNT(*) AS n FROM review_log WHERE CAST(strftime('%H', ts) AS INTEGER) BETWEEN 5 AND 7").get()?.n) || 0;
+    const earlyBirdEvent = (triggerHour !== null && triggerHour >= 5 && triggerHour < 8) || earlyBirdReviewCount > 0;
+
+    // 长期成长与打卡统计
+    const masteredWords = Number(db.prepare('SELECT COUNT(*) AS n FROM progress WHERE streak >= 3').get()?.n) || 0;
+    const redeemedNemesis = Number(db.prepare('SELECT COUNT(*) AS n FROM progress WHERE wrong >= 3 AND streak >= 3').get()?.n) || 0;
+    const maxStreakDays = computeMaxStreakDays();
+    const maxDailyReviews = Number(db.prepare('SELECT COALESCE(MAX(c), 0) AS m FROM (SELECT COUNT(*) AS c FROM review_log GROUP BY date(ts))').get()?.m) || 0;
+    const maxWeekendDayReviews = Number(db.prepare("SELECT COALESCE(MAX(c), 0) AS m FROM (SELECT COUNT(*) AS c FROM review_log WHERE strftime('%w', ts) IN ('0','6') GROUP BY date(ts))").get()?.m) || 0;
 
     // 负向成就（摸鱼反面榜）实时统计
     const lastStudyRow = db.prepare(`
@@ -310,35 +377,121 @@ function createWorldSystem(db) {
     const totalAttempted = (Number(logTotals?.ok_cnt) || 0) + (Number(logTotals?.err_cnt) || 0);
     const accuracyPct = totalAttempted > 0 ? Math.round(((Number(logTotals?.ok_cnt) || 0) / totalAttempted) * 100) : 100;
     const isTeflonBrain = totalAttempted >= 10 && accuracyPct < 65;
+    const isBlindClicker = totalAttempted >= 30 && accuracyPct < 45;
+    const isAccuracySniper = totalAttempted >= 50 && accuracyPct >= 90;
     const availableDraws = Math.max(0, Math.floor(totalCorrect / Catalog.DRAW_RULES.wordsPerDraw) - totalDraws);
 
+    const oneWordDayCount = Number(db.prepare(`
+      SELECT COUNT(*) AS n FROM (
+        SELECT date(ts) AS d, COUNT(*) AS c
+        FROM review_log
+        WHERE ts IS NOT NULL AND date(ts) < date('now','localtime')
+        GROUP BY d
+        HAVING c BETWEEN 1 AND 2
+      )
+    `).get()?.n) || 0;
+    const weekdayStudyDays = Number(db.prepare("SELECT COUNT(DISTINCT date(ts)) AS n FROM review_log WHERE ts IS NOT NULL AND strftime('%w', ts) NOT IN ('0','6')").get()?.n) || 0;
+    const weekendReviewTotal = Number(db.prepare("SELECT COUNT(*) AS n FROM review_log WHERE ts IS NOT NULL AND strftime('%w', ts) IN ('0','6')").get()?.n) || 0;
+    const isWeekendGhost = weekdayStudyDays >= 3 && weekendReviewTotal === 0;
+    const untouchedBooks = Number(db.prepare(`
+      SELECT COUNT(*) AS n FROM wordbooks b
+      WHERE NOT EXISTS (SELECT 1 FROM book_history h WHERE h.book_id = b.id)
+        AND NOT EXISTS (SELECT 1 FROM words w JOIN progress p ON p.word_id = w.id WHERE w.book_id = b.id)
+    `).get()?.n) || 0;
+    const firstReviewRow = db.prepare('SELECT correct FROM review_log ORDER BY id ASC LIMIT 1').get();
+    const isFirstMissCurse = Boolean(firstReviewRow && Number(firstReviewRow.correct) === 0);
+    const maxProgWrong = Number(db.prepare('SELECT COALESCE(MAX(wrong), 0) AS m FROM progress').get()?.m) || 0;
+    const maxLogWrong = Number(db.prepare('SELECT COALESCE(MAX(c), 0) AS m FROM (SELECT COUNT(*) AS c FROM review_log WHERE correct = 0 GROUP BY word_id)').get()?.m) || 0;
+    const maxWordWrong = Math.max(maxProgWrong, maxLogWrong);
+    const relapseWords = Number(db.prepare('SELECT COUNT(*) AS n FROM progress WHERE correct >= 2 AND wrong >= 2').get()?.n) || 0;
+    const nightWrongCount = Number(db.prepare("SELECT COUNT(*) AS n FROM review_log WHERE correct = 0 AND CAST(strftime('%H', ts) AS INTEGER) BETWEEN 0 AND 4").get()?.n) || 0;
+
+    const timeouts = counters.world1_timeouts || 0;
+    const demotedWords = counters.world1_demoted_words || 0;
+    const inkZeroCount = counters.world1_ink_zero || 0;
+    const barelyClears = counters.world1_barely_clear || 0;
+    const fullInkFlawless = counters.world1_full_ink_flawless || 0;
+
     const checks = {
+      // 正向：学习成长与坚持
       learn_first_word:      { ok: totalCorrect >= 1, progress: Math.min(1, totalCorrect) },
       learn_10_words:        { ok: totalCorrect >= 10, progress: Math.min(10, totalCorrect) },
       learn_100_words:       { ok: totalCorrect >= 100, progress: Math.min(100, totalCorrect) },
       learn_500_words:       { ok: totalCorrect >= 500, progress: Math.min(500, totalCorrect) },
+      learn_1000_words:      { ok: totalCorrect >= 1000, progress: Math.min(1000, totalCorrect) },
+      learn_3000_words:      { ok: totalCorrect >= 3000, progress: Math.min(3000, totalCorrect) },
+      master_10_words:       { ok: masteredWords >= 10, progress: Math.min(10, masteredWords) },
+      master_100_words:      { ok: masteredWords >= 100, progress: Math.min(100, masteredWords) },
+      master_500_words:      { ok: masteredWords >= 500, progress: Math.min(500, masteredWords) },
+      streak_3d:             { ok: maxStreakDays >= 3, progress: Math.min(3, maxStreakDays) },
+      streak_7d:             { ok: maxStreakDays >= 7, progress: Math.min(7, maxStreakDays) },
+      streak_30d:            { ok: maxStreakDays >= 30, progress: Math.min(30, maxStreakDays) },
+      daily_50_words:        { ok: maxDailyReviews >= 50, progress: Math.min(50, maxDailyReviews) },
+      daily_150_words:       { ok: maxDailyReviews >= 150, progress: Math.min(150, maxDailyReviews) },
+      accuracy_sniper:       { ok: isAccuracySniper, progress: accuracyPct >= 90 ? Math.min(50, totalAttempted) : 0 },
+      weekend_warrior:       { ok: maxWeekendDayReviews >= 20, progress: Math.min(20, maxWeekendDayReviews) },
+      redeem_nemesis:        { ok: redeemedNemesis >= 1, progress: Math.min(1, redeemedNemesis) },
       stage_flawless:        { ok: hasFlawless, progress: hasFlawless ? 1 : 0 },
+      stage_flawless_5:      { ok: flawlessStageKeys.size >= 5, progress: Math.min(5, flawlessStageKeys.size) },
+      stage_full_ink:        { ok: fullInkFlawless >= 1, progress: Math.min(1, fullInkFlawless) },
       stage_perseverance:    { ok: hasPerseverance, progress: hasPerseverance ? 1 : 0 },
+      // 正向：第一世界收集与探索
       card_first_draw:       { ok: totalDraws >= 1, progress: Math.min(1, totalDraws) },
       card_first_r:          { ok: hasR, progress: hasR ? 1 : 0 },
       card_first_sr:         { ok: hasSR, progress: hasSR ? 1 : 0 },
       card_first_ur:         { ok: hasUR, progress: hasUR ? 1 : 0 },
       card_deep_layer:       { ok: hasDeep, progress: hasDeep ? 1 : 0 },
+      card_max_layer:        { ok: maxCardCount >= 5, progress: Math.min(5, maxCardCount) },
+      card_draws_20:         { ok: totalDraws >= 20, progress: Math.min(20, totalDraws) },
+      card_cat_series:       { ok: catSeriesCount >= catSeriesSlugs.length && catSeriesSlugs.length > 0, progress: catSeriesCount },
       card_wuyue_set:        { ok: wuyueCount >= 5, progress: wuyueCount },
       card_world1_all:       { ok: ownedMap.size >= Catalog.CARDS.length, progress: ownedMap.size },
       world1_stage_1:        { ok: clearedSet.has(1), progress: clearedSet.has(1) ? 1 : 0 },
       world1_stage_7:        { ok: clearedSet.size >= 7 || clearedSet.has(7), progress: Math.min(7, clearedSet.size) },
       world1_stage_14:       { ok: clearedSet.size >= 14, progress: Math.min(14, clearedSet.size) },
+      // 正向隐藏彩蛋
       hidden_cat_treats:     { ok: maxDayDraws >= 3, progress: Math.min(3, maxDayDraws) },
       hidden_midnight:       { ok: existing.has('hidden_midnight') || midnightEvent, progress: (existing.has('hidden_midnight') || midnightEvent) ? 1 : 0 },
+      early_bird:            { ok: existing.has('early_bird') || earlyBirdEvent, progress: (existing.has('early_bird') || earlyBirdEvent) ? 1 : 0 },
+      pos_lucky_ur:          { ok: hasLuckyUr, progress: hasLuckyUr ? 1 : 0 },
+      // 反向 / 摸鱼欠欠成就
       neg_idle_3d:           { ok: daysSinceLastStudy >= 3, progress: Math.min(3, daysSinceLastStudy) },
       neg_idle_7d:           { ok: daysSinceLastStudy >= 7, progress: Math.min(7, daysSinceLastStudy) },
+      neg_idle_14d:          { ok: daysSinceLastStudy >= 14, progress: Math.min(14, daysSinceLastStudy) },
+      neg_idle_30d:          { ok: daysSinceLastStudy >= 30, progress: Math.min(30, daysSinceLastStudy) },
       neg_unfinished_task:   { ok: hasUnfinishedTask, progress: hasUnfinishedTask ? 1 : 0 },
       neg_plan_overdue_1d:   { ok: maxOverdueDays >= 1, progress: Math.min(1, maxOverdueDays) },
       neg_plan_overdue_7d:   { ok: maxOverdueDays >= 7, progress: Math.min(7, maxOverdueDays) },
+      neg_due_avalanche:     { ok: duePending >= 50, progress: Math.min(50, duePending) },
+      neg_due_tsunami:       { ok: duePending >= 200, progress: Math.min(200, duePending) },
+      neg_one_word_and_run:  { ok: oneWordDayCount >= 1, progress: Math.min(1, oneWordDayCount) },
+      neg_weekend_ghost:     { ok: isWeekendGhost, progress: weekendReviewTotal === 0 ? Math.min(3, weekdayStudyDays) : 0 },
+      neg_book_hoarder:      { ok: untouchedBooks >= 3, progress: Math.min(3, untouchedBooks) },
       neg_mistake_collector: { ok: totalWrong >= 10, progress: Math.min(10, totalWrong) },
+      neg_mistake_50:        { ok: totalWrong >= 50, progress: Math.min(50, totalWrong) },
+      neg_mistake_200:       { ok: totalWrong >= 200, progress: Math.min(200, totalWrong) },
       neg_teflon_brain:      { ok: isTeflonBrain, progress: isTeflonBrain ? 1 : 0 },
+      neg_blind_clicker:     { ok: isBlindClicker, progress: isBlindClicker ? 1 : 0 },
+      neg_first_miss_curse:  { ok: isFirstMissCurse, progress: isFirstMissCurse ? 1 : 0 },
+      neg_nemesis_3:         { ok: maxWordWrong >= 3, progress: Math.min(3, maxWordWrong) },
+      neg_nemesis_7:         { ok: maxWordWrong >= 7, progress: Math.min(7, maxWordWrong) },
+      neg_nemesis_15:        { ok: maxWordWrong >= 15, progress: Math.min(15, maxWordWrong) },
+      neg_familiar_relapse:  { ok: relapseWords >= 5, progress: Math.min(5, relapseWords) },
+      neg_night_blunder:     { ok: nightWrongCount >= 3, progress: Math.min(3, nightWrongCount) },
+      neg_timeout_first:     { ok: timeouts >= 1, progress: Math.min(1, timeouts) },
+      neg_timeout_5:         { ok: timeouts >= 5, progress: Math.min(5, timeouts) },
+      neg_timeout_15:        { ok: timeouts >= 15, progress: Math.min(15, timeouts) },
+      neg_demoted_first:     { ok: demotedWords >= 1, progress: Math.min(1, demotedWords) },
+      neg_demoted_5:         { ok: demotedWords >= 5, progress: Math.min(5, demotedWords) },
+      neg_ink_zero:          { ok: inkZeroCount >= 1, progress: Math.min(1, inkZeroCount) },
+      neg_ink_zero_3:        { ok: inkZeroCount >= 3, progress: Math.min(3, inkZeroCount) },
+      neg_stage_barely:      { ok: barelyClears >= 1, progress: Math.min(1, barelyClears) },
+      neg_stage_rough:       { ok: hasRoughStage, progress: hasRoughStage ? 1 : 0 },
       neg_hoard_draws:       { ok: availableDraws >= 3, progress: Math.min(3, availableDraws) },
+      neg_hoard_draws_10:    { ok: availableDraws >= 10, progress: Math.min(10, availableDraws) },
+      neg_non_chief:         { ok: hasSrPity, progress: hasSrPity ? 1 : 0 },
+      neg_dup_curse:         { ok: dupDraws >= 5, progress: Math.min(5, dupDraws) },
+      neg_ur_pity:           { ok: hasUrPity, progress: hasUrPity ? 1 : 0 },
     };
 
     // Dynamic Book × World achievements for all active wordbooks
@@ -744,6 +897,16 @@ function createWorldSystem(db) {
         );
       }
 
+      if (payload.inkLeft !== undefined && payload.inkLeft !== null) {
+        const inkLeftNum = Number(payload.inkLeft);
+        if (Number.isFinite(inkLeftNum) && inkLeftNum <= 20) {
+          incCounter('world1_barely_clear', 1);
+        }
+        if (Number.isFinite(inkLeftNum) && inkLeftNum >= 100 && wrongCount === 0) {
+          incCounter('world1_full_ink_flawless', 1);
+        }
+      }
+
       const { newlyUnlocked } = evaluateAchievements({ triggerHour: localHour() });
       db.exec('COMMIT');
 
@@ -769,7 +932,7 @@ function createWorldSystem(db) {
     }
   }
 
-  function demoteWordOnTimeout(wordId) {
+  function demoteWordOnTimeout(wordId, opts = {}) {
     ensureSeeded();
     const id = Number(wordId);
     if (!Number.isSafeInteger(id) || id <= 0) throw new Error('无效单词 ID');
@@ -778,6 +941,7 @@ function createWorldSystem(db) {
 
     const existing = db.prepare('SELECT word_id FROM progress WHERE word_id = ?').get(id);
     let demoted = false;
+    let newlyUnlocked = [];
     db.exec('BEGIN IMMEDIATE');
     try {
       if (existing) {
@@ -791,6 +955,12 @@ function createWorldSystem(db) {
         db.prepare('DELETE FROM recall_cycles WHERE word_id = ?').run(id);
         demoted = true;
       }
+      incCounter('world1_timeouts', 1);
+      if (demoted) incCounter('world1_demoted_words', 1);
+      if (opts && opts.inkAfter !== undefined && opts.inkAfter !== null && Number(opts.inkAfter) <= 0) {
+        incCounter('world1_ink_zero', 1);
+      }
+      ({ newlyUnlocked } = evaluateAchievements({ triggerHour: localHour() }));
       db.exec('COMMIT');
     } catch (err) {
       try { db.exec('ROLLBACK'); } catch {}
@@ -804,7 +974,25 @@ function createWorldSystem(db) {
       demoted,
       familiarityPercent: 0,
       status: demoted ? 'reset_to_unfamiliar' : 'remains_unlearned',
+      newlyUnlockedAchievements: newlyUnlocked,
     };
+  }
+
+  function recordStageFailure(worldId = Catalog.WORLD_ID, payload = {}) {
+    ensureSeeded();
+    let newlyUnlocked = [];
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (payload.reason === 'ink_zero') {
+        incCounter('world1_ink_zero', 1);
+      }
+      ({ newlyUnlocked } = evaluateAchievements({ triggerHour: localHour() }));
+      db.exec('COMMIT');
+    } catch (err) {
+      try { db.exec('ROLLBACK'); } catch {}
+      throw err;
+    }
+    return { ok: true, worldId, newlyUnlockedAchievements: newlyUnlocked };
   }
 
   return {
@@ -820,6 +1008,7 @@ function createWorldSystem(db) {
     getStageQuiz,
     completeStage,
     demoteWordOnTimeout,
+    recordStageFailure,
     getAchievementsState,
     evaluateAchievements,
   };

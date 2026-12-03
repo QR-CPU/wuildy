@@ -346,38 +346,57 @@
 
       const list = d.items.filter(i => {
         if (this.category === 'all') return true;
+        if (this.category === 'positive') return !i.negative && i.scope !== 'negative';
         if (this.category === 'global') return i.scope === 'global';
         if (this.category === 'world1') return i.scope === 'world1';
         if (this.category === 'book_world') return i.scope === 'book_world';
         if (this.category === 'negative') return Boolean(i.negative || i.scope === 'negative');
+        if (this.category === '隐藏') return Boolean(i.hidden || i.category === '隐藏');
         if (this.category === 'coming_soon') return false;
         return i.category === this.category;
+      }).slice().sort((a, b) => {
+        if (a.unlocked !== b.unlocked) return a.unlocked ? -1 : 1;
+        if (a.unlocked && b.unlocked) return String(b.unlockedAt || '').localeCompare(String(a.unlockedAt || ''));
+        if (a.hidden !== b.hidden) return a.hidden ? 1 : -1;
+        const pa = a.progress / Math.max(1, a.target);
+        const pb = b.progress / Math.max(1, b.target);
+        if (pb !== pa) return pb - pa;
+        return (b.estRate || 0) - (a.estRate || 0);
       });
       const negUnlocked = d.negativeUnlocked ?? d.items.filter(i => i.negative && i.unlocked).length;
       const negTotal = d.negativeTotal ?? d.items.filter(i => i.negative).length;
+      const posUnlocked = d.positiveUnlocked ?? d.items.filter(i => !i.negative && i.unlocked).length;
+      const posTotal = d.positiveTotal ?? d.items.filter(i => !i.negative).length;
+      const hiddenUnlocked = d.items.filter(i => i.hidden && i.unlocked).length;
+      const hiddenTotal = d.items.filter(i => i.hidden).length;
       const filterTabs = [
         { key: 'all', label: `全部 (${d.total})` },
-        { key: 'negative', label: `😈 摸鱼负向榜 (${negUnlocked}/${negTotal})` },
+        { key: 'negative', label: `😈 反向欠欠榜 (${negUnlocked}/${negTotal})` },
+        { key: 'positive', label: `🏆 正向荣耀榜 (${posUnlocked}/${posTotal})` },
         { key: 'global', label: '通用成长' },
         { key: 'world1', label: '世界 01' },
         { key: 'book_world', label: '词书联动' },
-        { key: '隐藏', label: '隐藏彩蛋' },
+        { key: '隐藏', label: `❓ 隐藏彩蛋 (${hiddenUnlocked}/${hiddenTotal})` },
         { key: 'coming_soon', label: '更多世界' },
       ];
       mount.innerHTML = `
         <section class="ach-hero">
           <div>
-            <p class="w1-gallery-kicker">ACHIEVEMENTS · 正负双榜</p>
+            <p class="w1-gallery-kicker">STEAM-STYLE ACHIEVEMENTS · 正负双榜</p>
             <h1>墨词成就墙</h1>
-            <p style="margin:0;color:#5b564e;font-size:13px">认真背词点亮正经勋章，摸鱼拖延解锁欠欠负向成就。</p>
+            <p style="margin:0;color:#5b564e;font-size:13px">认真背词解锁正向荣耀勋章，摸鱼、超时、吃保底解锁欠欠反向成就——Steam 式全收集，已点亮自动置顶。</p>
           </div>
           <div class="ach-hero-stats">
             <div class="w1-stat-box">
-              <span>已点亮</span>
+              <span>总点亮</span>
               <strong style="color:#b43a2f">${d.unlocked} / ${d.total}</strong>
             </div>
+            <div class="w1-stat-box ach-stat-pos">
+              <span>🏆 正向荣耀</span>
+              <strong>${posUnlocked} / ${posTotal}</strong>
+            </div>
             <div class="w1-stat-box ach-stat-neg">
-              <span>😈 负向踩雷</span>
+              <span>😈 反向踩雷</span>
               <strong>${negUnlocked} / ${negTotal}</strong>
             </div>
           </div>
@@ -385,7 +404,7 @@
 
         <div class="w1-filter-pills" style="margin-bottom:16px">
           ${filterTabs.map(tab =>
-            `<button type="button" class="w1-filter-pill${tab.key === 'negative' ? ' is-neg-tab' : ''}" data-ach-cat="${tab.key}" aria-pressed="${this.category === tab.key}">${tab.label}</button>`
+            `<button type="button" class="w1-filter-pill${tab.key === 'negative' ? ' is-neg-tab' : tab.key === 'positive' ? ' is-pos-tab' : ''}" data-ach-cat="${tab.key}" aria-pressed="${this.category === tab.key}">${tab.label}</button>`
           ).join('')}
         </div>
 
@@ -399,31 +418,39 @@
           ${list.map(item => {
             const pct = Math.min(100, Math.round((item.progress / Math.max(1, item.target)) * 100));
             const isNeg = Boolean(item.negative || item.scope === 'negative');
+            const isHiddenLocked = Boolean(item.hidden && !item.unlocked);
             const scopeTag = isNeg
-              ? '😈 摸鱼反面榜'
+              ? '😈 反向欠欠榜'
               : item.scope === 'book_world'
                 ? `词书联动 · ${item.bookName || '自选词书'}`
                 : item.scope === 'world1'
                   ? '世界 01'
                   : '通用成长';
-            const icon = isNeg
-              ? (item.unlocked ? '😈 ' : '🫣 ')
-              : (item.unlocked ? '🏅 ' : '🔒 ');
-            const badgeText = isNeg
-              ? (item.roastTag || '欠欠认证')
-              : item.rarityTier.label;
-            const badgeTier = isNeg ? 'negative' : item.rarityTier.key;
+            const icon = isHiddenLocked
+              ? (isNeg ? '🕵️ ' : '❓ ')
+              : isNeg
+                ? (item.unlocked ? '😈 ' : '🫣 ')
+                : (item.unlocked ? '🏅 ' : '🔒 ');
+            const badgeText = isHiddenLocked
+              ? (isNeg ? '隐藏反向' : '隐藏彩蛋')
+              : isNeg
+                ? (item.roastTag || '欠欠认证')
+                : item.rarityTier.label;
+            const badgeTier = isHiddenLocked ? 'hidden' : (isNeg ? 'negative' : item.rarityTier.key);
+            const descText = isHiddenLocked
+              ? (isNeg ? '隐藏反向成就 · 触发某个离谱翻车条件后自动点亮' : '隐藏成就 · 达成神秘条件后自动点亮')
+              : item.desc;
             return `
-              <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}${isNeg ? ' is-negative' : ''}">
+              <article class="ach-card${item.unlocked ? ' is-unlocked' : ''}${isNeg ? ' is-negative' : ''}${isHiddenLocked ? ' is-hidden-locked' : ''}">
                 <div class="ach-card-top">
                   <strong style="font-size:15px">${icon}${esc(item.name)}</strong>
                   <span class="ach-tier" data-tier="${esc(badgeTier)}">${esc(badgeText)}</span>
                 </div>
-                <p style="margin:0;font-size:12.5px;color:#5b564e">${esc(item.desc)}</p>
-                <div class="ach-progress-track"><span style="width:${pct}%"></span></div>
+                <p style="margin:0;font-size:12.5px;color:#5b564e">${esc(descText)}</p>
+                <div class="ach-progress-track"><span style="width:${isHiddenLocked ? 0 : pct}%"></span></div>
                 <small style="display:flex;justify-content:space-between;color:#7c776d;font-size:11px;gap:8px;flex-wrap:wrap">
-                  <span>${esc(scopeTag)} · ${item.progress} / ${item.target}</span>
-                  <span>${item.unlocked ? `${isNeg ? '踩雷于' : '已解锁'} ${String(item.unlockedAt || '').slice(0, 10)}` : `参考率 ${item.estRate}%`}</span>
+                  <span>${esc(scopeTag)}${isHiddenLocked ? ' · 进度保密' : ` · ${item.progress} / ${item.target}`}</span>
+                  <span>${item.unlocked ? `${isNeg ? '踩雷于' : '已解锁'} ${String(item.unlockedAt || '').slice(0, 10)}` : `Steam 参考率 ${item.estRate}%`}</span>
                 </small>
               </article>`;
           }).join('')}

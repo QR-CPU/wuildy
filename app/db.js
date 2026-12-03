@@ -351,6 +351,19 @@ function createDatabase(databasePath) {
         `);
       },
     },
+    {
+      version: 17,
+      name: 'stat counters for timed stage challenges and Steam-style achievements',
+      up() {
+        db.exec(`
+        CREATE TABLE IF NOT EXISTS user_stat_counters (
+          key TEXT PRIMARY KEY,
+          value INTEGER NOT NULL DEFAULT 0,
+          updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+        );
+        `);
+      },
+    },
   ];
 
   for (const migration of migrations) {

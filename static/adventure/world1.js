@@ -455,15 +455,50 @@
     questionTimer.lastTickAt = Date.now();
   });
 
-  async function reportWordTimeoutPenalty(wordId) {
+  async function reportWordTimeoutPenalty(wordId, inkAfter) {
     try {
       const res = await fetch('/api/desktop/worlds/world1/timeout-penalty', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ wordId }),
+        body: JSON.stringify({ wordId, inkAfter }),
       });
       if (!res.ok) return null;
-      return await res.json();
+      const data = await res.json();
+      if (data?.newlyUnlockedAchievements?.length && quiz) {
+        if (quiz.failed) {
+          quiz.failed.newlyUnlockedAchievements = [
+            ...(quiz.failed.newlyUnlockedAchievements || []),
+            ...data.newlyUnlockedAchievements,
+          ];
+          renderQuiz();
+        } else if (quiz.feedback) {
+          quiz.feedback.newlyUnlockedAchievements = data.newlyUnlockedAchievements;
+          renderQuiz();
+        }
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  async function reportStageFailure(reason) {
+    try {
+      const res = await fetch('/api/desktop/worlds/world1/stage-fail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.newlyUnlockedAchievements?.length && quiz?.failed) {
+        quiz.failed.newlyUnlockedAchievements = [
+          ...(quiz.failed.newlyUnlockedAchievements || []),
+          ...data.newlyUnlockedAchievements,
+        ];
+        renderQuiz();
+      }
+      return data;
     } catch {
       return null;
     }
@@ -494,7 +529,7 @@
     missed.timedOut = true;
     const insertAt = Math.min(2, quiz.queue.length);
     quiz.queue.splice(insertAt, 0, missed);
-    void reportWordTimeoutPenalty(missed.id);
+    void reportWordTimeoutPenalty(missed.id, quiz.ink);
 
     if (window.MociUX?.playTone) window.MociUX.playTone('wrong');
     else playChime('miss');
@@ -596,6 +631,11 @@
             ).join('')}</div>
           </div>`
         : '';
+      const failAchHtml = (f.newlyUnlockedAchievements || []).length
+        ? `<div class="w1-ach-toast-list">${f.newlyUnlockedAchievements.map(a =>
+            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '欠欠认证') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
+          ).join('')}</div>`
+        : '';
       body.innerHTML = `
         <div class="w1-fail-result">
           <div class="w1-fail-seal">墨尽<br>折戟</div>
@@ -609,6 +649,7 @@
             </div>
           </div>
           ${demotedHtml}
+          ${failAchHtml}
           <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
             <button type="button" class="w1-btn w1-btn-primary" id="w1RetryStageBtn">重研一砚，再战本关 →</button>
             <a class="w1-btn w1-btn-ghost" href="/#/">回今日页重新背词 ↗</a>
@@ -625,7 +666,7 @@
       const r = quiz.finished;
       const achHtml = (r.newlyUnlockedAchievements || []).length
         ? `<div class="w1-ach-toast-list">${r.newlyUnlockedAchievements.map(a =>
-            `<div class="w1-ach-toast">🏅 <strong>解锁成就：${esc(a.name)}</strong>（${esc(a.rarityTier.label)}）— ${esc(a.desc)}</div>`
+            `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong>（${esc(a.negative ? (a.roastTag || '欠欠认证') : a.rarityTier.label)}）— ${esc(a.desc)}</div>`
           ).join('')}</div>`
         : '';
       const timeoutNote = quiz.timeoutCount > 0
@@ -700,6 +741,7 @@
           <div style="margin-top:6px;font-size:16px"><strong>${esc(fb.word)}</strong> ${fb.phonetic ? `<span>${esc(fb.phonetic)}</span>` : ''}</div>
           <div style="margin-top:3px">${esc(fb.meaning)}</div>
           ${fb.catTip ? `<div class="w1-cat-roast-line">🐱 小墨猫：${esc(fb.catTip)}</div>` : ''}
+          ${(fb.newlyUnlockedAchievements || []).length ? `<div class="w1-ach-toast-list" style="margin-top:10px">${fb.newlyUnlockedAchievements.map(a => `<div class="w1-ach-toast${a.negative ? ' is-negative' : ''}">${a.negative ? '😈 踩雷成就' : '🏅 解锁成就'}：<strong>${esc(a.name)}</strong> — ${esc(a.desc)}</div>`).join('')}</div>` : ''}
         </div>
         <button type="button" class="w1-btn w1-btn-primary" id="w1NextQBtn" style="margin-top:14px">下一词 (Enter) →</button>`;
       const nextBtn = document.getElementById('w1NextQBtn');
@@ -810,6 +852,7 @@
           roast: failRoast || '墨值耗光啦，先去把这几个词背熟再回来挑战！',
           timedOutWords: [...quiz.timedOutWords],
         };
+        void reportStageFailure('ink_zero');
         renderQuiz();
         return;
       }
@@ -847,6 +890,9 @@
       answered: quiz.answered,
       firstCorrect: quiz.firstCorrect,
       wrongCount: quiz.wrongCount,
+      inkLeft: quiz.ink,
+      maxInk: quiz.maxInk,
+      timeoutCount: quiz.timeoutCount,
     };
     const res = await fetch(`/api/desktop/worlds/world1/stages/${quiz.stage.id}/complete`, {
       method: 'POST',
